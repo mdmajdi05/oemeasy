@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>oemeasy.com | Industrial Electrical, Automation & Test Equipment Marketplace</title>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ebayBlue: '#3665f3',
+            ebayBlueHover: '#2b50c7',
+            ebayRed: '#e53238',
+            ebayYellow: '#f5af02',
+            ebayGreen: '#86b817',
+            surface: '#f7f7f7',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased selection:bg-blue-100 selection:text-blue-900 overflow-x-hidden">
+
+  <!-- ==================== TOP UTILITY BAR ==================== -->
+  <div class="bg-white border-b border-gray-200 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-2">
+      <!-- Left Utility Links -->
+      <div class="flex items-center gap-3 sm:gap-5 overflow-hidden">
+        <div id="userGreeting" class="flex items-center gap-1 whitespace-nowrap">
+          <span class="text-gray-600 hidden sm:inline">Hi!</span>
+          <button onclick="openAuthModal('signin')" class="text-ebayBlue hover:underline font-medium">Sign in</button>
+          <span class="text-gray-400">or</span>
+          <button onclick="openAuthModal('register')" class="text-ebayBlue hover:underline font-medium">register</button>
+        </div>
+        <button onclick="applyDailyDeals()" class="text-gray-700 hover:text-ebayBlue hover:underline hidden md:inline-flex items-center gap-1 font-medium whitespace-nowrap">
+          <span>Daily Deals</span>
+          <span class="bg-red-100 text-red-700 text-[10px] font-bold px-1.5 py-0.5 rounded-full">HOT</span>
+        </button>
+        <button onclick="openSellModal()" class="text-gray-700 hover:text-ebayBlue hover:underline font-medium whitespace-nowrap hidden sm:inline">
+          Sell on oemeasy
+        </button>
+      </div>
+
+      <!-- Right Utility Actions -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <!-- Currency Switcher -->
+        <button id="currencyToggleBtn" onclick="toggleCurrency()" title="Switch Currency (USD / INR)" class="flex items-center gap-1 px-2 py-1 rounded-lg border border-gray-200 hover:bg-gray-100 text-xs font-semibold text-gray-700 transition">
+          <span id="currencyLabel">$ USD</span>
+          <svg class="w-3 h-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+        </button>
+
+        <!-- Sell Button (Mobile Friendly) -->
+        <button onclick="openSellModal()" class="sm:hidden bg-blue-50 text-ebayBlue font-semibold px-2.5 py-1 rounded-lg text-xs">
+          + Sell
+        </button>
+
+        <!-- Watchlist Trigger -->
+        <button onclick="openDrawer('watchlist')" class="relative flex items-center gap-1.5 text-gray-700 hover:text-ebayBlue p-1.5 rounded-lg hover:bg-gray-100 transition" aria-label="Open Watchlist">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+          <span class="hidden md:inline font-medium">Watchlist</span>
+          <span id="watchlistBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold rounded-full bg-gray-200 text-gray-700">0</span>
+        </button>
+
+        <!-- Cart Trigger -->
+        <button onclick="openDrawer('cart')" class="relative flex items-center gap-1.5 text-gray-700 hover:text-ebayBlue p-1.5 rounded-lg hover:bg-gray-100 transition" aria-label="Open Shopping Cart">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="hidden md:inline font-medium">Cart</span>
+          <span id="cartBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold rounded-full bg-ebayRed text-white">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN HEADER & SEARCH BAR ==================== -->
+  <header class="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-center gap-3 lg:gap-5">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between">
+          <a href="#" onclick="resetAllFilters(); return false;" class="flex items-baseline gap-0.5 select-none group">
+            <span class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">
+              <span class="text-ebayRed">o</span><span class="text-ebayBlue">e</span><span class="text-ebayYellow">m</span><span class="text-ebayGreen">e</span><span class="text-ebayRed">a</span><span class="text-ebayBlue">s</span><span class="text-ebayGreen">y</span>
+            </span>
+            <span class="text-xs sm:text-sm font-bold text-gray-500 bg-gray-100 px-1.5 py-0.5 rounded-md border border-gray-200 ml-1 group-hover:border-ebayBlue transition">.com</span>
+          </a>
+
+          <!-- Mobile Sell CTA on Header Row -->
+          <button onclick="openSellModal()" class="lg:hidden inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-gray-900 hover:bg-gray-800 px-3 py-2 rounded-full transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+            List Item
+          </button>
+        </div>
+
+        <!-- eBay-Style Wide Search Form -->
+        <form onsubmit="handleSearchSubmit(event)" class="flex-1 flex flex-col sm:flex-row items-stretch gap-2">
+          <div class="flex-1 flex items-center border-2 border-gray-800 rounded-full bg-white overflow-hidden focus-within:ring-2 focus-within:ring-blue-300 focus-within:border-ebayBlue transition">
+            <!-- Search Icon -->
+            <div class="pl-3.5 pr-1 text-gray-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+            <!-- Search Input -->
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search by Part Number (MPN), Brand, or Product (e.g. S7-1200, Fluke 87V, MCB)..."
+              class="w-full py-2.5 px-2 text-sm text-gray-900 placeholder-gray-500 focus:outline-none bg-transparent"
+              oninput="handleLiveSearch(this.value)"
+            />
+            <!-- Clear Search Button -->
+            <button id="clearSearchBtn" type="button" onclick="clearSearch()" class="hidden px-2 text-gray-400 hover:text-gray-700" aria-label="Clear search">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <!-- Category Dropdown inside Search Bar -->
+            <div class="hidden md:block border-l border-gray-300">
+              <select
+                id="headerCategorySelect"
+                onchange="setCategory(this.value)"
+                class="py-2.5 pl-3 pr-7 text-xs font-medium text-gray-700 bg-transparent focus:outline-none cursor-pointer"
+                aria-label="Filter by category"
+              >
+                <option value="All">All Categories</option>
+                <option value="Electrical Equipment & Supplies">Electrical Equipment & Supplies</option>
+                <option value="Industrial Automation & Motion Control">Industrial Automation & Motion Control</option>
+                <option value="Test & Measurement">Test & Measurement</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Classic Blue Search Button -->
+          <button type="submit" class="bg-ebayBlue hover:bg-ebayBlueHover text-white font-semibold px-7 py-2.5 rounded-full text-sm transition shadow-sm active:scale-[0.99] whitespace-nowrap">
+            Search
+          </button>
+        </form>
+
+        <!-- Desktop Sell Button -->
+        <button onclick="openSellModal()" class="hidden lg:inline-flex items-center gap-1.5 text-sm font-semibold text-gray-800 border border-gray-300 hover:border-gray-900 hover:bg-gray-50 px-4 py-2.5 rounded-full transition whitespace-nowrap">
+          <svg class="w-4 h-4 text-ebayBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          Sell on oemeasy
+        </button>
+      </div>
+    </div>
+
+    <!-- Horizontal Category Navigation Bar -->
+    <nav class="bg-surface border-t border-gray-200">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto py-2 text-xs sm:text-sm no-scrollbar">
+          <button onclick="setCategory('All')" data-cat-tab="All" class="cat-tab px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition bg-gray-900 text-white">
+            All Industrial
+          </button>
+          <button onclick="setCategory('Electrical Equipment & Supplies')" data-cat-tab="Electrical Equipment & Supplies" class="cat-tab px-3 py-1.5 rounded-full font-medium whitespace-nowrap transition text-gray-700 hover:bg-gray-200">
+            ⚡ Electrical Equipment & Supplies
+          </button>
+          <button onclick="setCategory('Industrial Automation & Motion Control')" data-cat-tab="Industrial Automation & Motion Control" class="cat-tab px-3 py-1.5 rounded-full font-medium whitespace-nowrap transition text-gray-700 hover:bg-gray-200">
+            ⚙️ Industrial Automation & Motion Control
+          </button>
+          <button onclick="setCategory('Test & Measurement')" data-cat-tab="Test & Measurement" class="cat-tab px-3 py-1.5 rounded-full font-medium whitespace-nowrap transition text-gray-700 hover:bg-gray-200">
+            📊 Test & Measurement
+          </button>
+          <div class="h-4 w-px bg-gray-300 mx-1 hidden sm:block"></div>
+          <button onclick="setBuyingFormat('Auction')" class="px-3 py-1.5 rounded-full font-medium whitespace-nowrap text-amber-800 bg-amber-100 hover:bg-amber-200 transition">
+            🔨 Live Auctions
+          </button>
+          <button onclick="setBuyingFormat('Make an Offer')" class="px-3 py-1.5 rounded-full font-medium whitespace-nowrap text-emerald-800 bg-emerald-100 hover:bg-emerald-200 transition">
+            🤝 Make an Offer
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== HERO BANNER ==================== -->
+  <section class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-5 pb-3">
+    <div class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-5 sm:p-8 shadow-md">
+      <!-- Subtle Blueprint Grid Accent -->
+      <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+      <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 rounded-full px-3 py-1 text-xs font-semibold text-blue-200 mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Verified OEM Parts • Instant MPN Search • Buyer Protection
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+            Source Industrial Spares &amp; Automation Faster on <span class="text-blue-400">oemeasy.com</span>
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl">
+            Buy factory-sealed, open-box, and calibrated surplus equipment directly from verified industrial suppliers. Buy It Now, Make an Offer, or Bid on surplus lots.
+          </p>
+          <div class="flex flex-wrap items-center gap-2.5 mt-4">
+            <button onclick="setCategory('Electrical Equipment & Supplies'); scrollToGrid();" class="bg-white text-slate-900 hover:bg-blue-50 font-semibold text-xs sm:text-sm px-4 py-2 rounded-full transition">
+              Shop Electrical
+            </button>
+            <button onclick="setCategory('Industrial Automation & Motion Control'); scrollToGrid();" class="bg-ebayBlue hover:bg-ebayBlueHover text-white font-semibold text-xs sm:text-sm px-4 py-2 rounded-full transition">
+              Shop Automation &amp; PLCs
+            </button>
+            <button onclick="setCategory('Test & Measurement'); scrollToGrid();" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm px-4 py-2 rounded-full transition">
+              Shop Test Equipment
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Stats Card -->
+        <div class="grid grid-cols-3 gap-3 w-full lg:w-auto bg-white/5 border border-white/10 rounded-xl p-4 backdrop-blur-sm">
+          <div class="text-center px-2">
+            <div class="text-lg sm:text-2xl font-extrabold text-white" id="heroTotalListings">12+</div>
+            <div class="text-[11px] text-slate-300">Active OEM SKUs</div>
+          </div>
+          <div class="text-center px-2 border-x border-white/10">
+            <div class="text-lg sm:text-2xl font-extrabold text-emerald-400">100%</div>
+            <div class="text-[11px] text-slate-300">Money Back Guarantee</div>
+          </div>
+          <div class="text-center px-2">
+            <div class="text-lg sm:text-2xl font-extrabold text-amber-400">24h</div>
+            <div class="text-[11px] text-slate-300">Express Dispatch</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN MARKETPLACE CONTENT ==================== -->
+  <main id="marketplaceGridSection" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5">
+    <div class="flex flex-col lg:flex-row gap-6">
+
+      <!-- MOBILE FILTER TOGGLE BAR -->
+      <div class="lg:hidden flex items-center justify-between gap-2 bg-surface p-3 rounded-xl border border-gray-200">
+        <button onclick="toggleMobileFilters()" class="flex items-center gap-2 text-sm font-semibold text-gray-800 bg-white border border-gray-300 px-3.5 py-2 rounded-lg shadow-sm">
+          <svg class="w-4 h-4 text-ebayBlue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>
+          <span>Filters</span>
+          <span id="mobileFilterCount" class="hidden bg-ebayBlue text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <label for="mobileSortSelect" class="text-xs text-gray-500 font-medium">Sort:</label>
+          <select id="mobileSortSelect" onchange="setSort(this.value)" class="text-xs font-semibold bg-white border border-gray-300 rounded-lg px-2.5 py-2 focus:outline-none focus:border-ebayBlue">
+            <option value="best">Best Match</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ==================== LEFT SIDEBAR FILTERS ==================== -->
+      <aside id="filterSidebar" class="hidden lg:block w-full lg:w-64 xl:w-72 shrink-0">
+        <div class="bg-surface border border-gray-200 rounded-2xl p-4 space-y-5 sticky top-36">
+          <div class="flex items-center justify-between border-b border-gray-200 pb-3">
+            <h2 class="font-bold text-gray-900 text-sm uppercase tracking-wider">Filter Listings</h2>
+            <button onclick="resetAllFilters()" class="text-xs font-semibold text-ebayBlue hover:underline">Reset all</button>
+          </div>
+
+          <!-- Filter 1: Category -->
+          <div>
+            <h3 class="text-xs font-bold text-gray-700 uppercase tracking-wide mb-2.5">Category</h3>
+            <div class="space-y-1.5 text-sm" id="sidebarCategoryList">
+              <label class="flex items-center gap-2 cursor-pointer p-1.5 rounded-lg hover:bg-white transition">
+                <input type="radio" name="sidebarCategory" value="All" checked onchange="setCategory(this.value)" class="text-ebayBlue focus:ring-ebayBlue" />
+                <span class="text-gray-800 font-medium">All Categories</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer p-1.5 rounded-lg hover:bg-white transition">
+                <input type="radio" name="sidebarCategory" value="Electrical Equipment & Supplies" onchange="setCategory(this.value)" class="text-ebayBlue focus:ring-ebayBlue" />
+                <span class="text-gray-700 text-xs sm:text-sm leading-snug">Electrical Equipment &amp; Supplies</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer p-1.5 rounded-lg hover:bg-white transition">
+                <input type="radio" name="sidebarCategory" value="Industrial Automation & Motion Control" onchange="setCategory(this.value)" class="text-ebayBlue focus:ring-ebayBlue" />
+                <span class="text-gray-700 text-xs sm:text-sm leading-snug">Industrial Automation &amp; Motion Control</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer p-1.5 rounded-lg hover:bg-white transition">
+                <input type="radio" name="sidebarCategory" value="Test & Measurement" onchange="setCategory(this.value)" class="text-ebayBlue focus:ring-ebayBlue" />
+                <span class="text-gray-700 text-xs sm:text-sm leading-snug">Test &amp; Measurement</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Filter 2: Buying Format -->
+          <div class="border-t border-gray-200 pt-4">
+            <h3 class="text-xs font-bold text-gray-700 uppercase tracking-wide mb-2.5">Buying Format</h3>
+            <div class="grid grid-cols-2 gap-1.5" id="buyingFormatButtons">
+              <button type="button" onclick="setBuyingFormat('All')" data-format="All" class="format-btn text-xs font-semibold px-2.5 py-2 rounded-lg border bg-gray-900 text-white border-gray-900 transition">All Listings</button>
+              <button type="button" onclick="setBuyingFormat('Buy It Now')" data-format="Buy It Now" class="format-btn text-xs font-medium px-2.5 py-2 rounded-lg border bg-white text-gray-700 border-gray-300 hover:border-gray-500 transition">Buy It Now</button>
+              <button type="button" onclick="setBuyingFormat('Make an Offer')" data-format="Make an Offer" class="format-btn text-xs font-medium px-2.5 py-2 rounded-lg border bg-white text-gray-700 border-gray-300 hover:border-gray-500 transition">Make an Offer</button>
+              <button type="button" onclick="setBuyingFormat('Auction')" data-format="Auction" class="format-btn text-xs font-medium px-2.5 py-2 rounded-lg border bg-white text-gray-700 border-gray-300 hover:border-gray-500 transition">Auction</button>
+            </div>
+          </div>
+
+          <!-- Filter 3: Condition -->
+          <div class="border-t border-gray-200 pt-4">
+            <h3 class="text-xs font-bold text-gray-700 uppercase tracking-wide mb-2.5">Condition</h3>
+            <div class="space-y-2 text-sm">
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" value="New - Factory Sealed" onchange="toggleConditionFilter(this.value)" class="condition-checkbox rounded text-ebayBlue focus:ring-ebayBlue" />
+                <span class="text-gray-700 text-xs sm:text-sm">New - Factory Sealed</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" value="New - Open Box" onchange="toggleConditionFilter(this.value)" class="condition-checkbox rounded text-ebayBlue focus:ring-ebayBlue" />
+                <span class="text-gray-700 text-xs sm:text-sm">New - Open Box</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" value="Seller Refurbished" onchange="toggleConditionFilter(this.value)" class="condition-checkbox rounded text-ebayBlue focus:ring-ebayBlue" />
+                <span class="text-gray-700 text-xs sm:text-sm">Seller Refurbished</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" value="Used" onchange="toggleConditionFilter(this.value)" class="condition-checkbox rounded text-ebayBlue focus:ring-ebayBlue" />
+                <span class="text-gray-700 text-xs sm:text-sm">Used</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Filter 4: Brand -->
+          <div class="border-t border-gray-200 pt-4">
+            <h3 class="text-xs font-bold text-gray-700 uppercase tracking-wide mb-2.5">OEM Brand</h3>
+            <div id="brandFilterContainer" class="space-y-1.5 max-h-48 overflow-y-auto pr-1 text-sm">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ==================== PRODUCT LISTING AREA ==================== -->
+      <div class="flex-1 min-w-0">
+        <!-- Results Toolbar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-200 mb-4">
+          <div>
+            <h2 id="resultsHeading" class="text-lg font-bold text-gray-900">All Industrial Listings</h2>
+            <p id="resultsCount" class="text-xs text-gray-500 mt-0.5">Showing 12 results</p>
+          </div>
+
+          <!-- Desktop Sort Control -->
+          <div class="hidden lg:flex items-center gap-2">
+            <label for="desktopSortSelect" class="text-xs font-medium text-gray-600">Sort by:</label>
+            <select id="desktopSortSelect" onchange="setSort(this.value)" class="text-sm font-medium bg-surface border border-gray-300 rounded-xl px-3 py-2 focus:outline-none focus:border-ebayBlue cursor-pointer">
+              <option value="best">Best Match</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Filter Chips -->
+        <div id="activeFilterChips" class="flex flex-wrap items-center gap-2 mb-4 hidden"></div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Cards rendered dynamically by JavaScript -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 bg-surface rounded-2xl border border-dashed border-gray-300">
+          <div class="w-14 h-14 mx-auto bg-white rounded-full flex items-center justify-center shadow-sm border border-gray-200 mb-3">
+            <svg class="w-7 h-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+          <h3 class="text-base font-bold text-gray-900">No matching industrial parts found</h3>
+          <p class="text-sm text-gray-500 mt-1 max-w-md mx-auto">Try searching with a different Manufacturer Part Number (MPN), brand name, or reset your active filters.</p>
+          <button onclick="resetAllFilters()" class="mt-4 bg-ebayBlue hover:bg-ebayBlueHover text-white font-semibold text-sm px-5 py-2.5 rounded-full transition">
+            Reset All Filters
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-surface border-t border-gray-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <!-- Buyer Protection Trust Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-8 mb-8 border-b border-gray-200">
+        <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200">
+          <div class="w-10 h-10 rounded-lg bg-blue-50 text-ebayBlue flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-gray-900">oemeasy Money Back Guarantee</h4>
+            <p class="text-xs text-gray-600 mt-0.5">Get the exact MPN &amp; condition you ordered, or your full payment back.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200">
+          <div class="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-gray-900">Calibrated &amp; Inspected Stock</h4>
+            <p class="text-xs text-gray-600 mt-0.5">Test instruments with NIST/ISO calibration options &amp; verified datasheets.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200">
+          <div class="w-10 h-10 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm text-gray-900">Express Industrial Freight</h4>
+            <p class="text-xs text-gray-600 mt-0.5">Same-day dispatch available on critical plant-down automation spares.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Links -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-xs sm:text-sm">
+        <div>
+          <div class="text-xl font-extrabold mb-2">
+            <span class="text-ebayRed">o</span><span class="text-ebayBlue">e</span><span class="text-ebayYellow">m</span><span class="text-ebayGreen">e</span><span class="text-ebayRed">a</span><span class="text-ebayBlue">s</span><span class="text-ebayGreen">y</span><span class="text-gray-500 text-xs">.com</span>
+          </div>
+          <p class="text-gray-600 text-xs leading-relaxed">
+            The B2B/B2C industrial marketplace for electrical switchgear, factory automation, motion control, and precision test &amp; measurement equipment.
+          </p>
+        </div>
+        <div>
+          <h5 class="font-bold text-gray-900 mb-3">Core Categories</h5>
+          <ul class="space-y-2 text-gray-600">
+            <li><button onclick="setCategory('Electrical Equipment & Supplies'); scrollToGrid();" class="hover:text-ebayBlue hover:underline text-left">Electrical Equipment &amp; Supplies</button></li>
+            <li><button onclick="setCategory('Industrial Automation & Motion Control'); scrollToGrid();" class="hover:text-ebayBlue hover:underline text-left">Industrial Automation &amp; Motion Control</button></li>
+            <li><button onclick="setCategory('Test & Measurement'); scrollToGrid();" class="hover:text-ebayBlue hover:underline text-left">Test &amp; Measurement</button></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-bold text-gray-900 mb-3">Sell &amp; Trade</h5>
+          <ul class="space-y-2 text-gray-600">
+            <li><button onclick="openSellModal()" class="hover:text-ebayBlue hover:underline">List Surplus Inventory</button></li>
+            <li><button onclick="setBuyingFormat('Auction'); scrollToGrid();" class="hover:text-ebayBlue hover:underline">Live Surplus Auctions</button></li>
+            <li><button onclick="setBuyingFormat('Make an Offer'); scrollToGrid();" class="hover:text-ebayBlue hover:underline">Bulk Make-an-Offer Deals</button></li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-bold text-gray-900 mb-3">Support &amp; Trust</h5>
+          <ul class="space-y-2 text-gray-600">
+            <li><button onclick="showToast('Buyer Protection covers 100% of verified orders on oemeasy.com', 'info')" class="hover:text-ebayBlue hover:underline">Buyer Protection Policy</button></li>
+            <li><button onclick="showToast('GST & Commercial Invoices are generated automatically at checkout.', 'info')" class="hover:text-ebayBlue hover:underline">GST / Tax Invoicing</button></li>
+            <li><button onclick="openAuthModal('register')" class="hover:text-ebayBlue hover:underline">Create Business Account</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+        <p>&copy; 2026 oemeasy.com Industrial Marketplace. All rights reserved.</p>
+        <p>Built for Electrical Engineers, Plant Buyers &amp; OEM Distributors.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-4xl w-full shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-gray-200 bg-surface">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="modalCategoryBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 truncate">Category</span>
+          <span id="modalMpnBadge" class="text-xs font-mono font-semibold text-gray-600 bg-white border border-gray-200 px-2 py-0.5 rounded-md truncate">MPN</span>
+        </div>
+        <button onclick="closeModal('productModal')" class="p-1.5 rounded-full hover:bg-gray-200 text-gray-600 transition" aria-label="Close product modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div id="productModalBody" class="p-5 sm:p-6 overflow-y-auto space-y-6">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SELL ON OEMEASY MODAL ==================== -->
+  <div id="sellModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200 bg-surface">
+        <div>
+          <h3 class="font-extrabold text-gray-900 text-lg">Sell on oemeasy.com</h3>
+          <p class="text-xs text-gray-500">List industrial electrical, automation, or test equipment live</p>
+        </div>
+        <button onclick="closeModal('sellModal')" class="p-1.5 rounded-full hover:bg-gray-200 text-gray-600 transition" aria-label="Close sell modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="sellForm" onsubmit="handleSellSubmit(event)" class="p-5 sm:p-6 space-y-4 overflow-y-auto">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Product Title *</label>
+          <input id="sellTitle" type="text" required placeholder="e.g. Siemens SINAMICS V20 1.5kW Inverter Drive" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-ebayBlue focus:ring-2 focus:ring-blue-100" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Manufacturer Part Number (MPN) *</label>
+            <input id="sellMpn" type="text" required placeholder="e.g. 6SL3210-5BE21-5UV0" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:border-ebayBlue focus:ring-2 focus:ring-blue-100" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Brand *</label>
+            <input id="sellBrand" type="text" required placeholder="e.g. Siemens, Fluke, ABB" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-ebayBlue focus:ring-2 focus:ring-blue-100" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Category *</label>
+            <select id="sellCategory" required class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-ebayBlue">
+              <option value="Electrical Equipment & Supplies">Electrical Equipment &amp; Supplies</option>
+              <option value="Industrial Automation & Motion Control">Industrial Automation &amp; Motion Control</option>
+              <option value="Test & Measurement">Test &amp; Measurement</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Condition *</label>
+            <select id="sellCondition" required class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-ebayBlue">
+              <option value="New - Factory Sealed">New - Factory Sealed</option>
+              <option value="New - Open Box">New - Open Box</option>
+              <option value="Seller Refurbished">Seller Refurbished</option>
+              <option value="Used">Used</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Buying Format *</label>
+            <select id="sellFormat" required class="w-full border border-gray-300 rounded-xl px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-ebayBlue">
+              <option value="Buy It Now">Buy It Now</option>
+              <option value="Make an Offer">Make an Offer</option>
+              <option value="Auction">Auction</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Price (USD $) *</label>
+            <input id="sellPrice" type="number" min="1" step="0.01" required placeholder="e.g. 245.00" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-ebayBlue focus:ring-2 focus:ring-blue-100" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Key Technical Specs / Notes</label>
+          <input id="sellSpecs" type="text" placeholder="e.g. 24V DC, DIN Rail Mount, Includes Calibration Cert" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-ebayBlue focus:ring-2 focus:ring-blue-100" />
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeModal('sellModal')" class="px-4 py-2.5 rounded-full text-sm font-semibold text-gray-700 hover:bg-gray-100 transition">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-full text-sm font-semibold bg-ebayBlue hover:bg-ebayBlueHover text-white shadow-sm transition">
+            Publish Listing Live
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SIGN IN / REGISTER MODAL ==================== -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200 bg-surface">
+        <h3 id="authModalTitle" class="font-extrabold text-gray-900 text-lg">Sign in to oemeasy.com</h3>
+        <button onclick="closeModal('authModal')" class="p-1.5 rounded-full hover:bg-gray-200 text-gray-600 transition" aria-label="Close auth modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form onsubmit="handleAuthSubmit(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Business or Personal Name</label>
+          <input id="authName" type="text" required placeholder="e.g. Rahul Sharma / Apex Controls" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-ebayBlue" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Email Address</label>
+          <input id="authEmail" type="email" required placeholder="buyer@company.com" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-ebayBlue" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Password</label>
+          <input type="password" required value="industrial2026" class="w-full border border-gray-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-ebayBlue" />
+        </div>
+        <button type="submit" id="authSubmitBtn" class="w-full bg-ebayBlue hover:bg-ebayBlueHover text-white font-semibold py-2.5 rounded-full text-sm transition">
+          Continue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <div id="cartDrawerOverlay" onclick="closeDrawer('cart')" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200 bg-surface">
+      <div class="flex items-center gap-2">
+        <h3 class="font-extrabold text-gray-900 text-base">Shopping Cart</h3>
+        <span id="cartDrawerCount" class="text-xs font-bold bg-ebayBlue text-white px-2 py-0.5 rounded-full">0</span>
+      </div>
+      <button onclick="closeDrawer('cart')" class="p-1.5 rounded-full hover:bg-gray-200 text-gray-600 transition" aria-label="Close cart">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div id="cartFooter" class="border-t border-gray-200 p-5 bg-surface space-y-3 hidden">
+      <div class="flex items-center justify-between text-sm text-gray-600">
+        <span>Shipping</span>
+        <span class="font-semibold text-emerald-700">FREE Express</span>
+      </div>
+      <div class="flex items-center justify-between text-base font-extrabold text-gray-900">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0.00</span>
+      </div>
+      <button onclick="handleCheckout()" class="w-full bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold py-3 rounded-full text-sm shadow-sm transition">
+        Go to Checkout
+      </button>
+      <p class="text-[11px] text-center text-gray-500">Protected by oemeasy Money Back Guarantee</p>
+    </div>
+  </aside>
+
+  <!-- ==================== SLIDE-OVER WATCHLIST DRAWER ==================== -->
+  <div id="watchlistDrawerOverlay" onclick="closeDrawer('watchlist')" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs transition-opacity"></div>
+  <aside id="watchlistDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200 bg-surface">
+      <div class="flex items-center gap-2">
+        <h3 class="font-extrabold text-gray-900 text-base">Your Watchlist</h3>
+        <span id="watchlistDrawerCount" class="text-xs font-bold bg-gray-900 text-white px-2 py-0.5 rounded-full">0</span>
+      </div>
+      <button onclick="closeDrawer('watchlist')" class="p-1.5 rounded-full hover:bg-gray-200 text-gray-600 transition" aria-label="Close watchlist">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="watchlistItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * oemeasy.com Industrial Marketplace State & Logic
+     * All state, rendering, filtering, bidding, offers, cart, and watchlist handled cleanly in vanilla JS.
+     */
+
+    const USD_TO_INR = 84;
+
+    // Initial realistic industrial catalog across the 3 exact categories
+    const initialProducts = [
+      // 1. Electrical Equipment & Supplies
+      {
+        id: 101,
+        title: "Schneider Electric Acti9 iC60N 3-Pole 32A Curve C Miniature Circuit Breaker (MCB)",
+        mpn: "A9F74332",
+        brand: "Schneider",
+        category: "Electrical Equipment & Supplies",
+        condition: "New - Factory Sealed",
+        buyingFormat: "Buy It Now",
+        price: 42.50,
+        shipping: "Free 2-Day Shipping",
+        seller: "VoltGrid_Industrial",
+        sellerFeedback: "99.7%",
+        location: "Chicago, IL / Global Dispatch",
+        svgType: "mcb",
+        warranty: "12-Month OEM Warranty",
+        datasheet: "IEC/EN 60898-1 Certified • 6kA Breaking Capacity • 400V AC",
+        specs: { "Voltage Rating": "400V AC", "Current Rating": "32A", "Poles": "3P", "Mounting": "35mm DIN Rail" },
+        isDeal: true
+      },
+      {
+        id: 102,
+        title: "ABB AF38-30-00-13 3-Pole 38A AC/DC Coil Industrial Contactor (100-250V)",
+        mpn: "1SBL297001R1300",
+        brand: "ABB",
+        category: "Electrical Equipment & Supplies",
+        condition: "New - Factory Sealed",
+        buyingFormat: "Make an Offer",
+        price: 78.00,
+        shipping: "Free Express Shipping",
+        seller: "SwitchgearDirect_OEM",
+        sellerFeedback: "99.4%",
+        location: "Houston, TX",
+        svgType: "contactor",
+        warranty: "12-Month Seller Warranty",
+        datasheet: "AF Technology Built-in Surge Suppression • 18.5kW @ 400V",
+        specs: { "Coil Voltage": "100-250V AC/DC", "Rated Current": "38A (AC-3)", "Main Poles": "3 NO", "Mounting": "DIN Rail / Panel" },
+        isDeal: false
+      },
+      {
+        id: 103,
+        title: "Mean Well NDR-240-24 240W 24V 10A Slim DIN Rail Industrial SMPS Power Supply",
+        mpn: "NDR-240-24",
+        brand: "Mean Well",
+        category: "Electrical Equipment & Supplies",
+        condition: "New - Open Box",
+        buyingFormat: "Buy It Now",
+        price: 56.90,
+        shipping: "Free Standard Shipping",
+        seller: "PowerRail_Supply",
+        sellerFeedback: "99.1%",
+        location: "Mumbai / Delhi Hub",
+        svgType: "smps",
+        warranty: "24-Month Manufacturer Warranty",
+        datasheet: "UL 508 Approved • 88.5% Efficiency • Built-in Active PFC",
+        specs: { "Output Voltage": "24V DC", "Output Current": "10A", "Power": "240W", "Input Range": "90-264V AC" },
+        isDeal: true
+      },
+      {
+        id: 104,
+        title: "Eaton NZMB2-A160 Molded Case Circuit Breaker (MCCB) 3-Pole 160A 25kA",
+        mpn: "259088",
+        brand: "Eaton",
+        category: "Electrical Equipment & Supplies",
+        condition: "Seller Refurbished",
+        buyingFormat: "Auction",
+        price: 165.00,
+        bids: 6,
+        timeLeft: "1d 14h left",
+        shipping: "Fast Freight Shipping",
+        seller: "SurplusBreaker_Co",
+        sellerFeedback: "98.8%",
+        location: "Detroit, MI",
+        svgType: "mccb",
+        warranty: "90-Day Tested Guarantee",
+        datasheet: "Primary Injection Tested • Thermal-Magnetic Release",
+        specs: { "Frame Size": "NZM2", "Current": "160A", "Breaking Capacity": "25kA @ 415V", "Poles": "3P" },
+        isDeal: false
+      },
+
+      // 2. Industrial Automation & Motion Control
+      {
+        id: 201,
+        title: "Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC Compact PLC Controller (14 DI / 10 DO)",
+        mpn: "6ES7214-1AG40-0XB0",
+        brand: "Siemens",
+        category: "Industrial Automation & Motion Control",
+        condition: "New - Factory Sealed",
+        buyingFormat: "Make an Offer",
+        price: 419.00,
+        shipping: "Free 2-Day Air",
+        seller: "PLC_Express_Global",
+        sellerFeedback: "99.9%",
+        location: "Munich / Global Stock",
+        svgType: "plc",
+        warranty: "12-Month OEM Warranty",
+        datasheet: "Firmware V4.5 • PROFINET Interface • 100KB Work Memory",
+        specs: { "Supply Voltage": "24V DC", "Digital I/O": "14 DI / 10 DO", "Analog Inputs": "2 AI (0-10V)", "Comms": "PROFINET / Ethernet" },
+        isDeal: true
+      },
+      {
+        id: 202,
+        title: "Allen-Bradley PowerFlex 525 2.2kW (3HP) 480V 3-Phase AC VFD Drive w/ EtherNet/IP",
+        mpn: "25B-D6P0N104",
+        brand: "Allen-Bradley",
+        category: "Industrial Automation & Motion Control",
+        condition: "New - Factory Sealed",
+        buyingFormat: "Buy It Now",
+        price: 545.00,
+        shipping: "Free Express Shipping",
+        seller: "RockwellSpares_Hub",
+        sellerFeedback: "99.6%",
+        location: "Cleveland, OH",
+        svgType: "vfd",
+        warranty: "12-Month Warranty",
+        datasheet: "Embedded EtherNet/IP • Safe Torque-Off (STO) SIL2/PLd",
+        specs: { "Power Rating": "2.2 kW / 3 HP", "Input Voltage": "380-480V 3-Ph", "Output Current": "6.0 A", "Control": "V/Hz & Sensorless Vector" },
+        isDeal: false
+      },
+      {
+        id: 203,
+        title: "Omron E2E-X5ME1 M18 Shielded Inductive Proximity Sensor NPN NO 5mm Sensing (2m Cable)",
+        mpn: "E2E-X5ME1-2M",
+        brand: "Omron",
+        category: "Industrial Automation & Motion Control",
+        condition: "New - Factory Sealed",
+        buyingFormat: "Buy It Now",
+        price: 34.50,
+        shipping: "Free Standard Shipping",
+        seller: "SensorTech_OEM",
+        sellerFeedback: "99.5%",
+        location: "Tokyo / Pune Warehouse",
+        svgType: "sensor",
+        warranty: "12-Month Warranty",
+        datasheet: "IP67 Oil-Resistant Cable • Brass Nickel-Plated Barrel",
+        specs: { "Thread Size": "M18", "Sensing Distance": "5 mm", "Output Type": "NPN NO", "Supply": "12-24V DC" },
+        isDeal: false
+      },
+      {
+        id: 204,
+        title: "Mitsubishi MELSERVO-J4 HG-KR43B 400W AC Servo Motor with Electromagnetic Brake",
+        mpn: "HG-KR43B",
+        brand: "Mitsubishi",
+        category: "Industrial Automation & Motion Control",
+        condition: "Used",
+        buyingFormat: "Auction",
+        price: 290.00,
+        bids: 11,
+        timeLeft: "6h 22m left",
+        shipping: "Free Insured Shipping",
+        seller: "MotionControl_Surplus",
+        sellerFeedback: "99.2%",
+        location: "Osaka / Global",
+        svgType: "servo",
+        warranty: "60-Day Bench-Tested Warranty",
+        datasheet: "22-bit High-Res Encoder • 3000 RPM Rated • Pulled from Working Cell",
+        specs: { "Rated Output": "400 W", "Rated Torque": "1.3 N·m", "Brake": "24V DC Included", "Protection": "IP65" },
+        isDeal: true
+      },
+
+      // 3. Test & Measurement
+      {
+        id: 301,
+        title: "Fluke 87V Industrial True-RMS Digital Multimeter with Low-Pass VFD Filter",
+        mpn: "FLUKE-87-5",
+        brand: "Fluke",
+        category: "Test & Measurement",
+        condition: "New - Factory Sealed",
+        buyingFormat: "Buy It Now",
+        price: 469.00,
+        shipping: "Free 2-Day Shipping",
+        seller: "CalibraLab_Instruments",
+        sellerFeedback: "99.9%",
+        location: "Seattle, WA",
+        svgType: "multimeter",
+        warranty: "Limited Lifetime Fluke Warranty",
+        datasheet: "CAT III 1000V / CAT IV 600V • Includes TL75 Leads & 80BK Probe",
+        specs: { "Measurement": "True-RMS AC/DC", "Counts": "6000 / 20000 Hi-Res", "VFD Filter": "Yes (Built-in)", "Calibration": "Factory Traceable Cert" },
+        isDeal: true
+      },
+      {
+        id: 302,
+        title: "Keysight InfiniiVision DSOX1204G 4-Channel 70MHz Digital Storage Oscilloscope + WaveGen",
+        mpn: "DSOX1204G",
+        brand: "Keysight",
+        category: "Test & Measurement",
+        condition: "New - Open Box",
+        buyingFormat: "Make an Offer",
+        price: 1120.00,
+        shipping: "Free Insured Air Freight",
+        seller: "PrecisionTest_Direct",
+        sellerFeedback: "99.8%",
+        location: "Santa Clara, CA",
+        svgType: "oscilloscope",
+        warranty: "3-Year Keysight Warranty",
+        datasheet: "2 GSa/s Sample Rate • 20MHz Function Generator • 7-inch Display",
+        specs: { "Bandwidth": "70 MHz (Upgradable)", "Channels": "4 Analog", "Sample Rate": "2 GSa/s", "Calibration": "ISO 17025 Valid" },
+        isDeal: false
+      },
+      {
+        id: 303,
+        title: "FLIR E6-XT Infrared Thermal Imaging Camera (240x180 IR) w/ MSX & Wi-Fi",
+        mpn: "63907-0804",
+        brand: "FLIR",
+        category: "Test & Measurement",
+        condition: "Seller Refurbished",
+        buyingFormat: "Make an Offer",
+        price: 1495.00,
+        shipping: "Free Express Shipping",
+        seller: "ThermoScan_Pro",
+        sellerFeedback: "99.3%",
+        location: "Boston, MA",
+        svgType: "thermal",
+        warranty: "1-Year Calibrated Warranty",
+        datasheet: "-20°C to 550°C Range • Fresh Calibration Sticker Included",
+        specs: { "IR Resolution": "240 × 180 px", "Temp Range": "-20°C to 550°C", "Connectivity": "Wi-Fi / USB", "Drop Rating": "2 Meters" },
+        isDeal: false
+      },
+      {
+        id: 304,
+        title: "Fluke 754 Documenting Process Calibrator with HART Communication Protocol",
+        mpn: "FLUKE-754",
+        brand: "Fluke",
+        category: "Test & Measurement",
+        condition: "Used",
+        buyingFormat: "Auction",
+        price: 2150.00,
+        bids: 8,
+        timeLeft: "2d 5h left",
+        shipping: "Free Insured Shipping",
+        seller: "ProcessCal_Surplus",
+        sellerFeedback: "99.6%",
+        location: "Dallas, TX",
+        svgType: "calibrator",
+        warranty: "90-Day Warranty + NIST Cert",
+        datasheet: "NIST Traceable Calibration Report Valid Through 2027 • Li-Ion Pack",
+        specs: { "HART Support": "Built-in", "Measure/Source": "mA, V, RTD, TC, Ohms", "Calibration": "NIST Certified", "Accessories": "Case + Leads + Charger" },
+        isDeal: false
+      }
+    ];
+
+    // Application Reactive State
+    let state = {
+      products: [...initialProducts],
+      cart: [],
+      watchlist: [201, 301], // Pre-saved 2 popular items so user can immediately explore watchlist
+      currency: 'USD',
+      user: null,
+      filters: {
+        search: '',
+        category: 'All',
+        conditions: [],
+        buyingFormat: 'All',
+        brands: [],
+        sort: 'best',
+        dealsOnly: false
+      },
+      activeProductId: null
+    };
+
+    // ==================== TECHNICAL INLINE SVG GENERATOR ====================
+    function getProductSVG(type, category) {
+      const catBg = category.includes('Electrical')
+        ? 'from-amber-50 to-orange-50'
+        : category.includes('Automation')
+          ? 'from-blue-50 to-indigo-50'
+          : 'from-emerald-50 to-teal-50';
+
+      const svgs = {
+        mcb: `
+          <svg viewBox="0 0 180 130" class="w-40 h-28 drop-shadow-sm">
+            <rect x="42" y="14" width="96" height="102" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+            <line x1="74" y1="14" x2="74" y2="116" stroke="#e2e8f0" stroke-width="2"/>
+            <line x1="106" y1="14" x2="106" y2="116" stroke="#e2e8f0" stroke-width="2"/>
+            <rect x="52" y="24" width="12" height="10" rx="2" fill="#94a3b8"/>
+            <rect x="84" y="24" width="12" height="10" rx="2" fill="#94a3b8"/>
+            <rect x="116" y="24" width="12" height="10" rx="2" fill="#94a3b8"/>
+            <rect x="48" y="54" width="84" height="22" rx="4" fill="#16a34a"/>
+            <rect x="54" y="60" width="72" height="10" rx="2" fill="#15803d"/>
+            <rect x="52" y="96" width="12" height="10" rx="2" fill="#64748b"/>
+            <rect x="84" y="96" width="12" height="10" rx="2" fill="#64748b"/>
+            <rect x="116" y="96" width="12" height="10" rx="2" fill="#64748b"/>
+            <text x="90" y="47" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">C32 • 400V~</text>
+          </svg>`,
+        contactor: `
+          <svg viewBox="0 0 180 130" class="w-40 h-28 drop-shadow-sm">
+            <rect x="38" y="16" width="104" height="98" rx="8" fill="#334155" stroke="#1e293b" stroke-width="2"/>
+            <rect x="46" y="24" width="88" height="22" rx="3" fill="#475569"/>
+            <circle cx="62" cy="35" r="5" fill="#cbd5e1"/><circle cx="90" cy="35" r="5" fill="#cbd5e1"/><circle cx="118" cy="35" r="5" fill="#cbd5e1"/>
+            <rect x="54" y="54" width="72" height="26" rx="4" fill="#ef4444"/>
+            <text x="90" y="71" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">AF38 • 3P</text>
+            <rect x="46" y="88" width="88" height="18" rx="3" fill="#475569"/>
+            <circle cx="62" cy="97" r="4" fill="#cbd5e1"/><circle cx="90" cy="97" r="4" fill="#cbd5e1"/><circle cx="118" cy="97" r="4" fill="#cbd5e1"/>
+          </svg>`,
+        smps: `
+          <svg viewBox="0 0 180 130" class="w-40 h-28 drop-shadow-sm">
+            <rect x="48" y="14" width="84" height="102" rx="6" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+            <rect x="56" y="22" width="68" height="36" rx="3" fill="#cbd5e1"/>
+            <line x1="62" y1="30" x2="118" y2="30" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
+            <line x1="62" y1="40" x2="118" y2="40" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
+            <line x1="62" y1="50" x2="118" y2="50" stroke="#64748b" stroke-width="2" stroke-dasharray="4 4"/>
+            <circle cx="68" cy="72" r="4" fill="#22c55e"/>
+            <text x="96" y="75" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">24V 10A</text>
+            <rect x="58" y="88" width="64" height="18" rx="3" fill="#1e293b"/>
+            <text x="90" y="100" text-anchor="middle" font-size="8" font-weight="700" fill="#f8fafc">+V  -V  L  N  PE</text>
+          </svg>`,
+        mccb: `
+          <svg viewBox="0 0 180 130" class="w-40 h-28 drop-shadow-sm">
+            <rect x="44" y="12" width="92" height="106" rx="7" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+            <rect x="56" y="22" width="68" height="22" rx="3" fill="#334155"/>
+            <rect x="76" y="52" width="28" height="30" rx="4" fill="#0ea5e9"/>
+            <rect x="82" y="58" width="16" height="10" rx="2" fill="#e0f2fe"/>
+            <text x="90" y="36" text-anchor="middle" font-size="9" font-weight="800" fill="#f8fafc">MCCB 160A</text>
+            <circle cx="64" cy="100" r="5" fill="#94a3b8"/><circle cx="90" cy="100" r="5" fill="#94a3b8"/><circle cx="116" cy="100" r="5" fill="#94a3b8"/>
+          </svg>`,
+        plc: `
+          <svg viewBox="0 0 180 130" class="w-40 h-28 drop-shadow-sm">
+            <rect x="26" y="18" width="128" height="94" rx="7" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+            <rect x="34" y="26" width="112" height="14" rx="2" fill="#1e293b"/>
+            <circle cx="44" cy="52" r="3.5" fill="#22c55e"/><circle cx="56" cy="52" r="3.5" fill="#f59e0b"/><circle cx="68" cy="52" r="3.5" fill="#22c55e"/>
+            <rect x="86" y="45" width="54" height="18" rx="3" fill="#0f766e"/>
+            <text x="113" y="57" text-anchor="middle" font-size="8.5" font-weight="800" fill="#ffffff">S7-1200</text>
+            <rect x="34" y="70" width="112" height="16" rx="2" fill="#475569"/>
+            <rect x="34" y="92" width="112" height="12" rx="2" fill="#1e293b"/>
+            <text x="90" y="81" text-anchor="middle" font-size="7.5" font-weight="700" fill="#e2e8f0">PROFINET • 24VDC • CPU</text>
+          </svg>`,
+        vfd: `
+          <svg viewBox="0 0 180 130" class="w-40 h-28 drop-shadow-sm">
+            <rect x="46" y="12" width="88" height="106" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+            <rect x="56" y="22" width="68" height="24" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1.5"/>
+            <text x="90" y="38" text-anchor="middle" font-family="monospace" font-size="13" font-weight="800" fill="#ef4444">50.0 Hz</text>
+            <circle cx="68" cy="64" r="6" fill="#22c55e"/><circle cx="90" cy="64" r="6" fill="#ef4444"/><circle cx="112" cy="64" r="6" fill="#3b82f6"/>
+            <rect x="56" y="82" width="68" height="26" rx="3" fill="#334155"/>
+            <line x1="62" y1="88" x2="118" y2="88" stroke="#64748b" stroke-width="2"/>
+            <line x1="62" y1="95" x2="118" y2="95" stroke="#64748b" stroke-width="2"/>
+            <line x1="62" y1="102" x2="118" y2="102" stroke="#64748b" stroke-width="2"/>
+          </svg>`,
+        sensor: `
+          <svg viewBox="0 0 180 130" class="w-40 h-28 drop-shadow-sm">
+            <rect x="34" y="48" width="84" height="32" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2.5"/>
+            <line x1="50" y1="48" x2="50" y2="80" stroke="#64748b" stroke-width="2"/>
+            <line x1="60" y1="48" x2="60" y2="80" stroke="#64748b" stroke-width="2"/>
+            <line x1="70" y1="48" x2="70" y2="80" stroke="#64748b" stroke-width="2"/>
+            <line x1="80" y1="48" x2="80" y2="80" stroke="#64748b" stroke-width="2"/>
+            <rect x="118" y="50" width="14" height="28" rx="3" fill="#2563eb"/>
+            <path d="M34 64 C 14 64, 14 96, 46 96" fill="none" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="102" cy="64" r="4" fill="#f59e0b"/>
+            <text x="90" y="34" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">M18 INDUCTIVE 5mm</text>
+          </svg>`,
+        servo: `
+          <svg viewBox="0 0 180 130" class="w-40 h-28 drop-shadow-sm">
+            <rect x="44" y="34" width="84" height="62" rx="6" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>
+            <rect x="128" y="54" width="26" height="22" rx="2" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+            <rect x="32" y="42" width="12" height="46" rx="2" fill="#475569"/>
+            <rect x="58" y="46" width="56" height="38" rx="3" fill="#1e293b"/>
+            <text x="86" y="63" text-anchor="middle" font-size="9" font-weight="800" fill="#38bdf8">SERVO</text>
+            <text x="86" y="75" text-anchor="middle" font-size="8" font-weight="700" fill="#cbd5e1">400W • 22-BIT</text>
+          </svg>`,
+        multimeter: `
+          <svg viewBox="0 0 180 130" class="w-40 h-28 drop-shadow-sm">
+            <rect x="52" y="10" width="76" height="110" rx="12" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
+            <rect x="60" y="20" width="60" height="30" rx="4" fill="#d1fae5" stroke="#334155" stroke-width="2"/>
+            <text x="90" y="40" text-anchor="middle" font-family="monospace" font-size="13" font-weight="800" fill="#064e3b">230.4 V</text>
+            <circle cx="90" cy="76" r="18" fill="#334155" stroke="#1e293b" stroke-width="2"/>
+            <line x1="90" y1="62" x2="90" y2="90" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="68" cy="108" r="4" fill="#ef4444"/><circle cx="90" cy="108" r="4" fill="#1e293b"/><circle cx="112" cy="108" r="4" fill="#ef4444"/>
+          </svg>`,
+        oscilloscope: `
+          <svg viewBox="0 0 180 130" class="w-40 h-28 drop-shadow-sm">
+            <rect x="18" y="18" width="144" height="94" rx="10" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+            <rect x="28" y="28" width="84" height="62" rx="4" fill="#020617" stroke="#475569" stroke-width="2"/>
+            <path d="M32 59 Q 42 36, 52 59 T 72 59 T 92 59 T 108 59" fill="none" stroke="#facc15" stroke-width="2.5"/>
+            <path d="M32 66 Q 46 82, 60 66 T 88 66 T 108 66" fill="none" stroke="#22c55e" stroke-width="2"/>
+            <circle cx="132" cy="40" r="6" fill="#94a3b8"/><circle cx="148" cy="40" r="6" fill="#94a3b8"/>
+            <circle cx="132" cy="60" r="6" fill="#94a3b8"/><circle cx="148" cy="60" r="6" fill="#94a3b8"/>
+            <rect x="124" y="76" width="30" height="14" rx="3" fill="#2563eb"/>
+            <circle cx="38" cy="101" r="4" fill="#cbd5e1"/><circle cx="56" cy="101" r="4" fill="#cbd5e1"/><circle cx="74" cy="101" r="4" fill="#cbd5e1"/><circle cx="92" cy="101" r="4" fill="#cbd5e1"/>
+          </svg>`,
+        thermal: `
+          <svg viewBox="0 0 180 130" class="w-40 h-28 drop-shadow-sm">
+            <rect x="44" y="14" width="92" height="68" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+            <rect x="54" y="22" width="72" height="46" rx="4" fill="url(#heatGrad)"/>
+            <defs>
+              <linearGradient id="heatGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3b0764"/>
+                <stop offset="50%" stop-color="#ef4444"/>
+                <stop offset="100%" stop-color="#fef08a"/>
+              </linearGradient>
+            </defs>
+            <circle cx="90" cy="45" r="8" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="76" y="82" width="28" height="36" rx="6" fill="#334155"/>
+            <text x="90" y="34" text-anchor="middle" font-size="8" font-weight="800" fill="#ffffff">68.4°C</text>
+          </svg>`,
+        calibrator: `
+          <svg viewBox="0 0 180 130" class="w-40 h-28 drop-shadow-sm">
+            <rect x="46" y="12" width="88" height="106" rx="10" fill="#eab308" stroke="#a16207" stroke-width="2.5"/>
+            <rect x="56" y="22" width="68" height="34" rx="4" fill="#1e293b"/>
+            <text x="90" y="37" text-anchor="middle" font-family="monospace" font-size="10" font-weight="800" fill="#38bdf8">4.000 mA</text>
+            <text x="90" y="50" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#4ade80">HART OK</text>
+            <rect x="58" y="66" width="16" height="10" rx="2" fill="#334155"/><rect x="82" y="66" width="16" height="10" rx="2" fill="#334155"/><rect x="106" y="66" width="16" height="10" rx="2" fill="#334155"/>
+            <rect x="58" y="82" width="16" height="10" rx="2" fill="#334155"/><rect x="82" y="82" width="16" height="10" rx="2" fill="#2563eb"/><rect x="106" y="82" width="16" height="10" rx="2" fill="#334155"/>
+            <rect x="58" y="98" width="64" height="10" rx="2" fill="#1e293b"/>
+          </svg>`
+      };
+
+      const defaultSvg = svgs[type] || svgs.plc;
+      return `<div class="w-full h-44 bg-gradient-to-br ${catBg} flex items-center justify-center p-4 relative overflow-hidden">${defaultSvg}</div>`;
+    }
+
+    // ==================== CURRENCY FORMATTING ====================
+    function formatPrice(usdAmount) {
+      if (state.currency === 'INR') {
+        const inr = Math.round(usdAmount * USD_TO_INR);
+        return '₹' + inr.toLocaleString('en-IN');
+      }
+      return '$' + Number(usdAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function toggleCurrency() {
+      state.currency = state.currency === 'USD' ? 'INR' : 'USD';
+      document.getElementById('currencyLabel').textContent = state.currency === 'USD' ? '$ USD' : '₹ INR';
+      renderProducts();
+      renderCartDrawer();
+      renderWatchlistDrawer();
+      if (state.activeProductId && !document.getElementById('productModal').classList.contains('hidden')) {
+        openProductModal(state.activeProductId);
+      }
+      showToast(`Prices switched to ${state.currency}`, 'info');
+    }
+
+    // ==================== FILTERING & SORTING ENGINE ====================
+    function getFilteredProducts() {
+      const { search, category, conditions, buyingFormat, brands, sort, dealsOnly } = state.filters;
+      const q = search.trim().toLowerCase();
+
+      let list = state.products.filter(p => {
+        if (category !== 'All' && p.category !== category) return false;
+        if (buyingFormat !== 'All' && p.buyingFormat !== buyingFormat) return false;
+        if (conditions.length > 0 && !conditions.includes(p.condition)) return false;
+        if (brands.length > 0 && !brands.includes(p.brand)) return false;
+        if (dealsOnly && !p.isDeal) return false;
+
+        if (q) {
+          const hay = `${p.title} ${p.mpn} ${p.brand} ${p.category} ${p.condition}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === 'price-asc') {
+        list.sort((a, b) => a.price - b.price);
+      } else if (sort === 'price-desc') {
+        list.sort((a, b) => b.price - a.price);
+      }
+      return list;
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderBrandFilters() {
+      const uniqueBrands = [...new Set(state.products.map(p => p.brand))].sort();
+      const container = document.getElementById('brandFilterContainer');
+      container.innerHTML = uniqueBrands.map(brand => {
+        const checked = state.filters.brands.includes(brand) ? 'checked' : '';
+        return `
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" value="${brand}" ${checked} onchange="toggleBrandFilter('${brand.replace(/'/g, "\\'")}')" class="rounded text-ebayBlue focus:ring-ebayBlue" />
+            <span class="text-gray-700 text-xs sm:text-sm">${brand}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function renderActiveFilterChips() {
+      const container = document.getElementById('activeFilterChips');
+      const chips = [];
+
+      if (state.filters.search) {
+        chips.push({ label: `Search: "${state.filters.search}"`, action: 'clearSearch()' });
+      }
+      if (state.filters.category !== 'All') {
+        chips.push({ label: state.filters.category, action: "setCategory('All')" });
+      }
+      if (state.filters.buyingFormat !== 'All') {
+        chips.push({ label: `Format: ${state.filters.buyingFormat}`, action: "setBuyingFormat('All')" });
+      }
+      if (state.filters.dealsOnly) {
+        chips.push({ label: 'Daily Deals', action: 'clearDealsFilter()' });
+      }
+      state.filters.conditions.forEach(c => {
+        chips.push({ label: c, action: `toggleConditionFilter('${c}')` });
+      });
+      state.filters.brands.forEach(b => {
+        chips.push({ label: `Brand: ${b}`, action: `toggleBrandFilter('${b}')` });
+      });
+
+      // Update mobile badge
+      const mobileBadge = document.getElementById('mobileFilterCount');
+      if (chips.length > 0) {
+        mobileBadge.textContent = chips.length;
+        mobileBadge.classList.remove('hidden');
+      } else {
+        mobileBadge.classList.add('hidden');
+      }
+
+      if (chips.length === 0) {
+        container.classList.add('hidden');
+        container.innerHTML = '';
+        return;
+      }
+
+      container.classList.remove('hidden');
+      container.innerHTML = chips.map(ch => `
+        <button onclick="${ch.action}" class="inline-flex items-center gap-1.5 bg-blue-50 text-ebayBlue border border-blue-200 text-xs font-semibold px-3 py-1 rounded-full hover:bg-blue-100 transition">
+          <span>${ch.label}</span>
+          <span class="text-blue-400 hover:text-blue-700 font-bold">&times;</span>
+        </button>
+      `).join('') + `
+        <button onclick="resetAllFilters()" class="text-xs font-semibold text-gray-500 hover:text-gray-900 underline ml-1">Clear all</button>
+      `;
+    }
+
+    function renderProducts() {
+      const filtered = getFilteredProducts();
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+
+      document.getElementById('heroTotalListings').textContent = state.products.length;
+      document.getElementById('resultsHeading').textContent = state.filters.dealsOnly
+        ? 'Daily Industrial Deals'
+        : (state.filters.category === 'All' ? 'All Industrial Listings' : state.filters.category);
+      document.getElementById('resultsCount').textContent = `Showing ${filtered.length} of ${state.products.length} verified OEM listings`;
+
+      renderActiveFilterChips();
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => {
+        const isWatched = state.watchlist.includes(p.id);
+        const formatBadge = p.buyingFormat === 'Auction'
+          ? `<span class="text-[11px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">🔨 ${p.bids || 0} bids • ${p.timeLeft || '2d left'}</span>`
+          : p.buyingFormat === 'Make an Offer'
+            ? `<span class="text-[11px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md">or Best Offer</span>`
+            : `<span class="text-[11px] font-semibold text-gray-600 bg-gray-100 px-2 py-0.5 rounded-md">Buy It Now</span>`;
+
+        const condColor = p.condition.startsWith('New')
+          ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
+          : p.condition === 'Seller Refurbished'
+            ? 'text-blue-700 bg-blue-50 border-blue-200'
+            : 'text-amber-700 bg-amber-50 border-amber-200';
+
+        return `
+          <article class="group bg-white border border-gray-200 rounded-2xl overflow-hidden hover:shadow-lg hover:border-gray-300 transition flex flex-col">
+            <!-- Visual Area -->
+            <div class="relative cursor-pointer" onclick="openProductModal(${p.id})">
+              ${getProductSVG(p.svgType, p.category)}
+              ${p.isDeal ? '<span class="absolute top-2.5 left-2.5 bg-ebayRed text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-xs">DAILY DEAL</span>' : ''}
+              <button
+                type="button"
+                onclick="event.stopPropagation(); toggleWatchlist(${p.id})"
+                class="absolute top-2.5 right-2.5 w-9 h-9 rounded-full bg-white/95 hover:bg-white shadow-sm border border-gray-200 flex items-center justify-center transition active:scale-95"
+                aria-label="Toggle watchlist"
+              >
+                <svg class="w-5 h-5 ${isWatched ? 'text-ebayRed fill-ebayRed' : 'text-gray-500 hover:text-ebayRed'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 flex-1 flex flex-col">
+              <!-- MPN & Condition Row -->
+              <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                <span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">MPN: ${p.mpn}</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md border ${condColor}">${p.condition}</span>
+              </div>
+
+              <!-- Title -->
+              <h3 onclick="openProductModal(${p.id})" class="text-sm font-semibold text-gray-900 group-hover:text-ebayBlue cursor-pointer line-clamp-2 leading-snug mb-2">
+                ${p.title}
+              </h3>
+
+              <!-- Price & Buying Format -->
+              <div class="mt-auto pt-2">
+                <div class="flex items-baseline justify-between gap-2 flex-wrap">
+                  <span class="text-xl font-extrabold text-gray-900">${formatPrice(p.price)}</span>
+                  ${formatBadge}
+                </div>
+
+                <!-- Shipping & Seller -->
+                <div class="mt-2 space-y-1 text-xs text-gray-500">
+                  <div class="text-emerald-700 font-semibold flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <span>${p.shipping}</span>
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] text-gray-500 pt-1 border-t border-gray-100">
+                    <span class="truncate font-medium text-gray-700">${p.seller}</span>
+                    <span class="font-semibold text-gray-600 shrink-0">${p.sellerFeedback} positive</span>
+                  </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="mt-3 flex items-center gap-2">
+                  <button onclick="openProductModal(${p.id})" class="flex-1 bg-surface hover:bg-gray-200 text-gray-900 font-semibold text-xs py-2.5 px-3 rounded-full border border-gray-300 transition">
+                    ${p.buyingFormat === 'Auction' ? 'Place Bid' : p.buyingFormat === 'Make an Offer' ? 'Offer / Specs' : 'View Specs'}
+                  </button>
+                  ${p.buyingFormat !== 'Auction' ? `
+                    <button onclick="addToCart(${p.id})" class="bg-ebayBlue hover:bg-ebayBlueHover text-white font-semibold text-xs py-2.5 px-3.5 rounded-full transition shadow-xs">
+                      + Cart
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== PRODUCT DETAIL MODAL ====================
+    function openProductModal(productId) {
+      const p = state.products.find(item => item.id === productId);
+      if (!p) return;
+      state.activeProductId = productId;
+
+      document.getElementById('modalCategoryBadge').textContent = p.category;
+      document.getElementById('modalMpnBadge').textContent = `MPN: ${p.mpn}`;
+
+      const isWatched = state.watchlist.includes(p.id);
+      const specsRows = Object.entries(p.specs || {}).map(([k, v]) => `
+        <tr class="border-b border-gray-100">
+          <td class="py-2 pr-3 text-xs font-semibold text-gray-500 w-2/5">${k}</td>
+          <td class="py-2 text-xs font-medium text-gray-900">${v}</td>
+        </tr>
+      `).join('');
+
+      // Action box depending on Buying Format
+      let buyingControls = '';
+      if (p.buyingFormat === 'Auction') {
+        const minNextBid = (p.price + 10).toFixed(2);
+        buyingControls = `
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs font-semibold text-amber-800 uppercase">Current Bid (${p.bids || 0} bids)</div>
+                <div class="text-2xl font-extrabold text-gray-900">${formatPrice(p.price)}</div>
+              </div>
+              <span class="text-xs font-bold bg-amber-200 text-amber-900 px-2.5 py-1 rounded-full">${p.timeLeft || '2d left'}</span>
+            </div>
+            <form onsubmit="handlePlaceBid(event, ${p.id})" class="flex flex-col sm:flex-row gap-2">
+              <div class="relative flex-1">
+                <span class="absolute left-3 top-2.5 text-sm font-bold text-gray-500">$</span>
+                <input id="bidAmountInput" type="number" step="0.01" min="${minNextBid}" value="${minNextBid}" required class="w-full pl-7 pr-3 py-2 text-sm font-semibold border border-amber-300 rounded-full bg-white focus:outline-none focus:border-ebayBlue" />
+              </div>
+              <button type="submit" class="bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-sm px-6 py-2 rounded-full transition">
+                Place Bid (USD)
+              </button>
+            </form>
+            <p class="text-[11px] text-amber-800">Enter $${minNextBid} USD or more to become the highest bidder.</p>
+          </div>
+        `;
+      } else {
+        buyingControls = `
+          <div class="bg-surface border border-gray-200 rounded-xl p-4 space-y-3">
+            <div class="flex items-baseline justify-between">
+              <div>
+                <div class="text-xs text-gray-500 font-medium">Price (${p.buyingFormat})</div>
+                <div class="text-2xl font-extrabold text-gray-900">${formatPrice(p.price)}</div>
+              </div>
+              <span class="text-xs font-semibold text-emerald-700">${p.shipping}</span>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button onclick="addToCart(${p.id}); openDrawer('cart'); closeModal('productModal');" class="flex-1 bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-sm py-2.5 px-5 rounded-full transition shadow-xs">
+                Buy It Now
+              </button>
+              <button onclick="addToCart(${p.id})" class="flex-1 bg-blue-50 hover:bg-blue-100 text-ebayBlue border border-blue-200 font-bold text-sm py-2.5 px-5 rounded-full transition">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Make an Offer Box (shown for Make an Offer items)
+      const offerSection = p.buyingFormat === 'Make an Offer' ? `
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 space-y-2.5">
+          <div class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+            <span>🤝 Make an Offer to ${p.seller}</span>
+          </div>
+          <form onsubmit="handleMakeOffer(event, ${p.id})" class="flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+              <span class="absolute left-3 top-2.5 text-sm font-bold text-gray-500">$</span>
+              <input id="offerAmountInput" type="number" step="0.01" min="1" max="${p.price}" placeholder="Your offer in USD (e.g. ${(p.price * 0.9).toFixed(2)})" required class="w-full pl-7 pr-3 py-2 text-sm border border-emerald-300 rounded-full bg-white focus:outline-none focus:border-emerald-600" />
+            </div>
+            <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm px-5 py-2 rounded-full transition">
+              Send Offer
+            </button>
+          </form>
+          <div id="offerFeedback" class="hidden text-xs font-semibold text-emerald-800 bg-white border border-emerald-200 rounded-lg p-2.5"></div>
+        </div>
+      ` : '';
+
+      document.getElementById('productModalBody').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+          <!-- Left Column: Visual & Trust -->
+          <div class="md:col-span-5 space-y-3">
+            <div class="rounded-2xl overflow-hidden border border-gray-200">
+              ${getProductSVG(p.svgType, p.category)}
+            </div>
+            <button onclick="toggleWatchlist(${p.id}); openProductModal(${p.id});" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-full border text-sm font-semibold transition ${isWatched ? 'bg-red-50 border-red-200 text-ebayRed' : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'}">
+              <svg class="w-4 h-4 ${isWatched ? 'fill-ebayRed' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              <span>${isWatched ? 'Saved in Watchlist' : 'Add to Watchlist'}</span>
+            </button>
+            <div class="bg-surface rounded-xl p-3.5 border border-gray-200 text-xs space-y-1.5">
+              <div class="font-bold text-gray-900">Seller Information</div>
+              <div class="flex justify-between"><span class="text-gray-500">Store:</span><span class="font-semibold text-ebayBlue">${p.seller}</span></div>
+              <div class="flex justify-between"><span class="text-gray-500">Feedback:</span><span class="font-semibold text-emerald-700">${p.sellerFeedback} Positive</span></div>
+              <div class="flex justify-between"><span class="text-gray-500">Ships From:</span><span class="font-medium text-gray-800">${p.location}</span></div>
+            </div>
+          </div>
+
+          <!-- Right Column: Details, Buying Actions & Technical Specs -->
+          <div class="md:col-span-7 space-y-4">
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-gray-900 leading-snug">${p.title}</h2>
+              <div class="flex flex-wrap items-center gap-2 mt-2">
+                <span class="text-xs font-semibold bg-gray-100 text-gray-800 px-2.5 py-1 rounded-md">Brand: ${p.brand}</span>
+                <span class="text-xs font-semibold bg-blue-50 text-blue-800 px-2.5 py-1 rounded-md">Condition: ${p.condition}</span>
+              </div>
+            </div>
+
+            ${buyingControls}
+            ${offerSection}
+
+            <!-- Technical Specifications Table -->
+            <div class="border border-gray-200 rounded-xl overflow-hidden">
+              <div class="bg-surface px-4 py-2.5 border-b border-gray-200 flex items-center justify-between">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-gray-700">Technical Specifications &amp; Datasheet</h4>
+                <span class="text-[11px] font-semibold text-ebayBlue">Verified OEM Spec</span>
+              </div>
+              <div class="p-4">
+                <table class="w-full text-left border-collapse">
+                  <tbody>
+                    <tr class="border-b border-gray-100">
+                      <td class="py-2 pr-3 text-xs font-semibold text-gray-500 w-2/5">Manufacturer Part #</td>
+                      <td class="py-2 text-xs font-mono font-bold text-gray-900">${p.mpn}</td>
+                    </tr>
+                    <tr class="border-b border-gray-100">
+                      <td class="py-2 pr-3 text-xs font-semibold text-gray-500">Warranty</td>
+                      <td class="py-2 text-xs font-medium text-gray-900">${p.warranty}</td>
+                    </tr>
+                    <tr class="border-b border-gray-100">
+                      <td class="py-2 pr-3 text-xs font-semibold text-gray-500">Datasheet / Cert</td>
+                      <td class="py-2 text-xs font-medium text-gray-900">${p.datasheet}</td>
+                    </tr>
+                    ${specsRows}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      openModal('productModal');
+    }
+
+    // ==================== INTERACTIVE BIDDING & OFFERS ====================
+    function handlePlaceBid(e, productId) {
+      e.preventDefault();
+      const input = document.getElementById('bidAmountInput');
+      const bidVal = parseFloat(input.value);
+      const p = state.products.find(item => item.id === productId);
+      if (!p) return;
+
+      if (isNaN(bidVal) || bidVal <= p.price) {
+        showToast('Please enter a bid higher than the current bid.', 'error');
+        return;
+      }
+
+      p.price = bidVal;
+      p.bids = (p.bids || 0) + 1;
+      renderProducts();
+      openProductModal(productId);
+      showToast(`Bid placed! You are now leading at ${formatPrice(p.price)}.`, 'success');
+    }
+
+    function handleMakeOffer(e, productId) {
+      e.preventDefault();
+      const input = document.getElementById('offerAmountInput');
+      const offerVal = parseFloat(input.value);
+      const p = state.products.find(item => item.id === productId);
+      if (!p || isNaN(offerVal) || offerVal <= 0) return;
+
+      const feedbackEl = document.getElementById('offerFeedback');
+      feedbackEl.classList.remove('hidden');
+      feedbackEl.innerHTML = `✅ Your offer of <strong>${formatPrice(offerVal)}</strong> for <strong>${p.mpn}</strong> has been sent to <strong>${p.seller}</strong>. Sellers typically respond within 2 hours.`;
+      input.value = '';
+      showToast(`Offer of ${formatPrice(offerVal)} sent to ${p.seller}!`, 'success');
+    }
+
+    // ==================== CART & WATCHLIST LOGIC ====================
+    function addToCart(productId) {
+      const existing = state.cart.find(item => item.productId === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ productId, qty: 1 });
+      }
+      updateBadges();
+      renderCartDrawer();
+      const p = state.products.find(item => item.id === productId);
+      showToast(`Added "${p.mpn}" to your cart.`, 'success');
+    }
+
+    function updateCartQty(productId, delta) {
+      const item = state.cart.find(c => c.productId === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter(c => c.productId !== productId);
+      }
+      updateBadges();
+      renderCartDrawer();
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter(c => c.productId !== productId);
+      updateBadges();
+      renderCartDrawer();
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+      const countEl = document.getElementById('cartDrawerCount');
+
+      const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      countEl.textContent = totalQty;
+
+      if (state.cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <div class="w-14 h-14 mx-auto rounded-full bg-surface flex items-center justify-center mb-3">
+              <svg class="w-7 h-7 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            </div>
+            <h4 class="font-bold text-gray-900">Your cart is empty</h4>
+            <p class="text-xs text-gray-500 mt-1">Browse electrical, automation, and test equipment to add items.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = state.cart.map(entry => {
+        const p = state.products.find(item => item.id === entry.productId);
+        if (!p) return '';
+        subtotal += p.price * entry.qty;
+        return `
+          <div class="flex gap-3 p-3 bg-surface rounded-xl border border-gray-200">
+            <div class="w-16 h-16 rounded-lg bg-white border border-gray-200 flex items-center justify-center shrink-0 text-xs font-mono font-bold text-ebayBlue text-center px-1">
+              ${p.brand}
+            </div>
+            <div class="flex-1 min-w-0">
+              <h4 class="text-xs font-bold text-gray-900 line-clamp-2 cursor-pointer hover:text-ebayBlue" onclick="closeDrawer('cart'); openProductModal(${p.id});">${p.title}</h4>
+              <div class="text-[11px] font-mono text-gray-500 mt-0.5">MPN: ${p.mpn}</div>
+              <div class="flex items-center justify-between mt-2">
+                <span class="text-sm font-extrabold text-gray-900">${formatPrice(p.price * entry.qty)}</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="updateCartQty(${p.id}, -1)" class="w-6 h-6 rounded-md bg-white border border-gray-300 font-bold text-xs hover:bg-gray-100">-</button>
+                  <span class="text-xs font-bold w-5 text-center">${entry.qty}</span>
+                  <button onclick="updateCartQty(${p.id}, 1)" class="w-6 h-6 rounded-md bg-white border border-gray-300 font-bold text-xs hover:bg-gray-100">+</button>
+                  <button onclick="removeFromCart(${p.id})" class="ml-1 text-gray-400 hover:text-ebayRed text-xs font-bold" title="Remove">&times;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+      footer.classList.remove('hidden');
+    }
+
+    function handleCheckout() {
+      const orderNum = 'OEM-' + Math.floor(100000 + Math.random() * 900000);
+      state.cart = [];
+      updateBadges();
+      renderCartDrawer();
+      closeDrawer('cart');
+      showToast(`Order ${orderNum} confirmed! GST/Commercial invoice sent to your email.`, 'success');
+    }
+
+    function toggleWatchlist(productId) {
+      const idx = state.watchlist.indexOf(productId);
+      const p = state.products.find(item => item.id === productId);
+      if (idx > -1) {
+        state.watchlist.splice(idx, 1);
+        showToast(`Removed "${p.mpn}" from Watchlist.`, 'info');
+      } else {
+        state.watchlist.push(productId);
+        showToast(`Saved "${p.mpn}" to Watchlist.`, 'success');
+      }
+      updateBadges();
+      renderProducts();
+      renderWatchlistDrawer();
+    }
+
+    function renderWatchlistDrawer() {
+      const container = document.getElementById('watchlistItemsContainer');
+      document.getElementById('watchlistDrawerCount').textContent = state.watchlist.length;
+
+      if (state.watchlist.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <h4 class="font-bold text-gray-900">No watched items yet</h4>
+            <p class="text-xs text-gray-500 mt-1">Click the heart icon on any listing to track prices and auctions.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.watchlist.map(id => {
+        const p = state.products.find(item => item.id === id);
+        if (!p) return '';
+        return `
+          <div class="p-3 bg-surface rounded-xl border border-gray-200 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-[10px] font-mono font-bold text-gray-500">MPN: ${p.mpn}</span>
+                <h4 onclick="closeDrawer('watchlist'); openProductModal(${p.id});" class="text-xs font-bold text-gray-900 hover:text-ebayBlue cursor-pointer line-clamp-2">${p.title}</h4>
+              </div>
+              <button onclick="toggleWatchlist(${p.id})" class="text-gray-400 hover:text-ebayRed font-bold text-base leading-none">&times;</button>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-sm font-extrabold text-gray-900">${formatPrice(p.price)}</span>
+              <div class="flex gap-1.5">
+                <button onclick="closeDrawer('watchlist'); openProductModal(${p.id});" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white border border-gray-300 hover:bg-gray-100">View</button>
+                ${p.buyingFormat !== 'Auction' ? `<button onclick="addToCart(${p.id})" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-ebayBlue text-white hover:bg-ebayBlueHover">+ Cart</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateBadges() {
+      const cartTotal = state.cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartBadge').textContent = cartTotal;
+      document.getElementById('watchlistBadge').textContent = state.watchlist.length;
+    }
+
+    // ==================== SELL ON OEMEASY FORM ====================
+    function openSellModal() {
+      openModal('sellModal');
+    }
+
+    function handleSellSubmit(e) {
+      e.preventDefault();
+      const title = document.getElementById('sellTitle').value.trim();
+      const mpn = document.getElementById('sellMpn').value.trim().toUpperCase();
+      const brand = document.getElementById('sellBrand').value.trim();
+      const category = document.getElementById('sellCategory').value;
+      const condition = document.getElementById('sellCondition').value;
+      const buyingFormat = document.getElementById('sellFormat').value;
+      const price = parseFloat(document.getElementById('sellPrice').value);
+      const specsNote = document.getElementById('sellSpecs').value.trim() || 'Standard OEM Industrial Grade';
+
+      const svgMap = {
+        'Electrical Equipment & Supplies': 'mcb',
+        'Industrial Automation & Motion Control': 'plc',
+        'Test & Measurement': 'multimeter'
+      };
+
+      const newProduct = {
+        id: Date.now(),
+        title,
+        mpn,
+        brand,
+        category,
+        condition,
+        buyingFormat,
+        price,
+        bids: buyingFormat === 'Auction' ? 0 : undefined,
+        timeLeft: buyingFormat === 'Auction' ? '3d 0h left' : undefined,
+        shipping: 'Free Standard Shipping',
+        seller: state.user ? state.user.name.replace(/\s+/g, '_') : 'Verified_OEM_Seller',
+        sellerFeedback: '100%',
+        location: 'New Seller Listing',
+        svgType: svgMap[category] || 'plc',
+        warranty: '90-Day oemeasy Seller Warranty',
+        datasheet: specsNote,
+        specs: { "Notes": specsNote, "Listing Type": buyingFormat },
+        isDeal: false
+      };
+
+      state.products.unshift(newProduct);
+      document.getElementById('sellForm').reset();
+      closeModal('sellModal');
+      renderBrandFilters();
+      resetAllFilters(false);
+      showToast(`Listing "${mpn}" is now live on oemeasy.com!`, 'success');
+      scrollToGrid();
+    }
+
+    // ==================== AUTH MODAL ====================
+    function openAuthModal(mode) {
+      document.getElementById('authModalTitle').textContent = mode === 'register'
+        ? 'Create your oemeasy.com Account'
+        : 'Sign in to oemeasy.com';
+      document.getElementById('authSubmitBtn').textContent = mode === 'register' ? 'Create Account' : 'Sign In';
+      openModal('authModal');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('authName').value.trim();
+      const email = document.getElementById('authEmail').value.trim();
+      state.user = { name, email };
+      document.getElementById('userGreeting').innerHTML = `
+        <span class="text-gray-700 font-semibold">Hi, <span class="text-ebayBlue">${name}</span></span>
+        <button onclick="signOutUser()" class="text-gray-400 hover:text-gray-700 underline ml-1 text-xs">(Sign out)</button>
+      `;
+      closeModal('authModal');
+      showToast(`Welcome to oemeasy.com, ${name}!`, 'success');
+    }
+
+    function signOutUser() {
+      state.user = null;
+      document.getElementById('userGreeting').innerHTML = `
+        <span class="text-gray-600 hidden sm:inline">Hi!</span>
+        <button onclick="openAuthModal('signin')" class="text-ebayBlue hover:underline font-medium">Sign in</button>
+        <span class="text-gray-400">or</span>
+        <button onclick="openAuthModal('register')" class="text-ebayBlue hover:underline font-medium">register</button>
+      `;
+      showToast('Signed out successfully.', 'info');
+    }
+
+    // ==================== FILTER CONTROLS ====================
+    function handleLiveSearch(val) {
+      state.filters.search = val;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !val);
+      renderProducts();
+    }
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      renderProducts();
+      scrollToGrid();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleLiveSearch('');
+    }
+
+    function setCategory(cat) {
+      state.filters.category = cat;
+      state.filters.dealsOnly = false;
+      document.getElementById('headerCategorySelect').value = cat;
+
+      // Sync sidebar radios
+      document.querySelectorAll('input[name="sidebarCategory"]').forEach(r => {
+        r.checked = (r.value === cat);
+      });
+
+      // Sync horizontal category tabs
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        const active = btn.getAttribute('data-cat-tab') === cat;
+        btn.className = active
+          ? 'cat-tab px-3 py-1.5 rounded-full font-semibold whitespace-nowrap transition bg-gray-900 text-white'
+          : 'cat-tab px-3 py-1.5 rounded-full font-medium whitespace-nowrap transition text-gray-700 hover:bg-gray-200';
+      });
+
+      renderProducts();
+    }
+
+    function setBuyingFormat(format) {
+      state.filters.buyingFormat = format;
+      document.querySelectorAll('.format-btn').forEach(btn => {
+        const active = btn.getAttribute('data-format') === format;
+        btn.className = active
+          ? 'format-btn text-xs font-semibold px-2.5 py-2 rounded-lg border bg-gray-900 text-white border-gray-900 transition'
+          : 'format-btn text-xs font-medium px-2.5 py-2 rounded-lg border bg-white text-gray-700 border-gray-300 hover:border-gray-500 transition';
+      });
+      renderProducts();
+    }
+
+    function toggleConditionFilter(cond) {
+      const idx = state.filters.conditions.indexOf(cond);
+      if (idx > -1) state.filters.conditions.splice(idx, 1);
+      else state.filters.conditions.push(cond);
+
+      document.querySelectorAll('.condition-checkbox').forEach(cb => {
+        cb.checked = state.filters.conditions.includes(cb.value);
+      });
+      renderProducts();
+    }
+
+    function toggleBrandFilter(brand) {
+      const idx = state.filters.brands.indexOf(brand);
+      if (idx > -1) state.filters.brands.splice(idx, 1);
+      else state.filters.brands.push(brand);
+      renderBrandFilters();
+      renderProducts();
+    }
+
+    function setSort(sortVal) {
+      state.filters.sort = sortVal;
+      document.getElementById('desktopSortSelect').value = sortVal;
+      document.getElementById('mobileSortSelect').value = sortVal;
+      renderProducts();
+    }
+
+    function applyDailyDeals() {
+      state.filters.dealsOnly = true;
+      renderProducts();
+      scrollToGrid();
+      showToast('Showing Daily Industrial Deals', 'info');
+    }
+
+    function clearDealsFilter() {
+      state.filters.dealsOnly = false;
+      renderProducts();
+    }
+
+    function resetAllFilters(notify = false) {
+      state.filters = {
+        search: '',
+        category: 'All',
+        conditions: [],
+        buyingFormat: 'All',
+        brands: [],
+        sort: 'best',
+        dealsOnly: false
+      };
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('desktopSortSelect').value = 'best';
+      document.getElementById('mobileSortSelect').value = 'best';
+      document.querySelectorAll('.condition-checkbox').forEach(cb => cb.checked = false);
+      setCategory('All');
+      setBuyingFormat('All');
+      renderBrandFilters();
+      if (notify) showToast('All filters cleared.', 'info');
+    }
+
+    // ==================== UI UTILITIES (MODALS, DRAWERS, TOASTS) ====================
+    function toggleMobileFilters() {
+      const sidebar = document.getElementById('filterSidebar');
+      sidebar.classList.toggle('hidden');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function openDrawer(type) {
+      const drawer = document.getElementById(type + 'Drawer');
+      const overlay = document.getElementById(type + 'DrawerOverlay');
+      if (type === 'cart') renderCartDrawer();
+      if (type === 'watchlist') renderWatchlistDrawer();
+      overlay.classList.remove('hidden');
+      drawer.classList.remove('translate-x-full');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeDrawer(type) {
+      const drawer = document.getElementById(type + 'Drawer');
+      const overlay = document.getElementById(type + 'DrawerOverlay');
+      drawer.classList.add('translate-x-full');
+      overlay.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function scrollToGrid() {
+      document.getElementById('marketplaceGridSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const colors = {
+        success: 'bg-gray-900 text-white border-emerald-500',
+        error: 'bg-red-700 text-white border-red-900',
+        info: 'bg-gray-900 text-white border-ebayBlue'
+      };
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto border-l-4 ${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all duration-300`;
+      toast.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="text-white/70 hover:text-white font-bold">&times;</button>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    // Close modals on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['productModal', 'sellModal', 'authModal'].forEach(closeModal);
+        closeDrawer('cart');
+        closeDrawer('watchlist');
+      }
+    });
+
+    // ==================== INITIALIZE APP ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBrandFilters();
+      renderProducts();
+      updateBadges();
+    });
+  </script>
+</body>
+</html>
