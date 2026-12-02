@@ -13,11 +13,23 @@ function BrandUrlSyncInner() {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   const router = useRouter();
-  const { brands, setBrands } = useFilterStore();
+  const { brands, setBrands, setSearchQuery } = useFilterStore();
 
   const brandParam = searchParams.get('brand') ?? '';
+  const queryParam = searchParams.get('q') ?? '';
   const prevBrandParamRef = useRef<string | null>(null);
+  const prevQueryParamRef = useRef<string | null>(null);
   const prevBrandsRef = useRef<string[] | null>(null);
+
+  // 0. Sync ?q= URL search param -> Zustand searchQuery when URL query changes
+  useEffect(() => {
+    if (prevQueryParamRef.current === queryParam) return;
+    prevQueryParamRef.current = queryParam;
+
+    if (queryParam) {
+      setSearchQuery(queryParam);
+    }
+  }, [queryParam, setSearchQuery]);
 
   // 1. Sync URL -> Zustand Store when ?brand= changes or page loads
   useEffect(() => {

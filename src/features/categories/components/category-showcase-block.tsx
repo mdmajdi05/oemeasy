@@ -8,6 +8,7 @@ import { Product } from '@/types';
 import { useCurrencyStore, useFilterStore, useUIStore } from '@/store';
 import { ProductIllustration } from '@/components/common/product-illustration';
 import { useInView } from '@/lib/use-in-view';
+import { useIsHydrated, formatUsdFallback } from '@/lib/use-is-hydrated';
 import {
   Zap,
   Cpu,
@@ -35,6 +36,7 @@ export function CategoryShowcaseBlock({
   index,
 }: CategoryShowcaseBlockProps) {
   const router = useRouter();
+  const isHydrated = useIsHydrated();
   const { formatPrice } = useCurrencyStore();
   const { resetFilters, setCategory, setSearchQuery, toggleBrand } =
     useFilterStore();
@@ -109,7 +111,7 @@ export function CategoryShowcaseBlock({
                   Starting At
                 </span>
                 <span className="font-mono font-extrabold text-emerald-700">
-                  {formatPrice(lowestPrice)}
+                  {isHydrated ? formatPrice(lowestPrice) : formatUsdFallback(lowestPrice)}
                 </span>
               </div>
             )}
@@ -250,7 +252,7 @@ export function CategoryShowcaseBlock({
                   <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
                     <div>
                       <span className="font-mono text-base font-black text-slate-950 block leading-none">
-                        {formatPrice(product.price)}
+                        {isHydrated ? formatPrice(product.price) : formatUsdFallback(product.price)}
                       </span>
                       <span className="text-[10px] text-gray-400 font-medium">
                         {product.buyingFormat}

@@ -118,6 +118,7 @@ export function AboutSection() {
                     src="/images/about-industrial.jpg"
                     alt="Engineer testing industrial DIN-rail PLC modules and servo drives with a digital multimeter in the oemeasy verification lab"
                     fill
+                    loading="eager"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                   />

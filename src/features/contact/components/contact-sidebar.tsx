@@ -28,11 +28,7 @@ const WHY_ICON_MAP: Record<WhyChooseContactItem['iconName'], React.ElementType> 
   globe: Globe,
 };
 
-interface ContactSidebarProps {
-  onSelectRfq: () => void;
-}
-
-export function ContactSidebar({ onSelectRfq }: ContactSidebarProps) {
+export function ContactSidebar() {
   return (
     <div className="space-y-4">
       {/* ==================== 1. GET IN TOUCH DIRECTLY ==================== */}
@@ -190,14 +186,13 @@ export function ContactSidebar({ onSelectRfq }: ContactSidebarProps) {
           For structured procurement requests with product specs, quantities,
           and timelines.
         </p>
-        <button
-          type="button"
-          onClick={onSelectRfq}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-ebayBlue hover:text-ebayBlueHover hover:underline cursor-pointer group"
+        <Link
+          href="/rfq"
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-ebayBlue hover:text-ebayBlueHover hover:underline group"
         >
           <span>Submit RFQ</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-        </button>
+        </Link>
       </div>
 
       {/* ==================== 6. QUICK ANSWERS? ==================== */}

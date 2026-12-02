@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { BLOG_ARTICLES, BlogArticle } from '@/data/blog-content';
 import { useProductStore, useCurrencyStore, useUIStore } from '@/store';
 import { ProductIllustration } from '@/components/common/product-illustration';
+import { useIsHydrated, formatUsdFallback } from '@/lib/use-is-hydrated';
 import {
   ChevronRight,
   ArrowLeft,
@@ -20,6 +21,7 @@ interface BlogArticleViewProps {
 }
 
 export function BlogArticleView({ article }: BlogArticleViewProps) {
+  const isHydrated = useIsHydrated();
   const { products } = useProductStore();
   const { formatPrice } = useCurrencyStore();
   const { openProductModal } = useUIStore();
@@ -243,7 +245,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
                           {product.mpn}
                         </span>
                         <span className="font-mono text-xs font-black text-ebayBlue shrink-0">
-                          {formatPrice(product.price)}
+                          {isHydrated ? formatPrice(product.price) : formatUsdFallback(product.price)}
                         </span>
                       </div>
 
@@ -255,12 +257,22 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
                 ))}
               </div>
 
-              <div className="mt-5 pt-4 border-t border-gray-200 flex flex-col gap-2">
+              <div className="mt-5 pt-4 border-t border-gray-200 flex flex-col gap-2.5">
                 <Link
                   href="/categories"
                   className="w-full inline-flex items-center justify-center gap-1.5 bg-transparent border-2 border-ebayBlue text-ebayBlue hover:bg-ebayBlue hover:text-white font-bold text-xs py-2.5 rounded-full transition"
                 >
                   <span>Browse All Hardware Divisions</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+
+                <Link
+                  href={`/rfq?mpn=${encodeURIComponent(
+                    article.relatedMpns[0] || ''
+                  )}`}
+                  className="w-full inline-flex items-center justify-center gap-1 text-xs font-bold text-slate-700 hover:text-ebayBlue py-1 transition"
+                >
+                  <span>Request Bulk Quote (RFQ)</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

@@ -61,12 +61,13 @@ export function FeaturedPostCard({ article }: FeaturedPostCardProps) {
                   Covered MPNs:
                 </span>
                 {article.relatedMpns.map((mpn) => (
-                  <span
+                  <Link
                     key={mpn}
-                    className="font-mono text-[11px] font-bold bg-slate-50 text-slate-800 border border-gray-200 px-2.5 py-0.5 rounded-md"
+                    href={`/category/all?q=${encodeURIComponent(mpn)}`}
+                    className="font-mono text-[11px] font-bold bg-slate-50 hover:bg-blue-50 text-slate-800 hover:text-ebayBlue border border-gray-200 hover:border-blue-300 px-2.5 py-0.5 rounded-md transition-colors"
                   >
                     {mpn}
-                  </span>
+                  </Link>
                 ))}
               </div>
             </div>

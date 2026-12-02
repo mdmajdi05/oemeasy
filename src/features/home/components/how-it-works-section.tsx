@@ -95,7 +95,7 @@ export function HowItWorksSection() {
           </div>
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight leading-tight">
-            How <span className="text-ebayBlue">oemeasy.com</span> Works
+            How <span className="text-ebayBlue">oemeasy</span> Works
           </h2>
 
           <p className="text-sm sm:text-base text-gray-600 mt-2.5 leading-relaxed">

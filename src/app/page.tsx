@@ -14,6 +14,10 @@ import { TestimonialsSection } from '@/features/home/components/testimonials-sec
 import { FaqSection } from '@/features/home/components/faq-section';
 import { Footer } from '@/components/common/footer';
 import { ToastContainer } from '@/components/common/toast-container';
+import { JsonLd } from '@/components/common/json-ld';
+import { FAQ_ITEMS } from '@/data/home-content';
+import { INITIAL_PRODUCTS } from '@/data/mock-products';
+import { buildFaqSchema, buildProductItemListSchema } from '@/lib/seo';
 
 // Modals & Drawers
 import { ProductDetailModal } from '@/features/products/components/product-detail-modal';
@@ -21,11 +25,19 @@ import { CartDrawer } from '@/features/cart/components/cart-drawer';
 import { WatchlistDrawer } from '@/features/watchlist/components/watchlist-drawer';
 import { SellModal } from '@/features/seller/components/sell-modal';
 import { AuthModal } from '@/features/auth/components/auth-modal';
+import { WelcomeInquiryModal } from '@/features/home/components/welcome-inquiry-modal';
 
 export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-gray-900 font-sans">
+      <JsonLd data={buildFaqSchema(FAQ_ITEMS)} />
+      <JsonLd
+        data={buildProductItemListSchema(
+          INITIAL_PRODUCTS,
+          'Featured Industrial OEM Spares & Automation Equipment'
+        )}
+      />
       {/* Toast Notifications */}
       <ToastContainer />
 
@@ -68,6 +80,7 @@ export default function HomePage() {
       <WatchlistDrawer />
       <SellModal />
       <AuthModal />
+      <WelcomeInquiryModal />
 
       {/* Footer */}
       <Footer />

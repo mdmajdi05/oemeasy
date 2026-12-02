@@ -3,14 +3,17 @@
 import React from 'react';
 import { useUIStore, useCartStore, useCurrencyStore } from '@/store';
 import { ProductIllustration } from '@/components/common/product-illustration';
+import { useIsHydrated } from '@/lib/use-is-hydrated';
 import { X, Trash2, Plus, Minus, ShoppingCart, ArrowRight } from 'lucide-react';
 
 export function CartDrawer() {
+  const isHydrated = useIsHydrated();
   const { activeDrawer, closeDrawer, showToast } = useUIStore();
   const { items, updateQuantity, removeFromCart, clearCart, getSubtotal } =
     useCartStore();
   const { formatPrice } = useCurrencyStore();
 
+  const visibleItems = isHydrated ? items : [];
   const isOpen = activeDrawer === 'cart';
 
   const handleCheckout = () => {
@@ -45,7 +48,7 @@ export function CartDrawer() {
           <div className="flex items-center gap-2">
             <h3 className="font-extrabold text-gray-900 text-base">Shopping Cart</h3>
             <span className="text-xs font-bold bg-ebayBlue text-white px-2 py-0.5 rounded-full">
-              {items.reduce((acc, item) => acc + item.quantity, 0)}
+              {visibleItems.reduce((acc, item) => acc + item.quantity, 0)}
             </span>
           </div>
           <button
@@ -59,7 +62,7 @@ export function CartDrawer() {
 
         {/* Cart Item List */}
         <div className="flex-1 overflow-y-auto p-5 space-y-3">
-          {items.length === 0 ? (
+          {visibleItems.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-6 text-gray-500">
               <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-3">
                 <ShoppingCart className="w-8 h-8 text-gray-400" />
@@ -77,7 +80,7 @@ export function CartDrawer() {
               </button>
             </div>
           ) : (
-            items.map(({ product, quantity }) => (
+            visibleItems.map(({ product, quantity }) => (
               <div
                 key={product.id}
                 className="flex items-start gap-3 p-3 rounded-xl border border-gray-200 bg-white hover:border-gray-300 transition"
@@ -149,7 +152,7 @@ export function CartDrawer() {
         </div>
 
         {/* Footer Summary */}
-        {items.length > 0 && (
+        {visibleItems.length > 0 && (
           <div className="border-t border-gray-200 p-5 bg-surface space-y-3">
             <div className="flex items-center justify-between text-xs text-gray-600">
               <span>Shipping</span>

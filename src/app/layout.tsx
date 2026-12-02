@@ -1,10 +1,48 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/common/json-ld";
+import { ChatbotWidget } from "@/components/common/chatbot-widget";
+import {
+  SITE_CONFIG,
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+} from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "oemeasy.com | Industrial Electrical, Automation & Test Equipment Marketplace",
-  description:
-    "B2B Industrial Marketplace for Electrical Equipment, Automation & Motion Control, and Test Equipment.",
+  metadataBase: new URL(SITE_CONFIG.baseUrl),
+  title: {
+    default:
+      "oemeasy.com | Industrial Electrical, Automation & Test Equipment Marketplace",
+    template: "%s | oemeasy.com",
+  },
+  description: SITE_CONFIG.description,
+  keywords: [
+    "industrial spares",
+    "OEM automation parts",
+    "Siemens SIMATIC PLC",
+    "Allen-Bradley PowerFlex",
+    "Fluke multimeter",
+    "Schneider Electric MCB",
+    "ABB contactors",
+    "surplus electrical equipment",
+  ],
+  alternates: {
+    canonical: SITE_CONFIG.baseUrl,
+  },
+  openGraph: {
+    title:
+      "oemeasy.com | Industrial Electrical, Automation & Test Equipment Marketplace",
+    description: SITE_CONFIG.description,
+    url: SITE_CONFIG.baseUrl,
+    siteName: SITE_CONFIG.name,
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "oemeasy.com | Verified Industrial OEM Marketplace",
+    description: SITE_CONFIG.description,
+  },
 };
 
 export default function RootLayout({
@@ -30,7 +68,10 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-white text-gray-900 flex flex-col font-sans">
+        <JsonLd data={buildOrganizationSchema()} />
+        <JsonLd data={buildWebSiteSchema()} />
         {children}
+        <ChatbotWidget />
       </body>
     </html>
   );

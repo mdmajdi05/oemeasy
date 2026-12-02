@@ -9,9 +9,11 @@ import {
   useCartStore,
 } from '@/store';
 import { ProductIllustration } from '@/components/common/product-illustration';
+import { useIsHydrated } from '@/lib/use-is-hydrated';
 import { X, Trash2, Heart, ShoppingCart } from 'lucide-react';
 
 export function WatchlistDrawer() {
+  const isHydrated = useIsHydrated();
   const { activeDrawer, closeDrawer, openProductModal, showToast } =
     useUIStore();
   const { productIds, toggleWatchlist } = useWatchlistStore();
@@ -21,9 +23,11 @@ export function WatchlistDrawer() {
 
   const isOpen = activeDrawer === 'watchlist';
 
-  const watchedProducts = productIds
-    .map((id) => getProductById(id))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const watchedProducts = isHydrated
+    ? productIds
+        .map((id) => getProductById(id))
+        .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    : [];
 
   const handleMoveToCart = (product: (typeof watchedProducts)[0]) => {
     addToCart(product, 1);

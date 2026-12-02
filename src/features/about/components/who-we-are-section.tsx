@@ -186,6 +186,7 @@ export function WhoWeAreSection() {
                     src="/images/about-industrial.jpg"
                     alt="Engineer testing industrial automation hardware inside an oemeasy verification facility"
                     fill
+                    loading="eager"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                   />

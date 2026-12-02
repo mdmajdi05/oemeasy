@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import {
   useUIStore,
   useProductStore,
@@ -280,6 +281,22 @@ export function ProductDetailModal() {
                   <Shield className="w-4 h-4 shrink-0" />
                   <span>Eligible for oemeasy Money Back Guarantee</span>
                 </div>
+              </div>
+
+              {/* Bulk RFQ Cross-Link */}
+              <div className="bg-blue-50/70 border border-blue-200/70 rounded-xl px-4 py-3 flex items-center justify-between gap-3 text-xs">
+                <span className="font-semibold text-slate-800">
+                  Need bulk quantity or formal proforma invoice?
+                </span>
+                <Link
+                  href={`/rfq?mpn=${encodeURIComponent(
+                    product.mpn
+                  )}&brand=${encodeURIComponent(product.brand)}`}
+                  onClick={closeModal}
+                  className="font-bold text-ebayBlue hover:underline shrink-0"
+                >
+                  Request Quote (RFQ) →
+                </Link>
               </div>
             </div>
           </div>
