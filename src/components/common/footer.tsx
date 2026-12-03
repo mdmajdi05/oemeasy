@@ -6,9 +6,6 @@ import { BrandLogo } from '@/components/common/brand-logo';
 import { CONTACT_DETAILS, CONTACT_OFFICES } from '@/data/contact-content';
 import { useFilterStore, useUIStore } from '@/store';
 import {
-  ShieldCheck,
-  ClipboardCheck,
-  Zap,
   Phone,
   Mail,
   MapPin,
@@ -23,33 +20,6 @@ interface SocialLinkItem {
   colorClass: string;
   icon: React.ReactNode;
 }
-
-const TRUST_HIGHLIGHTS = [
-  {
-    id: 'guarantee',
-    title: 'oemeasy Money Back Guarantee',
-    description:
-      'Get the exact MPN & condition you ordered, or your full payment back.',
-    iconWrapClass: 'bg-blue-50 text-ebayBlue',
-    Icon: ShieldCheck,
-  },
-  {
-    id: 'calibrated',
-    title: 'Calibrated & Inspected Stock',
-    description:
-      'Test instruments with NIST/ISO calibration options & verified datasheets.',
-    iconWrapClass: 'bg-emerald-50 text-emerald-700',
-    Icon: ClipboardCheck,
-  },
-  {
-    id: 'freight',
-    title: 'Express Industrial Freight',
-    description:
-      'Same-day dispatch available on critical plant-down automation spares.',
-    iconWrapClass: 'bg-amber-50 text-amber-700',
-    Icon: Zap,
-  },
-] as const;
 
 const SOCIAL_LINKS: SocialLinkItem[] = [
   {
@@ -140,28 +110,6 @@ export function Footer() {
   return (
     <footer className="bg-surface border-t border-gray-200 mt-14 select-none">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        {/* Buyer Protection Trust Strip */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pb-8 mb-9 border-b border-gray-200">
-          {TRUST_HIGHLIGHTS.map(({ id, title, description, iconWrapClass, Icon }) => (
-            <div
-              key={id}
-              className="flex items-start gap-3.5 bg-white p-4 rounded-xl border border-gray-200 shadow-2xs hover:border-gray-300 transition-colors"
-            >
-              <div
-                className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${iconWrapClass}`}
-              >
-                <Icon className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="font-bold text-sm text-gray-900">{title}</h4>
-                <p className="text-xs text-gray-600 mt-0.5 leading-relaxed">
-                  {description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-
         {/* Structured Main Footer Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 text-xs sm:text-sm">
           {/* Column 1: Brand + Direct Channels + Social Connect */}

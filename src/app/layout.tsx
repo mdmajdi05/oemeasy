@@ -48,8 +48,12 @@ export const metadata: Metadata = {
     google: "1UGdppCMnIeCKqlVtHkII6pGtQi5waI9nIETx2v_0L0",
   },
   icons: {
-    icon: { url: "/icon.svg", type: "image/svg+xml" },
-    apple: "/oem-icon",
+    icon: [
+      { url: "/icon.svg?v=2", type: "image/svg+xml" },
+      { url: "/oem-icon?v=2", sizes: "180x180", type: "image/png" },
+    ],
+    shortcut: "/icon.svg?v=2",
+    apple: "/oem-icon?v=2",
   },
 };
 

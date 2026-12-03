@@ -1,5 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { BLOG_ARTICLES } from '@/data/blog-content';
+import { OEM_BRANDS } from '@/data/brands-content';
+import { INITIAL_PRODUCTS } from '@/data/mock-products';
+import { productHref } from '@/lib/product-routes';
 import { absoluteUrl } from '@/lib/seo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -54,12 +57,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'electrical-equipment',
     'industrial-automation-motion-control',
     'test-and-measurement',
-    'all',
   ].map((slug) => ({
     url: absoluteUrl(`/category/${slug}`),
     lastModified: now,
     changeFrequency: 'daily',
     priority: 0.85,
+  }));
+
+  const brandRoutes: MetadataRoute.Sitemap = OEM_BRANDS.map((brand) => ({
+    url: absoluteUrl(`/brands/${brand.slug}`),
+    lastModified: now,
+    changeFrequency: 'weekly',
+    priority: 0.8,
+  }));
+
+  const productRoutes: MetadataRoute.Sitemap = INITIAL_PRODUCTS.map((product) => ({
+    url: absoluteUrl(productHref(product)),
+    lastModified: now,
+    changeFrequency: 'weekly',
+    priority: 0.8,
   }));
 
   const blogRoutes: MetadataRoute.Sitemap = BLOG_ARTICLES.map((article) => {
@@ -72,5 +88,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...staticRoutes, ...categoryRoutes, ...blogRoutes];
+  return [...staticRoutes, ...categoryRoutes, ...brandRoutes, ...productRoutes, ...blogRoutes];
 }

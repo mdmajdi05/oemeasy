@@ -34,12 +34,6 @@ const CATEGORY_META: Record<
       'Order NIST-calibrated Fluke multimeters, Keysight oscilloscopes, process calibrators, and FLIR thermal cameras with traceable test reports.',
     filterKey: 'Test & Measurement',
   },
-  all: {
-    title: 'All Industrial OEM Listings & Surplus Inventory',
-    description:
-      'Search all verified industrial spare parts, automation controllers, electrical switchgear, and lab test instruments on oemeasy.com.',
-    filterKey: 'All',
-  },
 };
 
 export async function generateMetadata({
@@ -49,7 +43,18 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const canonicalKey = normalizeCategorySlug(slug);
-  const meta = CATEGORY_META[canonicalKey] || CATEGORY_META.all;
+
+  if (canonicalKey === 'all') {
+    return buildPageMetadata({
+      title: 'All Industrial Hardware Categories & Live Inventory',
+      description:
+        'Filter and shop verified electrical distribution equipment, PLCs, VFDs, servo motors, and calibrated test & measurement instruments.',
+      path: '/category',
+    });
+  }
+
+  const meta =
+    CATEGORY_META[canonicalKey] || CATEGORY_META['electrical-equipment'];
 
   return buildPageMetadata({
     title: meta.title,
@@ -68,16 +73,21 @@ export default async function CategorySlugLayout({
   const { slug } = await params;
   const lowerSlug = slug.toLowerCase();
 
-  if (CATEGORY_SLUG_ALIASES[lowerSlug]) {
-    permanentRedirect(`/category/${CATEGORY_SLUG_ALIASES[lowerSlug]}`);
+  if (lowerSlug === 'all' || lowerSlug === 'search') {
+    permanentRedirect('/category');
   }
 
-  const meta = CATEGORY_META[lowerSlug] || CATEGORY_META.all;
+  if (CATEGORY_SLUG_ALIASES[lowerSlug]) {
+    const target = CATEGORY_SLUG_ALIASES[lowerSlug];
+    permanentRedirect(target === 'all' ? '/category' : `/category/${target}`);
+  }
 
-  const matchingProducts =
-    meta.filterKey === 'All'
-      ? INITIAL_PRODUCTS
-      : INITIAL_PRODUCTS.filter((p) => p.category === meta.filterKey);
+  const meta =
+    CATEGORY_META[lowerSlug] || CATEGORY_META['electrical-equipment'];
+
+  const matchingProducts = INITIAL_PRODUCTS.filter(
+    (p) => p.category === meta.filterKey
+  );
 
   return (
     <>

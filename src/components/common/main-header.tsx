@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { BrandLogo } from '@/components/common/brand-logo';
-import { categoryToSlug } from '@/lib/category-routes';
+import { categoryHref } from '@/lib/category-routes';
 import { useIsHydrated } from '@/lib/use-is-hydrated';
 import {
   useFilterStore,
@@ -67,24 +67,21 @@ export function MainHeader() {
     pathname?.startsWith('/rfq') ||
     pathname?.startsWith('/contact');
 
-  const resolveCategorySlug = (cat: Category | 'All'): string =>
-    categoryToSlug(cat);
-
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const targetSlug = resolveCategorySlug(category);
+    const targetUrl = categoryHref(category);
 
     if (searchQuery.trim()) {
       showToast(`Showing results for "${searchQuery}"`, 'info');
     }
 
     if (!pathname?.startsWith('/category')) {
-      router.push(`/category/${targetSlug}`);
+      router.push(targetUrl);
       return;
     }
 
-    if (category !== 'All' && !pathname.includes(targetSlug)) {
-      router.push(`/category/${targetSlug}`);
+    if (category !== 'All' && pathname !== targetUrl) {
+      router.push(targetUrl);
     } else {
       document
         .getElementById('marketplaceSection')
@@ -104,12 +101,9 @@ export function MainHeader() {
     setCategory(cat);
     setBuyingFormat(format);
 
-    const targetSlug = resolveCategorySlug(cat);
-    if (
-      !pathname?.startsWith('/category') ||
-      (cat !== 'All' && !pathname.includes(targetSlug))
-    ) {
-      router.push(`/category/${targetSlug}`);
+    const targetUrl = categoryHref(cat);
+    if (!pathname?.startsWith('/category') || pathname !== targetUrl) {
+      router.push(targetUrl);
     } else {
       document
         .getElementById('marketplaceSection')

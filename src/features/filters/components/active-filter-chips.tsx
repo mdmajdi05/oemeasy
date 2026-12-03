@@ -36,15 +36,15 @@ export function ActiveFilterChips() {
 
   const handleClearCategory = () => {
     setCategory('All');
-    if (pathname?.startsWith('/category/') && pathname !== '/category/all') {
-      router.push('/category/all', { scroll: false });
+    if (pathname?.startsWith('/category/')) {
+      router.push('/category', { scroll: false });
     }
   };
 
   const handleClearAll = () => {
     resetFilters();
-    if (pathname?.startsWith('/category/') && pathname !== '/category/all') {
-      router.push('/category/all', { scroll: false });
+    if (pathname?.startsWith('/category/')) {
+      router.push('/category', { scroll: false });
     }
   };
 

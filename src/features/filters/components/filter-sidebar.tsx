@@ -3,7 +3,7 @@
 import React from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useFilterStore, useProductStore } from '@/store';
-import { categoryToSlug } from '@/lib/category-routes';
+import { categoryHref } from '@/lib/category-routes';
 import { Category, BuyingFormat, Condition } from '@/types';
 
 interface FilterSidebarProps {
@@ -62,10 +62,7 @@ export function FilterSidebar({ className, onFilterChange }: FilterSidebarProps)
     onFilterChange?.();
 
     if (pathname?.startsWith('/category')) {
-      const targetUrl =
-        selected === 'All' && pathname === '/category'
-          ? '/category'
-          : `/category/${categoryToSlug(selected)}`;
+      const targetUrl = categoryHref(selected);
       if (pathname !== targetUrl) {
         router.push(targetUrl, { scroll: false });
       }
@@ -83,8 +80,8 @@ export function FilterSidebar({ className, onFilterChange }: FilterSidebarProps)
             onClick={() => {
               resetFilters();
               onFilterChange?.();
-              if (pathname?.startsWith('/category/') && pathname !== '/category/all') {
-                router.push('/category/all', { scroll: false });
+              if (pathname?.startsWith('/category/')) {
+                router.push('/category', { scroll: false });
               }
             }}
             className="text-xs font-semibold text-ebayBlue hover:underline cursor-pointer"

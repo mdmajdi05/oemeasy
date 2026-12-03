@@ -63,7 +63,7 @@ export function FeaturedPostCard({ article }: FeaturedPostCardProps) {
                 {article.relatedMpns.map((mpn) => (
                   <Link
                     key={mpn}
-                    href={`/category/all?q=${encodeURIComponent(mpn)}`}
+                    href={`/category?q=${encodeURIComponent(mpn)}`}
                     className="font-mono text-[11px] font-bold bg-slate-50 hover:bg-blue-50 text-slate-800 hover:text-ebayBlue border border-gray-200 hover:border-blue-300 px-2.5 py-0.5 rounded-md transition-colors"
                   >
                     {mpn}

@@ -29,6 +29,7 @@ export type SvgType =
 
 export interface Product {
   id: number;
+  slug?: string;
   title: string;
   mpn: string;
   brand: string;

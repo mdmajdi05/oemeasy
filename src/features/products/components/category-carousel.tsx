@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   useProductStore,
   useCurrencyStore,
@@ -9,6 +10,7 @@ import {
   useUIStore,
 } from '@/store';
 import { ProductIllustration } from '@/components/common/product-illustration';
+import { productHref } from '@/lib/product-routes';
 import { useIsHydrated, formatUsdFallback } from '@/lib/use-is-hydrated';
 import { Product } from '@/types';
 import {
@@ -26,10 +28,11 @@ export function CategoryCarousel({
   categoryName = 'Electrical Equipment & Supplies',
 }: CategoryCarouselProps) {
   const isHydrated = useIsHydrated();
+  const router = useRouter();
   const { products } = useProductStore();
   const { formatPrice } = useCurrencyStore();
   const { toggleWatchlist, isWatchlisted } = useWatchlistStore();
-  const { openProductModal, showToast } = useUIStore();
+  const { showToast } = useUIStore();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -107,7 +110,7 @@ export function CategoryCarousel({
   };
 
   const handleCardClick = (product: Product) => {
-    openProductModal(product.id);
+    router.push(productHref(product));
   };
 
   const handleWatchlist = (e: React.MouseEvent, productId: number) => {
@@ -300,7 +303,10 @@ export function CategoryCarousel({
                         </span>
                       </div>
 
-                      <div
+                      <Link
+                        href={productHref(product)}
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`View ${product.title}`}
                         className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition shadow-2xs shrink-0 ${
                           isHighlight
                             ? 'bg-ebayBlue text-white shadow-sm'
@@ -308,7 +314,7 @@ export function CategoryCarousel({
                         }`}
                       >
                         <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                      </div>
+                      </Link>
                     </div>
                   </div>
                 </div>

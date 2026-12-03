@@ -101,7 +101,7 @@ export function buildWebSiteSchema() {
     url: SITE_CONFIG.baseUrl,
     potentialAction: {
       '@type': 'SearchAction',
-      target: `${SITE_CONFIG.baseUrl}/category/all?q={search_term_string}`,
+      target: `${SITE_CONFIG.baseUrl}/category?q={search_term_string}`,
       'query-input': 'required name=search_term_string',
     },
   };
@@ -164,6 +164,41 @@ export function buildArticleSchema(article: BlogArticle) {
   };
 }
 
+import { productHref } from '@/lib/product-routes';
+
+function toProductSchemaFields(product: Product) {
+  return {
+    '@type': 'Product',
+    name: product.title,
+    mpn: product.mpn,
+    sku: product.mpn,
+    url: absoluteUrl(productHref(product)),
+    brand: {
+      '@type': 'Brand',
+      name: product.brand,
+    },
+    category: product.category,
+    description: product.datasheet,
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'USD',
+      price: product.price.toFixed(2),
+      availability: 'https://schema.org/InStock',
+      itemCondition: product.condition.includes('New')
+        ? 'https://schema.org/NewCondition'
+        : 'https://schema.org/RefurbishedCondition',
+      url: absoluteUrl(productHref(product)),
+    },
+  };
+}
+
+export function buildProductSchema(product: Product) {
+  return {
+    '@context': 'https://schema.org',
+    ...toProductSchemaFields(product),
+  };
+}
+
 export function buildProductItemListSchema(products: Product[], listName: string) {
   return {
     '@context': 'https://schema.org',
@@ -173,27 +208,7 @@ export function buildProductItemListSchema(products: Product[], listName: string
     itemListElement: products.map((product, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      item: {
-        '@type': 'Product',
-        name: product.title,
-        mpn: product.mpn,
-        sku: product.mpn,
-        brand: {
-          '@type': 'Brand',
-          name: product.brand,
-        },
-        category: product.category,
-        description: product.datasheet,
-        offers: {
-          '@type': 'Offer',
-          priceCurrency: 'USD',
-          price: product.price.toFixed(2),
-          availability: 'https://schema.org/InStock',
-          itemCondition: product.condition.includes('New')
-            ? 'https://schema.org/NewCondition'
-            : 'https://schema.org/RefurbishedCondition',
-        },
-      },
+      item: toProductSchemaFields(product),
     })),
   };
 }

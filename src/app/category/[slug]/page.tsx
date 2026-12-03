@@ -58,15 +58,6 @@ const CATEGORY_MAP: Record<string, CategoryConfig> = {
       'NIST-traceable 4-channel digital oscilloscopes, true-RMS industrial multimeters, infrared thermal cameras, and documenting process calibrators.',
     gradient: 'from-indigo-950 via-slate-950 to-blue-950',
   },
-  all: {
-    name: 'All',
-    icon: '🏭',
-    title: 'All Industrial Equipment & Supplies',
-    tagline: 'COMPLETE INVENTORY CATALOG',
-    description:
-      'Search and browse verified OEM inventory across electrical distribution, industrial automation, PLCs, drives, and test & measurement equipment.',
-    gradient: 'from-slate-950 via-blue-950 to-slate-900',
-  },
 };
 
 export default function CategoryPage() {

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   useProductStore,
   useCurrencyStore,
@@ -9,6 +10,7 @@ import {
   useUIStore,
 } from '@/store';
 import { ProductIllustration } from '@/components/common/product-illustration';
+import { productHref } from '@/lib/product-routes';
 import { useIsHydrated, formatUsdFallback } from '@/lib/use-is-hydrated';
 import {
   Sparkles,
@@ -25,10 +27,11 @@ import {
 
 export function TestMeasurementShowcase() {
   const isHydrated = useIsHydrated();
+  const router = useRouter();
   const { products } = useProductStore();
   const { formatPrice } = useCurrencyStore();
   const { toggleWatchlist, isWatchlisted } = useWatchlistStore();
-  const { openProductModal, showToast } = useUIStore();
+  const { showToast } = useUIStore();
 
   const [heroIndex, setHeroIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -138,7 +141,7 @@ export function TestMeasurementShowcase() {
                 {testProducts.map((product) => (
                   <div
                     key={product.id}
-                    onClick={() => openProductModal(product.id)}
+                    onClick={() => router.push(productHref(product))}
                     className="w-full shrink-0 h-full p-5 sm:p-6 flex flex-col justify-between cursor-pointer relative group"
                   >
                     {/* Background Faint Watermark */}
@@ -234,17 +237,14 @@ export function TestMeasurementShowcase() {
                         </span>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openProductModal(product.id);
-                        }}
-                        className="inline-flex items-center gap-1.5 bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-xs px-4 sm:px-5 py-2 rounded-full transition shadow-md hover:scale-105 active:scale-95 cursor-pointer whitespace-nowrap"
+                      <Link
+                        href={productHref(product)}
+                        onClick={(e) => e.stopPropagation()}
+                        className="inline-flex items-center gap-1.5 bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-xs px-4 sm:px-5 py-2 rounded-full transition shadow-md hover:scale-105 active:scale-95 whitespace-nowrap"
                       >
                         <span>View Specifications</span>
                         <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 ))}

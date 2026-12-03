@@ -32,6 +32,12 @@ export function categoryToSlug(
   return 'all';
 }
 
+/** Returns the single canonical URL path for a category filter (`All` maps to `/category`). */
+export function categoryHref(category: Category | 'All'): string {
+  if (category === 'All') return '/category';
+  return `/category/${categoryToSlug(category)}`;
+}
+
 /** Resolves a category slug (including legacy aliases) to its canonical slug. */
 export function normalizeCategorySlug(slug: string): string {
   const lower = slug.toLowerCase();

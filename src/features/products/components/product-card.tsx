@@ -1,32 +1,32 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import Link from 'next/link';
 import { Product } from '@/types';
 import { ProductIllustration } from '@/components/common/product-illustration';
+import { productHref } from '@/lib/product-routes';
+import { formatUsdFallback, useIsHydrated } from '@/lib/use-is-hydrated';
 import {
   useCurrencyStore,
   useCartStore,
   useWatchlistStore,
   useUIStore,
 } from '@/store';
-import { Heart, Check } from 'lucide-react';
+import { Heart, Check, Eye } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const [mounted, setMounted] = useState(false);
+  const isHydrated = useIsHydrated();
   const { formatPrice } = useCurrencyStore();
   const { addToCart } = useCartStore();
   const { toggleWatchlist, isWatchlisted } = useWatchlistStore();
   const { openProductModal, showToast } = useUIStore();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const isWatched = mounted ? isWatchlisted(product.id) : false;
+  const detailHref = productHref(product);
+  const isWatched = isHydrated ? isWatchlisted(product.id) : false;
 
   const handleWatchlistClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -68,20 +68,19 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <article className="group bg-white border border-gray-200 rounded-2xl overflow-hidden hover:shadow-lg hover:border-gray-300 transition flex flex-col">
       {/* Visual Area */}
-      <div
-        className="relative cursor-pointer"
-        onClick={() => openProductModal(product.id)}
-      >
-        <ProductIllustration
-          type={product.svgType}
-          category={product.category}
-        />
+      <div className="relative">
+        <Link href={detailHref} className="block cursor-pointer">
+          <ProductIllustration
+            type={product.svgType}
+            category={product.category}
+          />
 
-        {product.isDeal && (
-          <span className="absolute top-2.5 left-2.5 bg-ebayRed text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">
-            DAILY DEAL
-          </span>
-        )}
+          {product.isDeal && (
+            <span className="absolute top-2.5 left-2.5 bg-ebayRed text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">
+              DAILY DEAL
+            </span>
+          )}
+        </Link>
 
         <button
           type="button"
@@ -112,18 +111,17 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* Title */}
-        <h3
-          onClick={() => openProductModal(product.id)}
-          className="text-sm font-semibold text-gray-900 group-hover:text-ebayBlue cursor-pointer line-clamp-2 leading-snug mb-2"
-        >
-          {product.title}
+        <h3 className="text-sm font-semibold text-gray-900 group-hover:text-ebayBlue line-clamp-2 leading-snug mb-2">
+          <Link href={detailHref} className="hover:text-ebayBlue transition">
+            {product.title}
+          </Link>
         </h3>
 
         {/* Price & Buying Format */}
         <div className="mt-auto pt-2">
           <div className="flex items-baseline justify-between gap-2 flex-wrap">
             <span className="text-xl font-extrabold text-gray-900">
-              {mounted ? formatPrice(product.price) : `$${product.price.toFixed(2)}`}
+              {isHydrated ? formatPrice(product.price) : formatUsdFallback(product.price)}
             </span>
             {formatBadge}
           </div>
@@ -146,19 +144,30 @@ export function ProductCard({ product }: ProductCardProps) {
 
           {/* Action Buttons */}
           <div className="mt-3 flex items-center gap-2">
-            <button
-              onClick={() => openProductModal(product.id)}
-              className="flex-1 bg-surface hover:bg-gray-200 text-gray-900 font-semibold text-xs py-2.5 px-3 rounded-full border border-gray-300 transition cursor-pointer"
+            <Link
+              href={detailHref}
+              className="flex-1 text-center bg-surface hover:bg-gray-200 text-gray-900 font-semibold text-xs py-2.5 px-3 rounded-full border border-gray-300 transition"
             >
               {product.buyingFormat === 'Auction'
                 ? 'Place Bid'
                 : product.buyingFormat === 'Make an Offer'
                   ? 'Offer / Specs'
                   : 'View Specs'}
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => openProductModal(product.id)}
+              title="Quick view"
+              aria-label={`Quick view ${product.title}`}
+              className="w-9 h-9 shrink-0 rounded-full border border-gray-300 bg-white hover:bg-gray-100 text-gray-700 flex items-center justify-center transition cursor-pointer"
+            >
+              <Eye className="w-4 h-4" />
             </button>
 
             {product.buyingFormat !== 'Auction' && (
               <button
+                type="button"
                 onClick={handleAddToCart}
                 className="bg-ebayBlue hover:bg-ebayBlueHover text-white font-semibold text-xs py-2.5 px-3.5 rounded-full transition shadow-2xs cursor-pointer whitespace-nowrap"
               >
