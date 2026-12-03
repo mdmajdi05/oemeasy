@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { BrandLogo } from '@/components/common/brand-logo';
+import { categoryToSlug } from '@/lib/category-routes';
 import { useIsHydrated } from '@/lib/use-is-hydrated';
 import {
   useFilterStore,
@@ -28,7 +29,7 @@ import {
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'Categories', href: '/categories' },
+  { label: 'Categories', href: '/category' },
   { label: 'About Us', href: '/about' },
   { label: 'Brands', href: '/brands' },
   { label: 'Blog', href: '/blog' },
@@ -66,12 +67,8 @@ export function MainHeader() {
     pathname?.startsWith('/rfq') ||
     pathname?.startsWith('/contact');
 
-  const resolveCategorySlug = (cat: Category | 'All'): string => {
-    if (cat === 'Electrical Equipment & Supplies') return 'electrical';
-    if (cat === 'Industrial Automation & Motion Control') return 'automation';
-    if (cat === 'Test & Measurement') return 'test-measurement';
-    return 'all';
-  };
+  const resolveCategorySlug = (cat: Category | 'All'): string =>
+    categoryToSlug(cat);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -122,7 +119,7 @@ export function MainHeader() {
 
   const isNavActive = (href: string) =>
     pathname === href ||
-    (href === '/categories' && pathname?.startsWith('/category'));
+    (href === '/category' && pathname?.startsWith('/category'));
 
   const activeCurrencyLabel =
     isHydrated && currency === 'INR' ? '₹ INR' : '$ USD';

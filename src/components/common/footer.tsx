@@ -230,7 +230,7 @@ export function Footer() {
             <ul className="space-y-2.5 text-gray-600">
               <li>
                 <Link
-                  href="/categories"
+                  href="/category"
                   className="inline-flex items-center gap-1 hover:text-ebayBlue transition-colors"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
@@ -239,7 +239,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/category/electrical"
+                  href="/category/electrical-equipment"
                   onClick={() => setCategory('Electrical Equipment & Supplies')}
                   className="inline-flex items-center gap-1 hover:text-ebayBlue transition-colors"
                 >
@@ -249,7 +249,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/category/automation"
+                  href="/category/industrial-automation-motion-control"
                   onClick={() =>
                     setCategory('Industrial Automation & Motion Control')
                   }
@@ -261,7 +261,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/category/test-measurement"
+                  href="/category/test-and-measurement"
                   onClick={() => setCategory('Test & Measurement')}
                   className="inline-flex items-center gap-1 hover:text-ebayBlue transition-colors"
                 >

@@ -321,7 +321,7 @@ export function CategoryCarousel({
       {/* ==================== 5. BOTTOM EXPLORE BUTTON ==================== */}
       <div className="mt-6 sm:mt-8 text-center">
         <Link
-          href="/category/electrical"
+          href="/category/electrical-equipment"
           className="inline-flex items-center gap-2 bg-transparent border-2 border-ebayBlue text-ebayBlue hover:bg-ebayBlue hover:text-white font-bold text-xs sm:text-sm px-5 sm:px-7 py-2.5 sm:py-3 rounded-full transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
         >
           <span>Explore Electrical Equipment</span>

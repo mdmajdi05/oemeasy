@@ -100,19 +100,19 @@ export function HeroBanner() {
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-5 sm:mt-6">
               <Link
-                href="/category/electrical"
+                href="/category/electrical-equipment"
                 className="bg-white text-slate-900 hover:bg-blue-50 font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition shadow-sm hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 Shop Electrical
               </Link>
               <Link
-                href="/category/automation"
+                href="/category/industrial-automation-motion-control"
                 className="bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition shadow-sm hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 Shop Automation &amp; PLCs
               </Link>
               <Link
-                href="/category/test-measurement"
+                href="/category/test-and-measurement"
                 className="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition backdrop-blur-sm hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 Shop Test Equipment

@@ -1,10 +1,13 @@
 'use client';
 
 import React from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { useFilterStore } from '@/store';
 import { X } from 'lucide-react';
 
 export function ActiveFilterChips() {
+  const pathname = usePathname();
+  const router = useRouter();
   const {
     category,
     setCategory,
@@ -31,6 +34,20 @@ export function ActiveFilterChips() {
 
   if (!hasActiveFilters) return null;
 
+  const handleClearCategory = () => {
+    setCategory('All');
+    if (pathname?.startsWith('/category/') && pathname !== '/category/all') {
+      router.push('/category/all', { scroll: false });
+    }
+  };
+
+  const handleClearAll = () => {
+    resetFilters();
+    if (pathname?.startsWith('/category/') && pathname !== '/category/all') {
+      router.push('/category/all', { scroll: false });
+    }
+  };
+
   return (
     <div className="flex flex-wrap items-center gap-2 mb-4">
       {/* Category Chip */}
@@ -38,7 +55,7 @@ export function ActiveFilterChips() {
         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-blue-50 text-ebayBlue border border-blue-200">
           <span>Category: {category}</span>
           <button
-            onClick={() => setCategory('All')}
+            onClick={handleClearCategory}
             className="hover:opacity-75 cursor-pointer"
             aria-label="Remove category filter"
           >
@@ -125,7 +142,7 @@ export function ActiveFilterChips() {
 
       {/* Clear All */}
       <button
-        onClick={resetFilters}
+        onClick={handleClearAll}
         className="text-xs font-semibold text-ebayBlue hover:underline ml-1 cursor-pointer"
       >
         Clear all

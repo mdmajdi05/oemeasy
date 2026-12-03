@@ -1,7 +1,9 @@
 'use client';
 
 import React from 'react';
+import { usePathname, useRouter } from 'next/navigation';
 import { useFilterStore, useProductStore } from '@/store';
+import { categoryToSlug } from '@/lib/category-routes';
 import { Category, BuyingFormat, Condition } from '@/types';
 
 interface FilterSidebarProps {
@@ -10,6 +12,8 @@ interface FilterSidebarProps {
 }
 
 export function FilterSidebar({ className, onFilterChange }: FilterSidebarProps) {
+  const pathname = usePathname();
+  const router = useRouter();
   const {
     category,
     setCategory,
@@ -53,6 +57,21 @@ export function FilterSidebar({ className, onFilterChange }: FilterSidebarProps)
     { label: 'Make an Offer', value: 'Make an Offer' },
   ];
 
+  const handleCategorySelect = (selected: Category | 'All') => {
+    setCategory(selected);
+    onFilterChange?.();
+
+    if (pathname?.startsWith('/category')) {
+      const targetUrl =
+        selected === 'All' && pathname === '/category'
+          ? '/category'
+          : `/category/${categoryToSlug(selected)}`;
+      if (pathname !== targetUrl) {
+        router.push(targetUrl, { scroll: false });
+      }
+    }
+  };
+
   return (
     <aside className={className}>
       <div className="bg-surface border border-gray-200 rounded-2xl p-4 space-y-5 sticky top-36">
@@ -64,6 +83,9 @@ export function FilterSidebar({ className, onFilterChange }: FilterSidebarProps)
             onClick={() => {
               resetFilters();
               onFilterChange?.();
+              if (pathname?.startsWith('/category/') && pathname !== '/category/all') {
+                router.push('/category/all', { scroll: false });
+              }
             }}
             className="text-xs font-semibold text-ebayBlue hover:underline cursor-pointer"
           >
@@ -93,10 +115,7 @@ export function FilterSidebar({ className, onFilterChange }: FilterSidebarProps)
                       name="sidebarCategory"
                       value={cat.value}
                       checked={category === cat.value}
-                      onChange={() => {
-                        setCategory(cat.value);
-                        onFilterChange?.();
-                      }}
+                      onChange={() => handleCategorySelect(cat.value)}
                       className="text-ebayBlue focus:ring-ebayBlue cursor-pointer"
                     />
                     <span

@@ -53,7 +53,7 @@ export function WelcomeInquiryModal() {
 
     const timer = window.setTimeout(() => {
       setIsOpen(true);
-    }, 350);
+    }, 5000);
 
     return () => window.clearTimeout(timer);
   }, []);

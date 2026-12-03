@@ -10,7 +10,7 @@ import { ProductGrid } from '@/features/products/components/product-grid';
 import { Footer } from '@/components/common/footer';
 import { ToastContainer } from '@/components/common/toast-container';
 import { useFilterStore, useProductStore, useUIStore } from '@/store';
-import { ChevronRight, Sparkles, ShieldCheck, Truck, X } from 'lucide-react';
+import { ChevronRight, Sparkles, X } from 'lucide-react';
 
 // Modals & Drawers
 import { ProductDetailModal } from '@/features/products/components/product-detail-modal';
@@ -22,7 +22,7 @@ import { AuthModal } from '@/features/auth/components/auth-modal';
 import { Category } from '@/types';
 
 interface CategoryConfig {
-  name: Category;
+  name: Category | 'All';
   icon: string;
   title: string;
   tagline: string;
@@ -31,7 +31,7 @@ interface CategoryConfig {
 }
 
 const CATEGORY_MAP: Record<string, CategoryConfig> = {
-  'electrical': {
+  'electrical-equipment': {
     name: 'Electrical Equipment & Supplies',
     icon: '⚡',
     title: 'Electrical Equipment & Supplies',
@@ -39,24 +39,6 @@ const CATEGORY_MAP: Record<string, CategoryConfig> = {
     description:
       'Miniature circuit breakers (MCBs), contactors, DIN-rail SMPS power supplies, and molded case circuit breakers (MCCBs) for industrial distribution panels.',
     gradient: 'from-slate-950 via-blue-950 to-slate-900',
-  },
-  'electrical-equipment-supplies': {
-    name: 'Electrical Equipment & Supplies',
-    icon: '⚡',
-    title: 'Electrical Equipment & Supplies',
-    tagline: 'POWER DISTRIBUTION & CIRCUIT PROTECTION',
-    description:
-      'Miniature circuit breakers (MCBs), contactors, DIN-rail SMPS power supplies, and molded case circuit breakers (MCCBs) for industrial distribution panels.',
-    gradient: 'from-slate-950 via-blue-950 to-slate-900',
-  },
-  'automation': {
-    name: 'Industrial Automation & Motion Control',
-    icon: '⚙️',
-    title: 'Industrial Automation & Motion Control',
-    tagline: 'PLCS, DRIVES, MOTORS & SENSORS',
-    description:
-      'High-performance PLCs, variable frequency drives (VFDs), AC servo motors, and inductive proximity sensors engineered for automation cells.',
-    gradient: 'from-slate-950 via-blue-950 to-indigo-950',
   },
   'industrial-automation-motion-control': {
     name: 'Industrial Automation & Motion Control',
@@ -67,7 +49,7 @@ const CATEGORY_MAP: Record<string, CategoryConfig> = {
       'High-performance PLCs, variable frequency drives (VFDs), AC servo motors, and inductive proximity sensors engineered for automation cells.',
     gradient: 'from-slate-950 via-blue-950 to-indigo-950',
   },
-  'test-measurement': {
+  'test-and-measurement': {
     name: 'Test & Measurement',
     icon: '📊',
     title: 'Test & Measurement Equipment',
@@ -76,31 +58,13 @@ const CATEGORY_MAP: Record<string, CategoryConfig> = {
       'NIST-traceable 4-channel digital oscilloscopes, true-RMS industrial multimeters, infrared thermal cameras, and documenting process calibrators.',
     gradient: 'from-indigo-950 via-slate-950 to-blue-950',
   },
-  'test': {
-    name: 'Test & Measurement',
-    icon: '📊',
-    title: 'Test & Measurement Equipment',
-    tagline: 'NIST TRACEABLE CALIBRATION',
-    description:
-      'NIST-traceable 4-channel digital oscilloscopes, true-RMS industrial multimeters, infrared thermal cameras, and documenting process calibrators.',
-    gradient: 'from-indigo-950 via-slate-950 to-blue-950',
-  },
-  'all': {
-    name: 'All' as any,
+  all: {
+    name: 'All',
     icon: '🏭',
     title: 'All Industrial Equipment & Supplies',
     tagline: 'COMPLETE INVENTORY CATALOG',
     description:
       'Search and browse verified OEM inventory across electrical distribution, industrial automation, PLCs, drives, and test & measurement equipment.',
-    gradient: 'from-slate-950 via-blue-950 to-slate-900',
-  },
-  'search': {
-    name: 'All' as any,
-    icon: '🔍',
-    title: 'Search Marketplace Inventory',
-    tagline: 'VERIFIED OEM PARTS & SURPLUS',
-    description:
-      'Browse live listings matching your search criteria across certified manufacturers and distributors.',
     gradient: 'from-slate-950 via-blue-950 to-slate-900',
   },
 };
@@ -110,22 +74,22 @@ export default function CategoryPage() {
   const slug = typeof params?.slug === 'string' ? params.slug.toLowerCase() : '';
   const catConfig = CATEGORY_MAP[slug];
 
-  const { setCategory, category } = useFilterStore();
+  const { setCategory } = useFilterStore();
   const { products } = useProductStore();
   const { isMobileFiltersOpen, closeMobileFilters } = useUIStore();
 
   useEffect(() => {
-    if (catConfig && category !== catConfig.name) {
+    if (catConfig) {
       setCategory(catConfig.name);
     }
-  }, [catConfig, category, setCategory]);
+  }, [catConfig, setCategory]);
 
   if (!catConfig) {
     return notFound();
   }
 
   const categoryProducts =
-    catConfig.name === ('All' as any)
+    catConfig.name === 'All'
       ? products
       : products.filter(
           (p) =>
@@ -146,7 +110,9 @@ export default function CategoryPage() {
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            <span className="text-gray-400">Categories</span>
+            <Link href="/category" className="hover:text-ebayBlue transition">
+              Categories
+            </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
             <span className="font-bold text-gray-900 flex items-center gap-1.5">
               <span>{catConfig.icon}</span>

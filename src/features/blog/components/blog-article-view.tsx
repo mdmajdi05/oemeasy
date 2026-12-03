@@ -396,7 +396,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
 
               <div className="mt-5 pt-4 border-t border-gray-200 flex flex-col gap-2.5">
                 <Link
-                  href="/categories"
+                  href="/category"
                   className="w-full inline-flex items-center justify-center gap-1.5 bg-transparent border-2 border-ebayBlue text-ebayBlue hover:bg-ebayBlue hover:text-white font-bold text-xs py-2.5 rounded-full transition"
                 >
                   <span>Browse All Hardware Divisions</span>

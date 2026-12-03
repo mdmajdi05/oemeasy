@@ -647,7 +647,7 @@ function RfqBomBuilderInner() {
 
           <div className="pt-2 border-t border-blue-200/60 text-xs">
             <Link
-              href="/categories"
+              href="/category"
               className="font-bold text-ebayBlue hover:underline"
             >
               Or browse in-stock fixed-price SKUs →

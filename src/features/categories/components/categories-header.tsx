@@ -14,9 +14,12 @@ interface CategoriesHeaderProps {
 
 const DIVISION_TABS = [
   { id: 'all', label: 'All Divisions' },
-  { id: 'electrical', label: 'Electrical & Power' },
-  { id: 'automation', label: 'Automation & Motion' },
-  { id: 'test-measurement', label: 'Test & Measurement' },
+  { id: 'electrical-equipment', label: 'Electrical Equipment' },
+  {
+    id: 'industrial-automation-motion-control',
+    label: 'Industrial Automation & Motion Control',
+  },
+  { id: 'test-and-measurement', label: 'Test & Measurement' },
 ];
 
 export function CategoriesHeader({

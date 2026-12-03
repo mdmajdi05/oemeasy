@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: absoluteUrl('/categories'),
+      url: absoluteUrl('/category'),
       lastModified: now,
       changeFrequency: 'daily',
       priority: 0.9,
@@ -51,9 +51,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const categoryRoutes: MetadataRoute.Sitemap = [
-    'electrical',
-    'automation',
-    'test-measurement',
+    'electrical-equipment',
+    'industrial-automation-motion-control',
+    'test-and-measurement',
     'all',
   ].map((slug) => ({
     url: absoluteUrl(`/category/${slug}`),

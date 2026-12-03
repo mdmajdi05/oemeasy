@@ -24,7 +24,7 @@ export const FEATURED_BRANDS: BrandItem[] = [
   {
     name: 'Siemens',
     category: 'Automation & Electrical',
-    categorySlug: 'automation',
+    categorySlug: 'industrial-automation-motion-control',
     country: 'Germany',
     flag: '🇩🇪',
     badge: 'Tier-1 Global OEM',
@@ -34,7 +34,7 @@ export const FEATURED_BRANDS: BrandItem[] = [
   {
     name: 'Allen-Bradley',
     category: 'Industrial Automation',
-    categorySlug: 'automation',
+    categorySlug: 'industrial-automation-motion-control',
     country: 'United States',
     flag: '🇺🇸',
     badge: 'Rockwell Automation',
@@ -44,7 +44,7 @@ export const FEATURED_BRANDS: BrandItem[] = [
   {
     name: 'Fluke',
     category: 'Test & Measurement',
-    categorySlug: 'test-measurement',
+    categorySlug: 'test-and-measurement',
     country: 'United States',
     flag: '🇺🇸',
     badge: 'Precision Lab Standard',
@@ -54,7 +54,7 @@ export const FEATURED_BRANDS: BrandItem[] = [
   {
     name: 'Schneider Electric',
     category: 'Electrical Supplies',
-    categorySlug: 'electrical',
+    categorySlug: 'electrical-equipment',
     country: 'France',
     flag: '🇫🇷',
     badge: 'Power Distribution Leader',
@@ -64,7 +64,7 @@ export const FEATURED_BRANDS: BrandItem[] = [
   {
     name: 'ABB',
     category: 'Electrical & Automation',
-    categorySlug: 'electrical',
+    categorySlug: 'electrical-equipment',
     country: 'Switzerland',
     flag: '🇨🇭',
     badge: 'Industrial Contactors',
@@ -74,7 +74,7 @@ export const FEATURED_BRANDS: BrandItem[] = [
   {
     name: 'Omron',
     category: 'Sensors & Automation',
-    categorySlug: 'automation',
+    categorySlug: 'industrial-automation-motion-control',
     country: 'Japan',
     flag: '🇯🇵',
     badge: 'Sensing Technology',
@@ -84,7 +84,7 @@ export const FEATURED_BRANDS: BrandItem[] = [
   {
     name: 'Keysight',
     category: 'Test & Measurement',
-    categorySlug: 'test-measurement',
+    categorySlug: 'test-and-measurement',
     country: 'United States',
     flag: '🇺🇸',
     badge: 'NIST Calibrated',
@@ -94,7 +94,7 @@ export const FEATURED_BRANDS: BrandItem[] = [
   {
     name: 'Mitsubishi',
     category: 'Motion & Servos',
-    categorySlug: 'automation',
+    categorySlug: 'industrial-automation-motion-control',
     country: 'Japan',
     flag: '🇯🇵',
     badge: 'High Precision Motion',
@@ -104,7 +104,7 @@ export const FEATURED_BRANDS: BrandItem[] = [
   {
     name: 'Delta',
     category: 'Micro PLCs & Drives',
-    categorySlug: 'automation',
+    categorySlug: 'industrial-automation-motion-control',
     country: 'Taiwan',
     flag: '🇹🇼',
     badge: 'Factory Automation',
@@ -114,7 +114,7 @@ export const FEATURED_BRANDS: BrandItem[] = [
   {
     name: 'Yaskawa',
     category: 'Heavy-Duty Drives',
-    categorySlug: 'automation',
+    categorySlug: 'industrial-automation-motion-control',
     country: 'Japan',
     flag: '🇯🇵',
     badge: 'Variable Frequency Drives',
@@ -124,7 +124,7 @@ export const FEATURED_BRANDS: BrandItem[] = [
   {
     name: 'FLIR',
     category: 'Thermal Imaging',
-    categorySlug: 'test-measurement',
+    categorySlug: 'test-and-measurement',
     country: 'United States',
     flag: '🇺🇸',
     badge: 'Infrared Diagnostics',
@@ -134,7 +134,7 @@ export const FEATURED_BRANDS: BrandItem[] = [
   {
     name: 'Eaton',
     category: 'Circuit Protection',
-    categorySlug: 'electrical',
+    categorySlug: 'electrical-equipment',
     country: 'United States',
     flag: '🇺🇸',
     badge: 'Molded Case Breakers',
@@ -144,7 +144,7 @@ export const FEATURED_BRANDS: BrandItem[] = [
   {
     name: 'Phoenix Contact',
     category: 'DIN-Rail Power & I/O',
-    categorySlug: 'electrical',
+    categorySlug: 'electrical-equipment',
     country: 'Germany',
     flag: '🇩🇪',
     badge: 'DIN-Rail Power Supplies',
@@ -154,7 +154,7 @@ export const FEATURED_BRANDS: BrandItem[] = [
   {
     name: 'Mean Well',
     category: 'Power Supplies',
-    categorySlug: 'electrical',
+    categorySlug: 'electrical-equipment',
     country: 'Taiwan',
     flag: '🇹🇼',
     badge: 'Industrial Switching Power',

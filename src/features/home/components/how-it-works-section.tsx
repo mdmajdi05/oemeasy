@@ -174,7 +174,7 @@ export function HowItWorksSection() {
           }`}
         >
           <Link
-            href="/categories"
+            href="/category"
             className="inline-flex items-center gap-2 bg-transparent border-2 border-ebayBlue text-ebayBlue hover:bg-ebayBlue hover:text-white font-bold text-xs sm:text-sm px-7 py-3 rounded-full transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
           >
             <span>Browse All Industrial Categories</span>

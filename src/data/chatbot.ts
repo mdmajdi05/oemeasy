@@ -80,7 +80,7 @@ export const CHATBOT_NODES: Record<string, ChatbotNode> = {
         id: 'opt-browse-all',
         label: 'Browse All Categories',
         kind: 'link',
-        target: '/categories',
+        target: '/category',
       },
       {
         id: 'opt-back-home-1',
@@ -205,7 +205,7 @@ export const CHATBOT_NODES: Record<string, ChatbotNode> = {
         id: 'opt-cat-gst',
         label: 'Explore Marketplace',
         kind: 'link',
-        target: '/categories',
+        target: '/category',
       },
       {
         id: 'opt-contact-gst',

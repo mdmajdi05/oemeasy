@@ -39,7 +39,7 @@ const BRANDS_DIRECTORY: BrandInfo[] = [
   {
     name: 'Siemens',
     category: 'Automation & Electrical',
-    categorySlug: 'automation',
+    categorySlug: 'industrial-automation-motion-control',
     country: 'Germany',
     flag: '🇩🇪',
     badge: 'Tier-1 Global OEM',
@@ -49,7 +49,7 @@ const BRANDS_DIRECTORY: BrandInfo[] = [
   {
     name: 'Allen-Bradley',
     category: 'Industrial Automation',
-    categorySlug: 'automation',
+    categorySlug: 'industrial-automation-motion-control',
     country: 'United States',
     flag: '🇺🇸',
     badge: 'Rockwell Automation',
@@ -59,7 +59,7 @@ const BRANDS_DIRECTORY: BrandInfo[] = [
   {
     name: 'Fluke',
     category: 'Test & Measurement',
-    categorySlug: 'test-measurement',
+    categorySlug: 'test-and-measurement',
     country: 'United States',
     flag: '🇺🇸',
     badge: 'Precision Lab Standard',
@@ -69,7 +69,7 @@ const BRANDS_DIRECTORY: BrandInfo[] = [
   {
     name: 'Schneider Electric',
     category: 'Electrical Supplies',
-    categorySlug: 'electrical',
+    categorySlug: 'electrical-equipment',
     country: 'France',
     flag: '🇫🇷',
     badge: 'Power Distribution Leader',
@@ -79,7 +79,7 @@ const BRANDS_DIRECTORY: BrandInfo[] = [
   {
     name: 'ABB',
     category: 'Electrical & Automation',
-    categorySlug: 'electrical',
+    categorySlug: 'electrical-equipment',
     country: 'Switzerland',
     flag: '🇨🇭',
     badge: 'Industrial Contactors',
@@ -89,7 +89,7 @@ const BRANDS_DIRECTORY: BrandInfo[] = [
   {
     name: 'Omron',
     category: 'Sensors & Automation',
-    categorySlug: 'automation',
+    categorySlug: 'industrial-automation-motion-control',
     country: 'Japan',
     flag: '🇯🇵',
     badge: 'Sensing Technology',
@@ -99,7 +99,7 @@ const BRANDS_DIRECTORY: BrandInfo[] = [
   {
     name: 'Keysight',
     category: 'Test & Measurement',
-    categorySlug: 'test-measurement',
+    categorySlug: 'test-and-measurement',
     country: 'United States',
     flag: '🇺🇸',
     badge: 'NIST Calibrated',
@@ -109,7 +109,7 @@ const BRANDS_DIRECTORY: BrandInfo[] = [
   {
     name: 'Mitsubishi',
     category: 'Motion & Servos',
-    categorySlug: 'automation',
+    categorySlug: 'industrial-automation-motion-control',
     country: 'Japan',
     flag: '🇯🇵',
     badge: 'High Precision Motion',
@@ -119,7 +119,7 @@ const BRANDS_DIRECTORY: BrandInfo[] = [
   {
     name: 'Delta',
     category: 'Micro PLCs & Drives',
-    categorySlug: 'automation',
+    categorySlug: 'industrial-automation-motion-control',
     country: 'Taiwan',
     flag: '🇹🇼',
     badge: 'Factory Automation',
@@ -129,7 +129,7 @@ const BRANDS_DIRECTORY: BrandInfo[] = [
   {
     name: 'Yaskawa',
     category: 'Heavy-Duty Drives',
-    categorySlug: 'automation',
+    categorySlug: 'industrial-automation-motion-control',
     country: 'Japan',
     flag: '🇯🇵',
     badge: 'Variable Frequency Drives',
@@ -139,7 +139,7 @@ const BRANDS_DIRECTORY: BrandInfo[] = [
   {
     name: 'FLIR',
     category: 'Thermal Imaging',
-    categorySlug: 'test-measurement',
+    categorySlug: 'test-and-measurement',
     country: 'United States',
     flag: '🇺🇸',
     badge: 'Infrared Diagnostics',
@@ -149,7 +149,7 @@ const BRANDS_DIRECTORY: BrandInfo[] = [
   {
     name: 'Eaton',
     category: 'Circuit Protection',
-    categorySlug: 'electrical',
+    categorySlug: 'electrical-equipment',
     country: 'United States',
     flag: '🇺🇸',
     badge: 'Molded Case Breakers',
@@ -159,7 +159,7 @@ const BRANDS_DIRECTORY: BrandInfo[] = [
   {
     name: 'Phoenix Contact',
     category: 'DIN-Rail Power & I/O',
-    categorySlug: 'electrical',
+    categorySlug: 'electrical-equipment',
     country: 'Germany',
     flag: '🇩🇪',
     badge: 'DIN-Rail Power Supplies',
@@ -169,7 +169,7 @@ const BRANDS_DIRECTORY: BrandInfo[] = [
   {
     name: 'Mean Well',
     category: 'Industrial SMPS',
-    categorySlug: 'electrical',
+    categorySlug: 'electrical-equipment',
     country: 'Taiwan',
     flag: '🇹🇼',
     badge: 'Power Conversion',

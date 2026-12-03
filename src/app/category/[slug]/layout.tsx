@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
+import { permanentRedirect } from 'next/navigation';
 import { JsonLd } from '@/components/common/json-ld';
 import { INITIAL_PRODUCTS } from '@/data/mock-products';
+import {
+  CATEGORY_SLUG_ALIASES,
+  normalizeCategorySlug,
+} from '@/lib/category-routes';
 import {
   buildBreadcrumbSchema,
   buildPageMetadata,
@@ -11,40 +16,22 @@ const CATEGORY_META: Record<
   string,
   { title: string; description: string; filterKey: string }
 > = {
-  electrical: {
+  'electrical-equipment': {
     title: 'Electrical Equipment & Supplies (MCBs, Contactors, SMPS)',
     description:
       'Shop factory-sealed and bench-tested industrial MCBs, MCCBs, 3-pole contactors, and DIN-rail SMPS power supplies from Schneider Electric, ABB, Siemens, Eaton, and Mean Well.',
     filterKey: 'Electrical Equipment & Supplies',
   },
-  'electrical-equipment-supplies': {
-    title: 'Electrical Equipment & Supplies',
-    description:
-      'Shop industrial switchgear, miniature circuit breakers, contactors, and DIN-rail power supplies with fast global dispatch.',
-    filterKey: 'Electrical Equipment & Supplies',
-  },
-  automation: {
+  'industrial-automation-motion-control': {
     title: 'Industrial Automation & Motion Control (PLCs, VFDs, Servos)',
     description:
       'Source Siemens SIMATIC PLCs, Allen-Bradley PowerFlex VFDs, Omron proximity sensors, Mitsubishi servos, and Yaskawa drives with instant MPN lookup.',
     filterKey: 'Industrial Automation & Motion Control',
   },
-  'industrial-automation-motion-control': {
-    title: 'Industrial Automation & Motion Control',
-    description:
-      'Browse programmable logic controllers, AC drives, servo motors, and sensors backed by escrow buyer protection.',
-    filterKey: 'Industrial Automation & Motion Control',
-  },
-  'test-measurement': {
+  'test-and-measurement': {
     title: 'Test & Measurement Equipment (Oscilloscopes, Multimeters, FLIR)',
     description:
       'Order NIST-calibrated Fluke multimeters, Keysight oscilloscopes, process calibrators, and FLIR thermal cameras with traceable test reports.',
-    filterKey: 'Test & Measurement',
-  },
-  test: {
-    title: 'Test & Measurement Equipment',
-    description:
-      'Calibrated True-RMS multimeters, bench oscilloscopes, and thermal imagers ready for dispatch.',
     filterKey: 'Test & Measurement',
   },
   all: {
@@ -61,13 +48,13 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const key = slug.toLowerCase();
-  const meta = CATEGORY_META[key] || CATEGORY_META.all;
+  const canonicalKey = normalizeCategorySlug(slug);
+  const meta = CATEGORY_META[canonicalKey] || CATEGORY_META.all;
 
   return buildPageMetadata({
     title: meta.title,
     description: meta.description,
-    path: `/category/${key}`,
+    path: `/category/${canonicalKey}`,
   });
 }
 
@@ -79,8 +66,13 @@ export default async function CategorySlugLayout({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const key = slug.toLowerCase();
-  const meta = CATEGORY_META[key] || CATEGORY_META.all;
+  const lowerSlug = slug.toLowerCase();
+
+  if (CATEGORY_SLUG_ALIASES[lowerSlug]) {
+    permanentRedirect(`/category/${CATEGORY_SLUG_ALIASES[lowerSlug]}`);
+  }
+
+  const meta = CATEGORY_META[lowerSlug] || CATEGORY_META.all;
 
   const matchingProducts =
     meta.filterKey === 'All'
@@ -92,8 +84,8 @@ export default async function CategorySlugLayout({
       <JsonLd
         data={buildBreadcrumbSchema([
           { name: 'Home', path: '/' },
-          { name: 'Categories', path: '/categories' },
-          { name: meta.title, path: `/category/${key}` },
+          { name: 'Categories', path: '/category' },
+          { name: meta.title, path: `/category/${lowerSlug}` },
         ])}
       />
       <JsonLd data={buildProductItemListSchema(matchingProducts, meta.title)} />

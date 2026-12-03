@@ -90,7 +90,7 @@ export function AboutHero() {
             {/* Primary CTAs */}
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link
-                href="/categories"
+                href="/category"
                 className="bg-ebayBlue hover:bg-ebayBlueHover text-white text-sm font-bold px-7 py-3 rounded-full transition-all shadow-lg hover:shadow-blue-500/25 flex items-center gap-2 cursor-pointer"
               >
                 <span>Explore Active Inventory</span>
