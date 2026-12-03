@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { JsonLd } from "@/components/common/json-ld";
 import { ChatbotWidget } from "@/components/common/chatbot-widget";
 import {
@@ -43,6 +44,9 @@ export const metadata: Metadata = {
     title: "oemeasy.com | Verified Industrial OEM Marketplace",
     description: SITE_CONFIG.description,
   },
+  verification: {
+    google: "1UGdppCMnIeCKqlVtHkII6pGtQi5waI9nIETx2v_0L0",
+  },
 };
 
 export default function RootLayout({
@@ -72,6 +76,18 @@ export default function RootLayout({
         <JsonLd data={buildWebSiteSchema()} />
         {children}
         <ChatbotWidget />
+        <Script
+          id="gtm-loader"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-TGHPPRT7"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-datalayer" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </body>
     </html>
   );
