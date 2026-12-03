@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="oemFaviconArc" x1="10" y1="0" x2="54" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e53238" />
+      <stop offset="35%" stop-color="#3665f3" />
+      <stop offset="70%" stop-color="#f5af02" />
+      <stop offset="100%" stop-color="#86b817" />
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#ffffff" stroke="#e2e8f0" stroke-width="2.5" />
+
+  <text
+    x="32"
+    y="39"
+    text-anchor="middle"
+    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="21"
+    font-weight="900"
+    letter-spacing="-0.8"
+  >
+    <tspan fill="#e53238">O</tspan><tspan fill="#3665f3">E</tspan><tspan fill="#f5af02">M</tspan>
+  </text>
+
+  <path
+    d="M 11 46.5 Q 32 53.5 53 46"
+    stroke="url(#oemFaviconArc)"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+</svg>

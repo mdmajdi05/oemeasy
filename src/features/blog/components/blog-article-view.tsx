@@ -6,6 +6,7 @@ import { BLOG_ARTICLES, BlogArticle } from '@/data/blog-content';
 import { useProductStore, useCurrencyStore, useUIStore } from '@/store';
 import { ProductIllustration } from '@/components/common/product-illustration';
 import { useIsHydrated, formatUsdFallback } from '@/lib/use-is-hydrated';
+import { absoluteUrl } from '@/lib/seo';
 import {
   ChevronRight,
   ArrowLeft,
@@ -14,6 +15,8 @@ import {
   CheckCircle2,
   ShieldCheck,
   PackageCheck,
+  Share2,
+  Link2,
 } from 'lucide-react';
 
 interface BlogArticleViewProps {
@@ -24,7 +27,73 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
   const isHydrated = useIsHydrated();
   const { products } = useProductStore();
   const { formatPrice } = useCurrencyStore();
-  const { openProductModal } = useUIStore();
+  const { openProductModal, showToast } = useUIStore();
+
+  const articleUrl = absoluteUrl(`/blog/${article.slug}`);
+  const encodedUrl = encodeURIComponent(articleUrl);
+  const encodedTitle = encodeURIComponent(`${article.title} — oemeasy.com`);
+
+  const shareLinks = [
+    {
+      id: 'whatsapp',
+      label: 'Share on WhatsApp',
+      href: `https://wa.me/?text=${encodeURIComponent(`${article.title}\n${articleUrl}`)}`,
+      colorClass:
+        'text-[#16A34A] bg-emerald-50 border-emerald-200 hover:bg-[#16A34A] hover:text-white hover:border-[#16A34A]',
+      icon: (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+          <path d="M12.04 2a9.9 9.9 0 0 0-8.57 14.86L2 22l5.29-1.39A9.9 9.9 0 1 0 12.04 2Zm0 18.08a8.17 8.17 0 0 1-4.17-1.14l-.3-.18-3.14.82.84-3.06-.2-.31a8.18 8.18 0 1 1 7.07 3.87Zm4.49-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.17.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.72 6.72 0 0 1-1.98-1.22 7.45 7.45 0 0 1-1.37-1.71c-.14-.25-.02-.38.1-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.24-.86.84-.86 2.04 0 1.21.88 2.37 1 2.53.13.17 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.21-.58.21-1.07.15-1.17-.07-.1-.23-.16-.48-.29Z" />
+        </svg>
+      ),
+    },
+    {
+      id: 'facebook',
+      label: 'Share on Facebook',
+      href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+      colorClass:
+        'text-[#1877F2] bg-blue-50 border-blue-200 hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2]',
+      icon: (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+          <path d="M13.5 21v-7.5h2.52l.38-2.93H13.5V8.7c0-.85.24-1.43 1.46-1.43h1.56V4.65c-.27-.04-1.2-.12-2.27-.12-2.25 0-3.79 1.37-3.79 3.89v2.15H7.92v2.93h2.54V21h3.04Z" />
+        </svg>
+      ),
+    },
+    {
+      id: 'linkedin',
+      label: 'Share on LinkedIn',
+      href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+      colorClass:
+        'text-[#0A66C2] bg-sky-50 border-sky-200 hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2]',
+      icon: (
+        <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
+          <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.02c0-3.04-1.62-4.46-3.78-4.46-1.74 0-2.52.96-2.96 1.63V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.26-.66.86-1.34 1.86-1.34 1.31 0 1.84 1 1.84 2.47v5.9h3.38l-.46-6.48Z" />
+        </svg>
+      ),
+    },
+    {
+      id: 'x',
+      label: 'Share on X',
+      href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
+      colorClass:
+        'text-slate-900 bg-slate-100 border-slate-300 hover:bg-slate-900 hover:text-white hover:border-slate-900',
+      icon: (
+        <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
+          <path d="M18.24 2.25h3.31l-7.23 8.26L22.83 21.75h-6.66l-5.22-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z" />
+        </svg>
+      ),
+    },
+  ];
+
+  const handleCopyLink = async () => {
+    const urlToCopy =
+      typeof window !== 'undefined' ? window.location.href : articleUrl;
+    try {
+      await navigator.clipboard.writeText(urlToCopy);
+      showToast('Article link copied to clipboard!', 'success');
+    } catch {
+      showToast('Share URL ready in your browser address bar.', 'info');
+    }
+  };
 
   const relatedProducts = products.filter(
     (p) =>
@@ -70,9 +139,46 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
 
       {/* ==================== ARTICLE CONTENT ==================== */}
       <main className="max-w-[1560px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-          {/* Left Main Article Column */}
-          <article className="lg:col-span-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
+          {/* Sticky Left Social Share Rail (Desktop lg+) */}
+          <aside
+            aria-label="Share this guide"
+            className="hidden lg:flex lg:col-span-1 flex-col items-center"
+          >
+            <div className="sticky top-28 flex flex-col items-center gap-2.5 bg-slate-50/90 border border-gray-200/80 rounded-2xl py-3.5 px-2 shadow-2xs">
+              <span className="inline-flex items-center gap-1 text-[9px] font-extrabold uppercase tracking-widest text-gray-500">
+                <Share2 className="w-3 h-3 text-ebayBlue" />
+                <span>Share</span>
+              </span>
+
+              {shareLinks.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  title={item.label}
+                  className={`w-9 h-9 rounded-xl border flex items-center justify-center shadow-2xs transition-all duration-150 hover:-translate-y-0.5 ${item.colorClass}`}
+                >
+                  {item.icon}
+                </a>
+              ))}
+
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                aria-label="Copy article link"
+                title="Copy article link"
+                className="w-9 h-9 rounded-xl border border-gray-200 bg-white text-gray-600 hover:border-ebayBlue hover:text-ebayBlue flex items-center justify-center shadow-2xs transition-all duration-150 hover:-translate-y-0.5 cursor-pointer"
+              >
+                <Link2 className="w-4 h-4" />
+              </button>
+            </div>
+          </aside>
+
+          {/* Center Main Article Column */}
+          <article className="lg:col-span-7">
             {/* Article Header */}
             <header className="mb-8 pb-8 border-b border-gray-200">
               <div className="flex flex-wrap items-center gap-2.5 mb-4">
@@ -97,21 +203,52 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
                 {article.excerpt}
               </p>
 
-              {/* Author Strip */}
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-slate-900 text-white font-black text-xs flex items-center justify-center shrink-0">
-                  {article.author
-                    .split(' ')
-                    .map((n) => n[0])
-                    .join('')}
+              {/* Author Strip & Mobile Share Row */}
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-slate-900 text-white font-black text-xs flex items-center justify-center shrink-0">
+                    {article.author
+                      .split(' ')
+                      .map((n) => n[0])
+                      .join('')}
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-slate-950">
+                      {article.author}
+                    </div>
+                    <div className="text-xs text-gray-500">
+                      {article.authorRole} • oemeasy.com Engineering Desk
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-sm font-bold text-slate-950">
-                    {article.author}
-                  </div>
-                  <div className="text-xs text-gray-500">
-                    {article.authorRole} • oemeasy.com Engineering Desk
-                  </div>
+
+                {/* Inline Social Share Row on Mobile/Tablet (< lg) */}
+                <div className="flex lg:hidden items-center gap-1.5">
+                  <span className="text-[11px] font-bold text-gray-500 mr-1">
+                    Share:
+                  </span>
+                  {shareLinks.map((item) => (
+                    <a
+                      key={item.id}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.label}
+                      title={item.label}
+                      className={`w-8 h-8 rounded-lg border flex items-center justify-center shadow-2xs transition ${item.colorClass}`}
+                    >
+                      {item.icon}
+                    </a>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={handleCopyLink}
+                    aria-label="Copy article link"
+                    title="Copy article link"
+                    className="w-8 h-8 rounded-lg border border-gray-200 bg-white text-gray-600 hover:border-ebayBlue hover:text-ebayBlue flex items-center justify-center shadow-2xs transition cursor-pointer"
+                  >
+                    <Link2 className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
             </header>

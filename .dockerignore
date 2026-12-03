@@ -1,0 +1,24 @@
+# Dependencies & Build Artifacts
+node_modules
+.next
+out
+tsconfig.tsbuildinfo
+
+# Version Control & Environment Secrets
+.git
+.gitignore
+.env
+.env.*
+
+# Logs & OS Artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Docs & Non-Production Reference Files
+README.md
+AGENTS.md
+oemeasy_com_industrial_marketplace (1).html
+Dockerfile
+.dockerignore
