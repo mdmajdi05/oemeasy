@@ -9,7 +9,7 @@ import {
   useUIStore,
 } from '@/store';
 import { ProductIllustration } from '@/components/common/product-illustration';
-import { Product } from '@/types';
+import { useIsHydrated, formatUsdFallback } from '@/lib/use-is-hydrated';
 import {
   Sparkles,
   Heart,
@@ -24,18 +24,14 @@ import {
 } from 'lucide-react';
 
 export function TestMeasurementShowcase() {
+  const isHydrated = useIsHydrated();
   const { products } = useProductStore();
   const { formatPrice } = useCurrencyStore();
   const { toggleWatchlist, isWatchlisted } = useWatchlistStore();
   const { openProductModal, showToast } = useUIStore();
 
-  const [mounted, setMounted] = useState(false);
   const [heroIndex, setHeroIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   // Filter products for Test & Measurement
   const testProducts = products.filter(
@@ -73,7 +69,6 @@ export function TestMeasurementShowcase() {
 
   if (total === 0) return null;
 
-  const currentHero = testProducts[heroIndex];
   // Calculate upcoming 2 instruments for the stacked cards
   const nextIdx1 = (heroIndex + 1) % total;
   const nextIdx2 = (heroIndex + 2) % total;
@@ -175,7 +170,7 @@ export function TestMeasurementShowcase() {
                       >
                         <Heart
                           className={`w-4 h-4 transition ${
-                            mounted && isWatchlisted(product.id)
+                            isHydrated && isWatchlisted(product.id)
                               ? 'text-ebayRed fill-ebayRed'
                               : 'text-gray-400 group-hover:text-ebayRed'
                           }`}
@@ -229,13 +224,13 @@ export function TestMeasurementShowcase() {
                     </div>
 
                     {/* Bottom Row */}
-                    <div className="relative z-10 mt-3 pt-3 border-t border-gray-100 flex items-center justify-between">
+                    <div className="relative z-10 mt-3 pt-3 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <span className="block text-[9px] uppercase font-bold text-gray-400 tracking-wider">
                           Industrial Price
                         </span>
-                        <span className="text-xl sm:text-2xl font-black text-gray-900">
-                          {mounted ? formatPrice(product.price) : `$${product.price.toFixed(2)}`}
+                        <span className="text-lg sm:text-2xl font-black text-gray-900">
+                          {isHydrated ? formatPrice(product.price) : formatUsdFallback(product.price)}
                         </span>
                       </div>
 
@@ -245,7 +240,7 @@ export function TestMeasurementShowcase() {
                           e.stopPropagation();
                           openProductModal(product.id);
                         }}
-                        className="inline-flex items-center gap-1.5 bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-xs px-5 py-2 rounded-full transition shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-xs px-4 sm:px-5 py-2 rounded-full transition shadow-md hover:scale-105 active:scale-95 cursor-pointer whitespace-nowrap"
                       >
                         <span>View Specifications</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -285,7 +280,7 @@ export function TestMeasurementShowcase() {
             {stackedProduct1 && (
               <div
                 onClick={() => setHeroIndex(nextIdx1)}
-                className="flex-1 flex flex-col justify-between rounded-3xl overflow-hidden bg-white border border-gray-200 shadow-sm hover:border-ebayBlue hover:shadow-lg transition-all duration-300 p-4 sm:p-5 cursor-pointer relative group h-[215px]"
+                className="flex-1 flex flex-col justify-between rounded-3xl overflow-hidden bg-white border border-gray-200 shadow-sm hover:border-ebayBlue hover:shadow-lg transition-all duration-300 p-4 sm:p-5 cursor-pointer relative group min-h-[195px] lg:h-[215px]"
               >
                 {/* Header */}
                 <div className="flex items-center justify-between">
@@ -312,7 +307,7 @@ export function TestMeasurementShowcase() {
                     >
                       <Heart
                         className={`w-3.5 h-3.5 transition ${
-                          mounted && isWatchlisted(stackedProduct1.id)
+                          isHydrated && isWatchlisted(stackedProduct1.id)
                             ? 'text-ebayRed fill-ebayRed'
                             : 'text-gray-400 group-hover:text-ebayRed'
                         }`}
@@ -352,7 +347,7 @@ export function TestMeasurementShowcase() {
                       Starting from
                     </span>
                     <span className="text-base font-black text-gray-900">
-                      {mounted ? formatPrice(stackedProduct1.price) : `$${stackedProduct1.price.toFixed(2)}`}
+                      {isHydrated ? formatPrice(stackedProduct1.price) : formatUsdFallback(stackedProduct1.price)}
                     </span>
                   </div>
 
@@ -367,7 +362,7 @@ export function TestMeasurementShowcase() {
             {stackedProduct2 && (
               <div
                 onClick={() => setHeroIndex(nextIdx2)}
-                className="flex-1 flex flex-col justify-between rounded-3xl overflow-hidden bg-white border border-gray-200 shadow-sm hover:border-ebayBlue hover:shadow-lg transition-all duration-300 p-4 sm:p-5 cursor-pointer relative group h-[215px]"
+                className="flex-1 flex flex-col justify-between rounded-3xl overflow-hidden bg-white border border-gray-200 shadow-sm hover:border-ebayBlue hover:shadow-lg transition-all duration-300 p-4 sm:p-5 cursor-pointer relative group min-h-[195px] lg:h-[215px]"
               >
                 {/* Header */}
                 <div className="flex items-center justify-between">
@@ -394,7 +389,7 @@ export function TestMeasurementShowcase() {
                     >
                       <Heart
                         className={`w-3.5 h-3.5 transition ${
-                          mounted && isWatchlisted(stackedProduct2.id)
+                          isHydrated && isWatchlisted(stackedProduct2.id)
                             ? 'text-ebayRed fill-ebayRed'
                             : 'text-gray-400 group-hover:text-ebayRed'
                         }`}
@@ -434,7 +429,7 @@ export function TestMeasurementShowcase() {
                       Starting from
                     </span>
                     <span className="text-base font-black text-gray-900">
-                      {mounted ? formatPrice(stackedProduct2.price) : `$${stackedProduct2.price.toFixed(2)}`}
+                      {isHydrated ? formatPrice(stackedProduct2.price) : formatUsdFallback(stackedProduct2.price)}
                     </span>
                   </div>
 

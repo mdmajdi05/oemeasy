@@ -85,7 +85,7 @@ export function TestimonialsSection() {
           </p>
 
           {/* Centered Aggregate Rating Pill */}
-          <div className="mt-4 inline-flex items-center gap-2 bg-slate-50 border border-gray-200 rounded-full px-4 py-1.5 text-xs font-bold text-gray-800 shadow-2xs">
+          <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 bg-slate-50 border border-gray-200 rounded-2xl sm:rounded-full px-3.5 sm:px-4 py-1.5 text-xs font-bold text-gray-800 shadow-2xs">
             <div className="flex items-center gap-0.5 text-amber-400">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="w-3.5 h-3.5 fill-amber-400" />
@@ -129,7 +129,7 @@ export function TestimonialsSection() {
               return (
                 <div
                   key={item.id}
-                  className="relative shrink-0 px-4 sm:px-5 z-10"
+                  className="relative shrink-0 px-1.5 sm:px-4 z-10"
                   style={{ width: `${100 / cardsPerView}%` }}
                 >
                   {/* Midpoint Connector Node Between Cards */}
@@ -142,7 +142,7 @@ export function TestimonialsSection() {
                     </div>
                   )}
 
-                  <div className="relative h-full bg-white rounded-2xl border border-gray-200/90 hover:border-ebayBlue p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                  <div className="relative h-full bg-white rounded-2xl border border-gray-200/90 hover:border-ebayBlue p-5 sm:p-6 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
                     {/* Left & Right Terminal Anchor Dots on the Card Border */}
                     {!isFirst && (
                       <span

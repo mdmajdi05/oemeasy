@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   useProductStore,
@@ -9,7 +9,7 @@ import {
   useUIStore,
 } from '@/store';
 import { ProductIllustration } from '@/components/common/product-illustration';
-import { Product } from '@/types';
+import { useIsHydrated, formatUsdFallback } from '@/lib/use-is-hydrated';
 import {
   ChevronLeft,
   ChevronRight,
@@ -21,12 +21,12 @@ import {
 } from 'lucide-react';
 
 export function AutomationShowcaseCarousel() {
+  const isHydrated = useIsHydrated();
   const { products } = useProductStore();
   const { formatPrice } = useCurrencyStore();
   const { toggleWatchlist, isWatchlisted } = useWatchlistStore();
   const { openProductModal, showToast } = useUIStore();
 
-  const [mounted, setMounted] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [cardWidth, setCardWidth] = useState(520);
   const [cardGap, setCardGap] = useState(28);
@@ -53,11 +53,10 @@ export function AutomationShowcaseCarousel() {
 
   // Responsive sizing tracking
   useEffect(() => {
-    setMounted(true);
     const handleResize = () => {
       if (window.innerWidth < 640) {
-        setCardWidth(300);
-        setCardGap(16);
+        setCardWidth(Math.max(264, Math.min(340, window.innerWidth - 40)));
+        setCardGap(14);
       } else if (window.innerWidth < 1024) {
         setCardWidth(420);
         setCardGap(22);
@@ -176,17 +175,17 @@ export function AutomationShowcaseCarousel() {
           onMouseLeave={() => setIsHovered(false)}
           className="relative w-full overflow-hidden py-6"
         >
-          {/* Outer Left & Right Arrow Buttons (Floating on Carousel edges) */}
+          {/* Outer Left & Right Arrow Buttons (Tablet/Desktop only so mobile card stays unobstructed) */}
           <button
             onClick={handlePrev}
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/95 hover:bg-white text-gray-900 border border-gray-200 shadow-xl flex items-center justify-center transition hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-xs"
+            className="hidden sm:flex absolute left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-white/95 hover:bg-white text-gray-900 border border-gray-200 shadow-xl items-center justify-center transition hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-xs"
             aria-label="Previous card"
           >
             <ChevronLeft className="w-5 h-5 text-gray-800" />
           </button>
           <button
             onClick={handleNext}
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-30 w-11 h-11 rounded-full bg-white/95 hover:bg-white text-gray-900 border border-gray-200 shadow-xl flex items-center justify-center transition hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-xs"
+            className="hidden sm:flex absolute right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 lg:w-11 lg:h-11 rounded-full bg-white/95 hover:bg-white text-gray-900 border border-gray-200 shadow-xl items-center justify-center transition hover:scale-110 active:scale-95 cursor-pointer backdrop-blur-xs"
             aria-label="Next card"
           >
             <ChevronRight className="w-5 h-5 text-gray-800" />
@@ -262,23 +261,23 @@ export function AutomationShowcaseCarousel() {
                       setCurrentIndex(idx);
                     }
                   }}
-                  className={`group relative flex flex-col justify-between overflow-hidden rounded-[32px] cursor-pointer select-none h-[300px] sm:h-[320px] ${
+                  className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl sm:rounded-[32px] cursor-pointer select-none min-h-[280px] sm:h-[320px] ${
                     isCenter
                       ? 'bg-white border-2 border-ebayBlue shadow-2xl ring-4 ring-blue-50/70'
                       : 'bg-white/95 border border-gray-200 shadow-md hover:border-gray-400'
                   }`}
                 >
                   {/* Faint Background Watermark */}
-                  <div className="absolute -bottom-3 -right-2 select-none pointer-events-none opacity-[0.06] font-black text-6xl sm:text-7xl text-gray-900 tracking-tighter leading-none z-0">
+                  <div className="absolute -bottom-3 -right-2 select-none pointer-events-none opacity-[0.06] font-black text-5xl sm:text-7xl text-gray-900 tracking-tighter leading-none z-0">
                     {product.brand.toUpperCase()}
                   </div>
 
                   {/* Top Bar */}
-                  <div className="relative z-10 p-4 sm:p-5 pb-2 flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-900/5 border border-slate-200/80 text-gray-700 text-[10px] font-extrabold uppercase tracking-wider">
+                  <div className="relative z-10 p-3.5 sm:p-5 pb-2 flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                      <span className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-slate-900/5 border border-slate-200/80 text-gray-700 text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider">
                         <span className="w-1.5 h-1.5 rounded-full bg-ebayBlue inline-block" />
-                        OEM SPEC CERTIFIED
+                        OEM SPEC
                       </span>
                       <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-ebayBlue text-white shadow-2xs">
                         <Cpu className="w-3 h-3" />
@@ -289,12 +288,12 @@ export function AutomationShowcaseCarousel() {
                     <button
                       type="button"
                       onClick={(e) => handleWatchlist(e, product.id)}
-                      className="w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-gray-200 shadow-2xs flex items-center justify-center transition hover:scale-105 active:scale-90"
+                      className="w-8 h-8 rounded-full bg-white/90 hover:bg-white border border-gray-200 shadow-2xs flex items-center justify-center transition hover:scale-105 active:scale-90 shrink-0"
                       aria-label="Save to watchlist"
                     >
                       <Heart
                         className={`w-4 h-4 transition ${
-                          mounted && isWatchlisted(product.id)
+                          isHydrated && isWatchlisted(product.id)
                             ? 'text-ebayRed fill-ebayRed'
                             : 'text-gray-400 group-hover:text-ebayRed'
                         }`}
@@ -303,9 +302,9 @@ export function AutomationShowcaseCarousel() {
                   </div>
 
                   {/* Body: Split Text & Illustration */}
-                  <div className="relative z-10 px-4 sm:px-5 flex-1 flex items-center justify-between gap-3 sm:gap-4 my-1">
+                  <div className="relative z-10 px-3.5 sm:px-5 flex-1 flex items-center justify-between gap-2.5 sm:gap-4 my-1">
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 text-[11px] text-gray-500 mb-1">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] text-gray-500 mb-1">
                         <span className="font-mono font-bold text-gray-700 bg-gray-100 px-1.5 py-0.5 rounded border border-gray-200 text-[10px]">
                           {product.mpn}
                         </span>
@@ -317,7 +316,7 @@ export function AutomationShowcaseCarousel() {
 
                       <h3
                         className={`font-black text-gray-900 group-hover:text-ebayBlue transition line-clamp-2 tracking-tight leading-snug ${
-                          isCenter ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
+                          isCenter ? 'text-sm sm:text-lg' : 'text-sm sm:text-base'
                         }`}
                       >
                         {product.title}
@@ -328,7 +327,7 @@ export function AutomationShowcaseCarousel() {
                       </p>
 
                       {isCenter && (
-                        <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        <div className="mt-2 hidden sm:flex flex-wrap gap-1.5">
                           {Object.entries(product.specs || {})
                             .slice(0, 2)
                             .map(([key, val]) => (
@@ -343,7 +342,7 @@ export function AutomationShowcaseCarousel() {
                       )}
                     </div>
 
-                    <div className="relative w-28 sm:w-36 lg:w-40 h-24 sm:h-28 flex items-center justify-center shrink-0 bg-surface/80 rounded-2xl border border-gray-100 p-2">
+                    <div className="relative w-22 sm:w-36 lg:w-40 h-20 sm:h-28 flex items-center justify-center shrink-0 bg-surface/80 rounded-2xl border border-gray-100 p-2">
                       <ProductIllustration
                         type={product.svgType}
                         category={product.category}
@@ -354,17 +353,17 @@ export function AutomationShowcaseCarousel() {
                   </div>
 
                   {/* Footer */}
-                  <div className="relative z-10 px-4 sm:px-6 py-3 border-t border-gray-100 bg-gray-50/70 flex items-center justify-between">
+                  <div className="relative z-10 px-3.5 sm:px-6 py-2.5 sm:py-3 border-t border-gray-100 bg-gray-50/70 flex items-center justify-between gap-2">
                     <div>
                       <span className="block text-[9px] uppercase font-bold text-gray-400 tracking-wider">
                         Starting from
                       </span>
                       <span
                         className={`font-black text-gray-900 ${
-                          isCenter ? 'text-lg sm:text-2xl' : 'text-base sm:text-lg'
+                          isCenter ? 'text-base sm:text-2xl' : 'text-sm sm:text-lg'
                         }`}
                       >
-                        {mounted ? formatPrice(product.price) : `$${product.price.toFixed(2)}`}
+                        {isHydrated ? formatPrice(product.price) : formatUsdFallback(product.price)}
                       </span>
                     </div>
 
@@ -375,9 +374,9 @@ export function AutomationShowcaseCarousel() {
                           e.stopPropagation();
                           openProductModal(product.id);
                         }}
-                        className="inline-flex items-center gap-1.5 bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-xs px-5 py-2.5 rounded-full transition shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+                        className="inline-flex items-center gap-1 sm:gap-1.5 bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-[11px] sm:text-xs px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition shadow-md hover:scale-105 active:scale-95 cursor-pointer whitespace-nowrap"
                       >
-                        <span>View Specifications</span>
+                        <span>View Specs</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     ) : (

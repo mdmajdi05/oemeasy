@@ -42,7 +42,7 @@ function StepCard({ item, side }: StepCardProps) {
         }`}
       />
 
-      <div className="relative bg-white rounded-2xl border border-gray-200/90 group-hover:border-ebayBlue p-6 shadow-xs group-hover:shadow-xl group-hover:-translate-y-1 transition-all duration-300">
+      <div className="relative bg-white rounded-2xl border border-gray-200/90 group-hover:border-ebayBlue p-4 sm:p-6 shadow-xs group-hover:shadow-xl group-hover:-translate-y-1 transition-all duration-300">
         {/* Terminal Dot on Card Border */}
         <span
           aria-hidden="true"
@@ -51,7 +51,7 @@ function StepCard({ item, side }: StepCardProps) {
           }`}
         />
 
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
           <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-ebayBlue group-hover:bg-ebayBlue group-hover:text-white group-hover:border-ebayBlue flex items-center justify-center transition-all duration-300 shadow-2xs">
             <Icon className="w-5 h-5" />
           </div>
@@ -109,12 +109,12 @@ export function HowItWorksSection() {
           {/* Center Vertical Spine (Desktop: exact middle | Mobile: left rail) */}
           <div
             aria-hidden="true"
-            className={`absolute left-5 md:left-1/2 md:-translate-x-1/2 top-4 bottom-4 w-[3px] rounded-full bg-gradient-to-b from-blue-200 via-ebayBlue to-blue-200 transition-transform duration-1000 origin-top ${
+            className={`absolute left-4 sm:left-5 md:left-1/2 md:-translate-x-1/2 top-4 bottom-4 w-[3px] rounded-full bg-gradient-to-b from-blue-200 via-ebayBlue to-blue-200 transition-transform duration-1000 origin-top ${
               isInView ? 'scale-y-100' : 'scale-y-0'
             }`}
           />
 
-          <div className="space-y-8 md:space-y-10 relative">
+          <div className="space-y-6 sm:space-y-8 md:space-y-10 relative">
             {HOW_IT_WORKS_STEPS.map((item, idx) => {
               const isLeft = idx % 2 === 0;
 
@@ -133,7 +133,7 @@ export function HowItWorksSection() {
                   {/* Step Circle Node on the Vertical Center Line */}
                   <div
                     aria-hidden="true"
-                    className="absolute left-5 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-white border-2 border-ebayBlue text-ebayBlue font-black text-xs md:text-sm shadow-md group-hover:bg-ebayBlue group-hover:text-white group-hover:scale-110 transition-all duration-300"
+                    className="absolute left-4 sm:left-5 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-white border-2 border-ebayBlue text-ebayBlue font-black text-[11px] sm:text-xs md:text-sm shadow-md group-hover:bg-ebayBlue group-hover:text-white group-hover:scale-110 transition-all duration-300"
                   >
                     {item.step}
                   </div>
@@ -141,12 +141,12 @@ export function HowItWorksSection() {
                   {/* Mobile Horizontal Connector Arm (Left rail -> Card) */}
                   <div
                     aria-hidden="true"
-                    className="md:hidden absolute left-10 w-5 h-[2px] bg-gradient-to-r from-ebayBlue to-blue-300 z-10"
+                    className="md:hidden absolute left-8 sm:left-10 w-3 sm:w-5 h-[2px] bg-gradient-to-r from-ebayBlue to-blue-300 z-10"
                   />
 
                   {/* Desktop Left Side Slot */}
                   <div
-                    className={`w-full pl-14 md:pl-0 md:w-[calc(50%-3rem)] relative ${
+                    className={`w-full pl-11 sm:pl-14 md:pl-0 md:w-[calc(50%-3rem)] relative ${
                       isLeft ? 'block' : 'hidden md:block md:invisible md:pointer-events-none'
                     }`}
                   >
@@ -155,7 +155,7 @@ export function HowItWorksSection() {
 
                   {/* Desktop Right Side Slot */}
                   <div
-                    className={`w-full pl-14 md:pl-0 md:w-[calc(50%-3rem)] relative ${
+                    className={`w-full pl-11 sm:pl-14 md:pl-0 md:w-[calc(50%-3rem)] relative ${
                       !isLeft ? 'block' : 'hidden md:block md:invisible md:pointer-events-none'
                     }`}
                   >

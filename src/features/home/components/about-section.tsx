@@ -32,7 +32,7 @@ export function AboutSection() {
             </div>
 
             {/* Two-line Headline with Highlighted Accent */}
-            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-slate-950 tracking-tight leading-[1.15] mb-6">
+            <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-black text-slate-950 tracking-tight leading-[1.15] mb-5 sm:mb-6">
               Precision Industrial OEM Spares,{' '}
               <span className="inline-block bg-blue-100/80 text-ebayBlue px-2.5 py-0.5 rounded-lg mt-1">
                 Delivered Worldwide
@@ -106,13 +106,13 @@ export function AboutSection() {
 
             <div className="relative mx-auto max-w-2xl">
               {/* Top-Right Floating Pill Badge */}
-              <div className="absolute -top-3.5 right-4 sm:right-6 z-20 inline-flex items-center gap-2 bg-slate-950 text-white px-4 py-2 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-lg border border-slate-800 animate-float-slow">
+              <div className="absolute -top-3 right-2 sm:right-6 z-20 inline-flex items-center gap-1.5 sm:gap-2 bg-slate-950 text-white px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider shadow-lg border border-slate-800 animate-float-slow">
                 <Globe2 className="w-3.5 h-3.5 text-blue-400" />
                 <span>Delivered Worldwide</span>
               </div>
 
               {/* Rounded Image Card Frame */}
-              <div className="bg-white p-2.5 sm:p-3 rounded-3xl shadow-2xl border border-gray-200/80 group">
+              <div className="bg-white p-2 sm:p-3 rounded-3xl shadow-2xl border border-gray-200/80 group">
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-100">
                   <Image
                     src="/images/about-industrial.jpg"
@@ -128,7 +128,7 @@ export function AboutSection() {
               </div>
 
               {/* Bottom-Left Overlapping Highlight Card */}
-              <div className="sm:absolute sm:-bottom-5 sm:-left-5 mt-4 sm:mt-0 z-20 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 shadow-xl border border-gray-200/90 flex items-center gap-3.5 max-w-xs hover:-translate-y-1 transition-transform duration-300">
+              <div className="sm:absolute sm:bottom-3 sm:left-3 lg:-bottom-5 lg:-left-5 mt-4 sm:mt-0 z-20 bg-white/95 backdrop-blur-md rounded-2xl p-3 sm:p-4 shadow-xl border border-gray-200/90 flex items-center gap-3 sm:gap-3.5 w-full sm:max-w-xs hover:-translate-y-1 transition-transform duration-300">
                 <div className="w-11 h-11 rounded-xl bg-ebayBlue text-white flex items-center justify-center shrink-0 shadow-md">
                   <Cpu className="w-5 h-5" />
                 </div>

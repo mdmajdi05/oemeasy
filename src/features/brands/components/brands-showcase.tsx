@@ -225,19 +225,19 @@ export function BrandsShowcase() {
       {/* ================= INFINITE MOTION TRACK ================= */}
       <div className="relative w-full group">
         {/* Left Edge Gradient Fade Mask */}
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
+        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-6 sm:w-20 lg:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
 
         {/* Right Edge Gradient Fade Mask */}
-        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-10" />
+        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 sm:w-20 lg:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-10" />
 
         {/* Continuous Animated Track */}
-        <div className="brand-track py-2 px-4 gap-5">
+        <div className="brand-track py-2 px-3 sm:px-4 gap-3.5 sm:gap-5">
           {marqueeList.map((brand, idx) => {
             const count = brandCountMap[brand.name] || 0;
             return (
               <div
                 key={`${brand.name}-${idx}`}
-                className="w-[310px] sm:w-[350px] shrink-0 bg-white rounded-2xl border border-gray-200/90 hover:border-ebayBlue p-5 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group/card relative overflow-hidden text-left"
+                className="w-[272px] sm:w-[340px] shrink-0 bg-white rounded-2xl border border-gray-200/90 hover:border-ebayBlue p-4 sm:p-5 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group/card relative overflow-hidden text-left"
               >
                 {/* Top Subtle Hover Accent Bar */}
                 <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-ebayBlue to-blue-500 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />

@@ -52,8 +52,8 @@ export function HeroBanner() {
   const displayedBrand = HERO_BRAND.slice(0, charCount);
 
   return (
-    <section className="max-w-[1560px] w-full mx-auto px-3 sm:px-6 lg:px-8 xl:px-10 pt-4 pb-4">
-      <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-r from-slate-950 via-blue-950 to-slate-950 text-white p-6 sm:p-8 lg:p-10 shadow-xl border border-blue-900/40">
+    <section className="max-w-[1560px] w-full mx-auto px-3 sm:px-6 lg:px-8 xl:px-10 pt-3 sm:pt-4 pb-4">
+      <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-r from-slate-950 via-blue-950 to-slate-950 text-white p-4 sm:p-8 lg:p-10 shadow-xl border border-blue-900/40">
         {/* Subtle Ambient Glow Effects */}
         <div className="absolute -top-24 -left-24 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none" />
@@ -98,22 +98,22 @@ export function HeroBanner() {
             </p>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mt-5 sm:mt-6">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3 mt-5 sm:mt-6">
               <Link
                 href="/category/electrical"
-                className="bg-white text-slate-900 hover:bg-blue-50 font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full transition shadow-sm hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                className="bg-white text-slate-900 hover:bg-blue-50 font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition shadow-sm hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 Shop Electrical
               </Link>
               <Link
                 href="/category/automation"
-                className="bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full transition shadow-sm hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                className="bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition shadow-sm hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 Shop Automation &amp; PLCs
               </Link>
               <Link
                 href="/category/test-measurement"
-                className="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full transition backdrop-blur-sm hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                className="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition backdrop-blur-sm hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 Shop Test Equipment
               </Link>
@@ -121,29 +121,29 @@ export function HeroBanner() {
           </div>
 
           {/* Right Highlights & Metrics Panel */}
-          <div className="w-full lg:w-auto lg:min-w-[340px] xl:min-w-[380px] bg-white/[0.06] border border-white/10 rounded-2xl p-5 sm:p-7 backdrop-blur-md shadow-xl shrink-0">
-            <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+          <div className="w-full lg:w-auto lg:min-w-[340px] xl:min-w-[380px] bg-white/[0.06] border border-white/10 rounded-2xl p-4 sm:p-7 backdrop-blur-md shadow-xl shrink-0">
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-3 text-center">
               <div className="px-1">
-                <div className="text-2xl sm:text-3xl font-extrabold text-white">
+                <div className="text-xl sm:text-3xl font-extrabold text-white">
                   {products.length || 16}+
                 </div>
-                <div className="text-[11px] font-medium text-slate-300 mt-1">
+                <div className="text-[10px] sm:text-[11px] font-medium text-slate-300 mt-1 leading-tight">
                   Active OEM SKUs
                 </div>
               </div>
               <div className="px-1 border-x border-white/15">
-                <div className="text-2xl sm:text-3xl font-extrabold text-emerald-400">
+                <div className="text-xl sm:text-3xl font-extrabold text-emerald-400">
                   100%
                 </div>
-                <div className="text-[11px] font-medium text-slate-300 mt-1">
+                <div className="text-[10px] sm:text-[11px] font-medium text-slate-300 mt-1 leading-tight">
                   Money Back Guarantee
                 </div>
               </div>
               <div className="px-1">
-                <div className="text-2xl sm:text-3xl font-extrabold text-amber-400">
+                <div className="text-xl sm:text-3xl font-extrabold text-amber-400">
                   24h
                 </div>
-                <div className="text-[11px] font-medium text-slate-300 mt-1">
+                <div className="text-[10px] sm:text-[11px] font-medium text-slate-300 mt-1 leading-tight">
                   Express Dispatch
                 </div>
               </div>

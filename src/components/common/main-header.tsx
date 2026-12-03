@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { BrandLogo } from '@/components/common/brand-logo';
+import { useIsHydrated } from '@/lib/use-is-hydrated';
 import {
   useFilterStore,
   useUIStore,
@@ -20,16 +21,25 @@ import {
   Heart,
   ShoppingCart,
   ArrowLeftRight,
-  Flame,
   User,
   LogOut,
   Menu,
 } from 'lucide-react';
 
+const NAV_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'Categories', href: '/categories' },
+  { label: 'About Us', href: '/about' },
+  { label: 'Brands', href: '/brands' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'RFQ', href: '/rfq' },
+  { label: 'Contact', href: '/contact' },
+] as const;
+
 export function MainHeader() {
   const pathname = usePathname();
   const router = useRouter();
-  const [mounted, setMounted] = useState(false);
+  const isHydrated = useIsHydrated();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const {
@@ -39,8 +49,6 @@ export function MainHeader() {
     buyingFormat,
     searchQuery,
     setSearchQuery,
-    isDeal,
-    toggleDailyDeals,
     resetFilters,
   } = useFilterStore();
 
@@ -50,16 +58,6 @@ export function MainHeader() {
   const { getCount: getWatchlistCount } = useWatchlistStore();
   const { getTotalItems: getCartTotalItems } = useCartStore();
 
-  const [localSearch, setLocalSearch] = useState(searchQuery);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    setLocalSearch(searchQuery);
-  }, [searchQuery]);
-
   const hideCategoryPills =
     pathname === '/' ||
     pathname?.startsWith('/about') ||
@@ -68,35 +66,36 @@ export function MainHeader() {
     pathname?.startsWith('/rfq') ||
     pathname?.startsWith('/contact');
 
+  const resolveCategorySlug = (cat: Category | 'All'): string => {
+    if (cat === 'Electrical Equipment & Supplies') return 'electrical';
+    if (cat === 'Industrial Automation & Motion Control') return 'automation';
+    if (cat === 'Test & Measurement') return 'test-measurement';
+    return 'all';
+  };
+
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSearchQuery(localSearch);
+    const targetSlug = resolveCategorySlug(category);
 
-    let targetSlug = 'all';
-    if (category === 'Electrical Equipment & Supplies') targetSlug = 'electrical';
-    else if (category === 'Industrial Automation & Motion Control') targetSlug = 'automation';
-    else if (category === 'Test & Measurement') targetSlug = 'test-measurement';
-
-    if (localSearch.trim()) {
-      showToast(`Showing results for "${localSearch}"`, 'info');
+    if (searchQuery.trim()) {
+      showToast(`Showing results for "${searchQuery}"`, 'info');
     }
 
-    if (!pathname.startsWith('/category')) {
+    if (!pathname?.startsWith('/category')) {
+      router.push(`/category/${targetSlug}`);
+      return;
+    }
+
+    if (category !== 'All' && !pathname.includes(targetSlug)) {
       router.push(`/category/${targetSlug}`);
     } else {
-      if (category !== 'All' && !pathname.includes(targetSlug)) {
-        router.push(`/category/${targetSlug}`);
-      } else {
-        const grid = document.getElementById('marketplaceSection');
-        if (grid) {
-          grid.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
+      document
+        .getElementById('marketplaceSection')
+        ?.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   const handleClearSearch = () => {
-    setLocalSearch('');
     setSearchQuery('');
     showToast('Search query cleared', 'info');
   };
@@ -108,136 +107,131 @@ export function MainHeader() {
     setCategory(cat);
     setBuyingFormat(format);
 
-    let targetSlug = 'all';
-    if (cat === 'Electrical Equipment & Supplies') targetSlug = 'electrical';
-    else if (cat === 'Industrial Automation & Motion Control') targetSlug = 'automation';
-    else if (cat === 'Test & Measurement') targetSlug = 'test-measurement';
-
-    if (!pathname.startsWith('/category') || (cat !== 'All' && !pathname.includes(targetSlug))) {
+    const targetSlug = resolveCategorySlug(cat);
+    if (
+      !pathname?.startsWith('/category') ||
+      (cat !== 'All' && !pathname.includes(targetSlug))
+    ) {
       router.push(`/category/${targetSlug}`);
     } else {
-      const grid = document.getElementById('marketplaceSection');
-      if (grid) {
-        grid.scrollIntoView({ behavior: 'smooth' });
-      }
+      document
+        .getElementById('marketplaceSection')
+        ?.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
-  const scrollToGrid = () => {
-    const grid = document.getElementById('marketplaceSection');
-    if (grid) {
-      grid.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const isNavActive = (href: string) =>
+    pathname === href ||
+    (href === '/categories' && pathname?.startsWith('/category'));
 
-  const navLinks = [
-    { label: 'Home', href: '/' },
-    { label: 'Categories', href: '/categories' },
-    { label: 'About Us', href: '/about' },
-    { label: 'Brands', href: '/brands' },
-    { label: 'Blog', href: '/blog' },
-    { label: 'RFQ', href: '/rfq' },
-    { label: 'Contact', href: '/contact' },
-  ];
-
-  const watchlistCount = mounted ? getWatchlistCount() : 0;
-  const cartCount = mounted ? getCartTotalItems() : 0;
+  const activeCurrencyLabel =
+    isHydrated && currency === 'INR' ? '₹ INR' : '$ USD';
+  const watchlistCount = isHydrated ? getWatchlistCount() : 0;
+  const cartCount = isHydrated ? getCartTotalItems() : 0;
+  const activeUser = isHydrated ? user : null;
 
   return (
-    <header className="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-xs">
+    <header className="bg-white border-b border-gray-200 sticky top-0 z-40 shadow-xs w-full overflow-x-clip">
       {/* ==================== ROW 1: PRIMARY TOP BAR ==================== */}
       <div className="max-w-[1560px] w-full mx-auto px-3 sm:px-5 lg:px-6 2xl:px-10 py-2.5 sm:py-3">
-        <div className="flex items-center justify-between gap-2 sm:gap-3 xl:gap-5">
-          {/* Left: Brand Logo */}
+        <div className="flex items-center justify-between gap-2 sm:gap-3 xl:gap-5 min-w-0">
+          {/* Left: Responsive Brand Logo */}
           <div className="flex items-center gap-2.5 shrink-0">
             <Link
               href="/"
-              onClick={() => {
-                resetFilters();
-                setLocalSearch('');
-              }}
+              onClick={resetFilters}
               className="inline-flex items-center shrink-0 transition-transform active:scale-95"
             >
-              <BrandLogo size="md" />
+              <span className="sm:hidden">
+                <BrandLogo size="sm" />
+              </span>
+              <span className="hidden sm:inline-flex">
+                <BrandLogo size="md" />
+              </span>
             </Link>
             <span className="hidden 2xl:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold tracking-wider uppercase bg-slate-100 text-slate-500 border border-slate-200/80 whitespace-nowrap">
               Industrial B2B
             </span>
           </div>
 
-          {/* Center: Navigation Links (Floating Modern Pill Bar) */}
-          <nav className="hidden lg:flex items-center justify-center flex-1 min-w-0">
-            <div className="flex items-center gap-0.5 xl:gap-1 p-1 bg-slate-100/80 hover:bg-slate-100 rounded-full border border-slate-200/80 transition-all duration-200 shadow-2xs">
-              {navLinks.map((link) => {
-                const isActive =
-                  pathname === link.href ||
-                  (link.href === '/categories' && pathname?.startsWith('/category'));
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`px-2.5 xl:px-3.5 py-1.5 rounded-full text-xs xl:text-[13px] font-semibold transition-all duration-150 whitespace-nowrap ${isActive
+          {/* Center: Desktop Pill Bar (1280px+ xl so buttons never squeeze on 1024px lg) */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden xl:flex items-center justify-center flex-1 min-w-0"
+          >
+            <div className="flex items-center gap-1 p-1 bg-slate-100/80 hover:bg-slate-100 rounded-full border border-slate-200/80 transition-all duration-200 shadow-2xs">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`px-3.5 py-1.5 rounded-full text-[13px] font-semibold transition-all duration-150 whitespace-nowrap ${
+                    isNavActive(link.href)
                       ? 'bg-white text-ebayBlue shadow-xs font-bold'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
-                      }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
             </div>
           </nav>
 
-          {/* Right: Currency, Watchlist, Cart, Sell, Login/Register */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Right: Currency, Watchlist, Cart, Sell, Auth & Mobile Hamburger */}
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             {/* Currency Switcher */}
             <button
+              type="button"
               onClick={toggleCurrency}
               title="Switch Currency (USD / INR)"
-              className="hidden sm:flex h-9 px-2.5 xl:px-3 rounded-full border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 font-bold text-slate-700 text-xs transition-all duration-150 items-center gap-1 cursor-pointer shadow-2xs active:scale-95 whitespace-nowrap"
+              className="hidden sm:inline-flex h-9 px-2.5 xl:px-3 rounded-full border border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 font-bold text-slate-700 text-xs transition-all duration-150 items-center gap-1 cursor-pointer shadow-2xs active:scale-95 whitespace-nowrap"
             >
-              <span>{currency === 'USD' ? '$ USD' : '₹ INR'}</span>
+              <span>{activeCurrencyLabel}</span>
               <ArrowLeftRight className="w-3 h-3 text-slate-400" />
             </button>
 
-            {/* Divider */}
             <div className="h-5 w-px bg-slate-200 hidden sm:block" />
 
             {/* Buyer Tools: Watchlist & Cart */}
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5 sm:gap-1">
               <button
+                type="button"
                 onClick={() => openDrawer('watchlist')}
                 title="Open Watchlist"
-                className="h-9 px-2 xl:px-2.5 rounded-full hover:bg-slate-100 text-slate-700 hover:text-slate-900 transition-all duration-150 flex items-center gap-1.5 cursor-pointer group active:scale-95"
+                className="h-8 sm:h-9 px-1.5 sm:px-2 xl:px-2.5 rounded-full hover:bg-slate-100 text-slate-700 hover:text-slate-900 transition-all duration-150 flex items-center gap-1 sm:gap-1.5 cursor-pointer group active:scale-95"
                 aria-label="Open Watchlist"
               >
                 <Heart className="w-4 h-4 text-slate-500 group-hover:text-red-500 transition-colors shrink-0" />
-                <span className="hidden 2xl:inline font-semibold text-xs whitespace-nowrap">Watchlist</span>
-                <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1 text-[10px] font-bold rounded-full bg-slate-100 text-slate-700 border border-slate-200 group-hover:bg-slate-200">
+                <span className="hidden 2xl:inline font-semibold text-xs whitespace-nowrap">
+                  Watchlist
+                </span>
+                <span className="inline-flex items-center justify-center min-w-[18px] sm:min-w-[20px] h-4.5 sm:h-5 px-1 text-[10px] font-bold rounded-full bg-slate-100 text-slate-700 border border-slate-200 group-hover:bg-slate-200">
                   {watchlistCount}
                 </span>
               </button>
 
               <button
+                type="button"
                 onClick={() => openDrawer('cart')}
                 title="Open Shopping Cart"
-                className="h-9 px-2 xl:px-2.5 rounded-full hover:bg-slate-100 text-slate-700 hover:text-slate-900 transition-all duration-150 flex items-center gap-1.5 cursor-pointer group active:scale-95"
+                className="h-8 sm:h-9 px-1.5 sm:px-2 xl:px-2.5 rounded-full hover:bg-slate-100 text-slate-700 hover:text-slate-900 transition-all duration-150 flex items-center gap-1 sm:gap-1.5 cursor-pointer group active:scale-95"
                 aria-label="Open Shopping Cart"
               >
                 <ShoppingCart className="w-4 h-4 text-slate-500 group-hover:text-ebayBlue transition-colors shrink-0" />
-                <span className="hidden 2xl:inline font-semibold text-xs whitespace-nowrap">Cart</span>
-                <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1 text-[10px] font-bold rounded-full bg-ebayRed text-white shadow-2xs">
+                <span className="hidden 2xl:inline font-semibold text-xs whitespace-nowrap">
+                  Cart
+                </span>
+                <span className="inline-flex items-center justify-center min-w-[18px] sm:min-w-[20px] h-4.5 sm:h-5 px-1 text-[10px] font-bold rounded-full bg-ebayRed text-white shadow-2xs">
                   {cartCount}
                 </span>
               </button>
             </div>
 
-            {/* Divider */}
             <div className="h-5 w-px bg-slate-200 hidden sm:block" />
 
             {/* Seller CTA & User Authentication */}
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1 sm:gap-1.5">
               <button
+                type="button"
                 onClick={openSellModal}
                 className="hidden sm:inline-flex items-center gap-1 h-9 px-2.5 xl:px-3.5 rounded-full text-xs font-bold text-ebayBlue bg-blue-50 hover:bg-blue-100 border border-blue-200/80 transition-all duration-150 cursor-pointer whitespace-nowrap active:scale-95 shadow-2xs"
               >
@@ -245,19 +239,21 @@ export function MainHeader() {
                 <span>Sell</span>
               </button>
 
-              {mounted && user ? (
+              {activeUser ? (
                 <div className="flex items-center gap-1.5">
                   <div className="hidden sm:flex items-center gap-1.5 h-9 px-2.5 rounded-full bg-slate-100 text-slate-800 text-xs font-semibold border border-slate-200/60 whitespace-nowrap">
                     <User className="w-3.5 h-3.5 text-slate-500" />
-                    <span>Hi, {user.name.split(' ')[0]}</span>
+                    <span>Hi, {activeUser.name.split(' ')[0]}</span>
                   </div>
                   <button
+                    type="button"
                     onClick={() => {
                       signOut();
                       showToast('Signed out successfully.', 'info');
                     }}
                     title="Sign out"
-                    className="h-9 w-9 rounded-full flex items-center justify-center text-slate-500 hover:text-ebayRed hover:bg-red-50 border border-transparent hover:border-red-100 transition-all cursor-pointer"
+                    aria-label="Sign out"
+                    className="h-8 w-8 sm:h-9 sm:w-9 rounded-full flex items-center justify-center text-slate-500 hover:text-ebayRed hover:bg-red-50 border border-transparent hover:border-red-100 transition-all cursor-pointer"
                   >
                     <LogOut className="w-4 h-4" />
                   </button>
@@ -265,114 +261,146 @@ export function MainHeader() {
               ) : (
                 <div className="flex items-center gap-1">
                   <button
+                    type="button"
                     onClick={() => openAuthModal('signin')}
                     className="hidden sm:inline-flex items-center h-9 px-2.5 xl:px-3 rounded-full text-xs font-bold text-slate-700 hover:text-ebayBlue hover:bg-slate-100 transition-all duration-150 cursor-pointer whitespace-nowrap"
                   >
                     Sign in
                   </button>
                   <button
+                    type="button"
                     onClick={() => openAuthModal('register')}
-                    className="h-9 px-3 xl:px-4 rounded-full text-xs font-bold text-white bg-ebayBlue hover:bg-ebayBlueHover shadow-xs hover:shadow transition-all duration-150 cursor-pointer whitespace-nowrap active:scale-95 shrink-0"
+                    className="h-8 sm:h-9 px-2.5 sm:px-3.5 xl:px-4 rounded-full text-[11px] sm:text-xs font-bold text-white bg-ebayBlue hover:bg-ebayBlueHover shadow-xs hover:shadow transition-all duration-150 cursor-pointer whitespace-nowrap active:scale-95 shrink-0"
                   >
                     Register
                   </button>
                 </div>
               )}
 
-              {/* Mobile Hamburger Menu Toggle */}
+              {/* Mobile / Tablet Hamburger Toggle (< 1024px) */}
               <button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="lg:hidden h-9 w-9 rounded-full flex items-center justify-center text-slate-700 hover:bg-slate-100 transition cursor-pointer shrink-0"
+                type="button"
+                onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+                className="lg:hidden h-8 w-8 sm:h-9 sm:w-9 rounded-full flex items-center justify-center text-slate-700 hover:bg-slate-100 transition cursor-pointer shrink-0"
                 aria-label="Toggle navigation"
+                aria-expanded={isMobileMenuOpen}
               >
-                <Menu className="w-5 h-5" />
+                {isMobileMenuOpen ? (
+                  <X className="w-5 h-5" />
+                ) : (
+                  <Menu className="w-5 h-5" />
+                )}
               </button>
             </div>
           </div>
         </div>
 
-        {/* Mobile Navigation Dropdown */}
+        {/* Tablet/Laptop Nav Strip (1024px - 1279px) so nav & Register both stay spacious */}
+        <nav
+          aria-label="Laptop navigation"
+          className="hidden lg:flex xl:hidden items-center justify-center pt-2.5 mt-2.5 border-t border-gray-100"
+        >
+          <div className="flex items-center gap-1 p-1 bg-slate-100/80 rounded-full border border-slate-200/80 shadow-2xs">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`px-3.5 py-1 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
+                  isNavActive(link.href)
+                    ? 'bg-white text-ebayBlue shadow-xs font-bold'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-white/70'
+                }`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+
+        {/* Mobile / Tablet Dropdown Menu (< 1024px) */}
         {isMobileMenuOpen && (
-          <nav className="lg:hidden mt-3 pt-3 border-t border-gray-200 space-y-1">
-            {navLinks.map((link) => {
-              const isActive =
-                pathname === link.href ||
-                (link.href === '/categories' && pathname?.startsWith('/category'));
-              return (
+          <nav
+            aria-label="Mobile navigation"
+            className="lg:hidden mt-3 pt-3 border-t border-gray-200 space-y-2"
+          >
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+              {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`block px-3 py-2 rounded-lg text-sm font-semibold transition ${isActive
-                    ? 'bg-blue-50 text-ebayBlue font-bold'
-                    : 'text-gray-700 hover:bg-slate-100'
-                    }`}
+                  className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition text-center sm:text-left ${
+                    isNavActive(link.href)
+                      ? 'bg-blue-50 text-ebayBlue font-bold border border-blue-200/70'
+                      : 'text-gray-700 bg-slate-50 hover:bg-slate-100'
+                  }`}
                 >
                   {link.label}
                 </Link>
-              );
-            })}
-            <div className="sm:hidden pt-2 mt-2 border-t border-gray-100 flex items-center justify-between gap-2 px-1">
+              ))}
+            </div>
+
+            {/* Mobile-only Quick Actions (< 640px) */}
+            <div className="sm:hidden pt-2 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2">
+              {!activeUser && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    openAuthModal('signin');
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-gray-700 hover:bg-slate-200 cursor-pointer"
+                >
+                  Sign in
+                </button>
+              )}
+
               <button
                 type="button"
                 onClick={() => {
                   setIsMobileMenuOpen(false);
-                  openAuthModal('signin');
+                  openSellModal();
                 }}
-                className="px-3 py-1.5 rounded-lg text-xs font-bold text-gray-700 hover:bg-slate-100"
+                className="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200/80 text-xs font-bold text-ebayBlue hover:bg-blue-100 cursor-pointer"
               >
-                Sign in
+                + Sell on oemeasy
               </button>
+
               <button
                 type="button"
                 onClick={toggleCurrency}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 ml-auto cursor-pointer"
               >
-                <span>{currency === 'USD' ? '$ USD' : '₹ INR'}</span>
+                <span>{activeCurrencyLabel}</span>
                 <ArrowLeftRight className="w-3 h-3 text-slate-400" />
               </button>
             </div>
-            <button
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                openSellModal();
-              }}
-              className="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-ebayBlue hover:bg-blue-50"
-            >
-              + Sell on oemeasy
-            </button>
           </nav>
         )}
       </div>
 
-      {/* ==================== ROW 2: SEARCH BAR (EXACT MATCH TO REFERENCE SCREENSHOT) ==================== */}
-      <div className="bg-white border-t border-gray-200 py-2.5">
-        <div className="max-w-[1560px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
+      {/* ==================== ROW 2: SEARCH BAR ==================== */}
+      <div className="bg-white border-t border-gray-200 py-2 sm:py-2.5">
+        <div className="max-w-[1560px] w-full mx-auto px-3 sm:px-5 lg:px-6 2xl:px-10">
           <form
             onSubmit={handleSearchSubmit}
-            className="w-full flex items-center gap-2.5 sm:gap-3"
+            className="w-full flex items-center gap-2 sm:gap-3 min-w-0"
           >
             {/* Search Input Box with Category Dropdown */}
-            <div className="flex-1 flex items-center border-2 border-gray-800 rounded-full bg-white overflow-hidden focus-within:ring-2 focus-within:ring-blue-300 focus-within:border-ebayBlue transition shadow-2xs">
-              {/* Search Icon */}
-              <div className="pl-3.5 pr-1 text-gray-400 shrink-0">
-                <Search className="w-5 h-5" />
+            <div className="flex-1 min-w-0 flex items-center border-2 border-gray-800 rounded-full bg-white overflow-hidden focus-within:ring-2 focus-within:ring-blue-300 focus-within:border-ebayBlue transition shadow-2xs">
+              <div className="pl-3 sm:pl-3.5 pr-1 text-gray-400 shrink-0">
+                <Search className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
 
-              {/* Input */}
               <input
                 type="text"
-                value={localSearch}
-                onChange={(e) => {
-                  setLocalSearch(e.target.value);
-                  setSearchQuery(e.target.value);
-                }}
-                placeholder="Search by Part Number (MPN), Brand, or Product (e.g. S7-1200, Fluke 87V, MCB)..."
-                className="w-full py-2.5 px-2 text-sm text-gray-900 placeholder-gray-500 focus:outline-none bg-transparent"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search Part No. (MPN), Brand, or Product..."
+                className="w-full min-w-0 py-2 sm:py-2.5 px-1.5 sm:px-2 text-xs sm:text-sm text-gray-900 placeholder-gray-500 focus:outline-none bg-transparent"
               />
 
-              {/* Clear 'X' Button */}
-              {localSearch && (
+              {searchQuery && (
                 <button
                   type="button"
                   onClick={handleClearSearch}
@@ -383,7 +411,7 @@ export function MainHeader() {
                 </button>
               )}
 
-              {/* Category Dropdown inside Search Bar */}
+              {/* Category Dropdown inside Search Bar (Tablet+) */}
               <div className="hidden md:block border-l border-gray-300 shrink-0">
                 <select
                   value={category}
@@ -407,10 +435,9 @@ export function MainHeader() {
               </div>
             </div>
 
-            {/* Classic Blue Search Button */}
             <button
               type="submit"
-              className="bg-ebayBlue hover:bg-ebayBlueHover text-white font-semibold px-7 py-2.5 rounded-full text-sm transition shadow-sm active:scale-[0.99] whitespace-nowrap cursor-pointer shrink-0"
+              className="bg-ebayBlue hover:bg-ebayBlueHover text-white font-semibold px-4 sm:px-7 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm transition shadow-sm active:scale-[0.99] whitespace-nowrap cursor-pointer shrink-0"
             >
               Search
             </button>
@@ -421,44 +448,54 @@ export function MainHeader() {
       {/* ==================== ROW 3: CATEGORY PILLS (CATEGORY PAGES ONLY) ==================== */}
       {!hideCategoryPills && (
         <nav className="bg-white border-t border-gray-200">
-          <div className="max-w-[1560px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-10">
-            <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto py-2 text-xs sm:text-sm no-scrollbar">
+          <div className="max-w-[1560px] w-full mx-auto px-3 sm:px-5 lg:px-6 2xl:px-10">
+            <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-2 text-xs sm:text-sm no-scrollbar">
               <button
+                type="button"
                 onClick={() => handleCategoryNav('All')}
-                className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition cursor-pointer ${category === 'All' && buyingFormat === 'All'
-                  ? 'bg-gray-900 text-white'
-                  : 'text-gray-700 hover:bg-gray-100'
-                  }`}
+                className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition cursor-pointer shrink-0 ${
+                  category === 'All' && buyingFormat === 'All'
+                    ? 'bg-gray-900 text-white'
+                    : 'text-gray-700 hover:bg-gray-100'
+                }`}
               >
                 All Industrial
               </button>
 
               <button
+                type="button"
                 onClick={() => handleCategoryNav('Electrical Equipment & Supplies')}
-                className={`px-3 py-1.5 rounded-full font-medium whitespace-nowrap transition cursor-pointer ${category === 'Electrical Equipment & Supplies'
-                  ? 'bg-gray-900 text-white font-bold'
-                  : 'text-gray-700 hover:bg-gray-100'
-                  }`}
+                className={`px-3 py-1.5 rounded-full font-medium whitespace-nowrap transition cursor-pointer shrink-0 ${
+                  category === 'Electrical Equipment & Supplies'
+                    ? 'bg-gray-900 text-white font-bold'
+                    : 'text-gray-700 hover:bg-gray-100'
+                }`}
               >
                 ⚡ Electrical Equipment &amp; Supplies
               </button>
 
               <button
-                onClick={() => handleCategoryNav('Industrial Automation & Motion Control')}
-                className={`px-3 py-1.5 rounded-full font-medium whitespace-nowrap transition cursor-pointer ${category === 'Industrial Automation & Motion Control'
-                  ? 'bg-gray-900 text-white font-bold'
-                  : 'text-gray-700 hover:bg-gray-100'
-                  }`}
+                type="button"
+                onClick={() =>
+                  handleCategoryNav('Industrial Automation & Motion Control')
+                }
+                className={`px-3 py-1.5 rounded-full font-medium whitespace-nowrap transition cursor-pointer shrink-0 ${
+                  category === 'Industrial Automation & Motion Control'
+                    ? 'bg-gray-900 text-white font-bold'
+                    : 'text-gray-700 hover:bg-gray-100'
+                }`}
               >
                 ⚙️ Industrial Automation &amp; Motion Control
               </button>
 
               <button
+                type="button"
                 onClick={() => handleCategoryNav('Test & Measurement')}
-                className={`px-3 py-1.5 rounded-full font-medium whitespace-nowrap transition cursor-pointer ${category === 'Test & Measurement'
-                  ? 'bg-gray-900 text-white font-bold'
-                  : 'text-gray-700 hover:bg-gray-100'
-                  }`}
+                className={`px-3 py-1.5 rounded-full font-medium whitespace-nowrap transition cursor-pointer shrink-0 ${
+                  category === 'Test & Measurement'
+                    ? 'bg-gray-900 text-white font-bold'
+                    : 'text-gray-700 hover:bg-gray-100'
+                }`}
               >
                 📊 Test &amp; Measurement
               </button>
@@ -466,23 +503,27 @@ export function MainHeader() {
               <div className="h-4 w-px bg-gray-300 mx-1 hidden sm:block shrink-0" />
 
               <button
+                type="button"
                 onClick={() => handleCategoryNav(category, 'Auction')}
-                className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition cursor-pointer ${buyingFormat === 'Auction'
-                  ? 'bg-amber-800 text-white'
-                  : 'text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200'
-                  }`}
+                className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition cursor-pointer shrink-0 ${
+                  buyingFormat === 'Auction'
+                    ? 'bg-amber-800 text-white'
+                    : 'text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200'
+                }`}
               >
                 🔨 Live Auctions
               </button>
 
               <button
+                type="button"
                 onClick={() => handleCategoryNav(category, 'Make an Offer')}
-                className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition cursor-pointer ${buyingFormat === 'Make an Offer'
-                  ? 'bg-emerald-800 text-white'
-                  : 'text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200'
-                  }`}
+                className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition cursor-pointer shrink-0 ${
+                  buyingFormat === 'Make an Offer'
+                    ? 'bg-emerald-800 text-white'
+                    : 'text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200'
+                }`}
               >
-                🤝 Make an Offer
+                 Make an Offer
               </button>
             </div>
           </div>
