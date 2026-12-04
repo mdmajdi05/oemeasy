@@ -12,7 +12,7 @@ import {
   useWatchlistStore,
   useUIStore,
 } from '@/store';
-import { Heart, Check, Eye } from 'lucide-react';
+import { Heart, Check } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
@@ -23,7 +23,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const { formatPrice } = useCurrencyStore();
   const { addToCart } = useCartStore();
   const { toggleWatchlist, isWatchlisted } = useWatchlistStore();
-  const { openProductModal, showToast } = useUIStore();
+  const { showToast } = useUIStore();
 
   const detailHref = productHref(product);
   const isWatched = isHydrated ? isWatchlisted(product.id) : false;
@@ -148,22 +148,8 @@ export function ProductCard({ product }: ProductCardProps) {
               href={detailHref}
               className="flex-1 text-center bg-surface hover:bg-gray-200 text-gray-900 font-semibold text-xs py-2.5 px-3 rounded-full border border-gray-300 transition"
             >
-              {product.buyingFormat === 'Auction'
-                ? 'Place Bid'
-                : product.buyingFormat === 'Make an Offer'
-                  ? 'Offer / Specs'
-                  : 'View Specs'}
+              {product.buyingFormat === 'Auction' ? 'Place Bid' : 'View Details'}
             </Link>
-
-            <button
-              type="button"
-              onClick={() => openProductModal(product.id)}
-              title="Quick view"
-              aria-label={`Quick view ${product.title}`}
-              className="w-9 h-9 shrink-0 rounded-full border border-gray-300 bg-white hover:bg-gray-100 text-gray-700 flex items-center justify-center transition cursor-pointer"
-            >
-              <Eye className="w-4 h-4" />
-            </button>
 
             {product.buyingFormat !== 'Auction' && (
               <button

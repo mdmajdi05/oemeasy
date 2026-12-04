@@ -49,11 +49,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon.svg?v=2", type: "image/svg+xml" },
-      { url: "/oem-icon?v=2", sizes: "180x180", type: "image/png" },
+      { url: "/icon.svg?v=4", type: "image/svg+xml" },
+      { url: "/oem-icon?v=4", sizes: "180x180", type: "image/png" },
     ],
-    shortcut: "/icon.svg?v=2",
-    apple: "/oem-icon?v=2",
+    shortcut: "/icon.svg?v=4",
+    apple: "/oem-icon?v=4",
   },
 };
 

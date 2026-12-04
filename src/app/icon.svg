@@ -5,17 +5,17 @@
       <stop offset="100%" stop-color="#1e293b" />
     </linearGradient>
     <linearGradient id="oemFaviconArc" x1="8" y1="0" x2="56" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ff4d4f" />
-      <stop offset="35%" stop-color="#3b82f6" />
-      <stop offset="70%" stop-color="#fbbf24" />
-      <stop offset="100%" stop-color="#84cc16" />
+      <stop offset="0%" stop-color="#e53238" />
+      <stop offset="32%" stop-color="#3665f3" />
+      <stop offset="65%" stop-color="#f5af02" />
+      <stop offset="100%" stop-color="#86b817" />
     </linearGradient>
   </defs>
 
-  <!-- Full-bleed dark navy squircle for high contrast in light & dark browser tabs -->
-  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#oemFaviconBg)" />
+  <!-- <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#oemFaviconBg)" /> -->
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="#ffffff" />
 
-  <!-- Bold geometric vector OEM mark sized for crisp 16x16 rendering -->
+  <!-- Bold geometric vector OEM mark matching website BrandLogo colors -->
   <!-- O -->
   <rect
     x="8.5"
@@ -23,14 +23,14 @@
     width="10"
     height="23"
     rx="5"
-    stroke="#ffffff"
+    stroke="#e53238"
     stroke-width="5"
   />
 
   <!-- E -->
   <path
     d="M38 14.5H27.5V37.5H38M27.5 26H36"
-    stroke="#ffffff"
+    stroke="#3665f3"
     stroke-width="5"
     stroke-linecap="square"
     stroke-linejoin="miter"
@@ -39,7 +39,7 @@
   <!-- M -->
   <path
     d="M42 12H46.5L50 23L53.5 12H58V40H53.5V22.5L50 32L46.5 22.5V40H42V12Z"
-    fill="#ffffff"
+    fill="#f5af02"
   />
 
   <!-- Signature multi-color OEM brand arc -->

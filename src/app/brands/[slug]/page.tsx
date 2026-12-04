@@ -56,7 +56,7 @@ export default function BrandDetailPage() {
 
       {/* ==================== BREADCRUMBS ==================== */}
       <div className="bg-slate-50 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <div className="max-w-[1560px] mx-auto px-3 sm:px-5 lg:px-6 2xl:px-10 py-3">
           <nav className="flex items-center gap-2 text-xs text-gray-500">
             <Link href="/" className="hover:text-ebayBlue transition">
               Home
@@ -75,7 +75,7 @@ export default function BrandDetailPage() {
       </div>
 
       {/* ==================== BRAND HERO ==================== */}
-      <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 pb-4 w-full">
+      <section className="max-w-[1560px] mx-auto px-3 sm:px-5 lg:px-6 2xl:px-10 pt-6 pb-4 w-full">
         <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 text-white py-10 sm:py-14 px-6 sm:px-12 shadow-xl border border-blue-900/30">
           <div
             className="absolute inset-0 opacity-[0.12] pointer-events-none"
@@ -136,7 +136,7 @@ export default function BrandDetailPage() {
       </section>
 
       {/* ==================== BRAND LISTINGS ==================== */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full space-y-10">
+      <main className="max-w-[1560px] mx-auto px-3 sm:px-5 lg:px-6 2xl:px-10 py-6 flex-1 w-full space-y-10">
         {brandProducts.length > 0 ? (
           <section>
             <div className="flex flex-wrap items-center justify-between gap-3 mb-5">

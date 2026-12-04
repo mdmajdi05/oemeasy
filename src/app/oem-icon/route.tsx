@@ -12,7 +12,8 @@ export function GET() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
+          // background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
+          background: '#ffffff',
           borderRadius: 40,
         }}
       >
@@ -24,10 +25,11 @@ export function GET() {
             fontWeight: 900,
             letterSpacing: -2,
             lineHeight: 1,
-            color: '#ffffff',
           }}
         >
-          <span>OEM</span>
+          <span style={{ color: '#e53238' }}>O</span>
+          <span style={{ color: '#3665f3' }}>E</span>
+          <span style={{ color: '#f5af02' }}>M</span>
         </div>
         <div
           style={{
@@ -36,7 +38,7 @@ export function GET() {
             marginTop: 14,
             borderRadius: 999,
             background:
-              'linear-gradient(90deg, #ff4d4f 0%, #3b82f6 35%, #fbbf24 70%, #84cc16 100%)',
+              'linear-gradient(90deg, #e53238 0%, #3665f3 32%, #f5af02 65%, #86b817 100%)',
           }}
         />
       </div>

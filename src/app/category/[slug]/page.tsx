@@ -95,7 +95,7 @@ export default function CategoryPage() {
 
       {/* ==================== BREADCRUMBS ==================== */}
       <div className="bg-slate-50 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <div className="max-w-[1560px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <nav className="flex items-center gap-2 text-xs text-gray-500">
             <Link href="/" className="hover:text-ebayBlue transition">
               Home
@@ -114,7 +114,7 @@ export default function CategoryPage() {
       </div>
 
       {/* ==================== DEDICATED CATEGORY HERO ==================== */}
-      <section className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 pb-4 w-full">
+      <section className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 w-full">
         <div
           className={`relative rounded-3xl overflow-hidden bg-gradient-to-r ${catConfig.gradient} text-white py-10 sm:py-14 px-6 sm:px-12 shadow-xl border border-blue-900/30 min-h-[260px] flex flex-col justify-center`}
         >
@@ -170,7 +170,7 @@ export default function CategoryPage() {
       {/* ==================== CATEGORY MARKETPLACE GRID ==================== */}
       <main
         id="marketplaceSection"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full"
+        className="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full"
       >
         <div className="flex flex-col lg:flex-row gap-6">
           <FilterSidebar className="hidden lg:block w-full lg:w-64 xl:w-72 shrink-0" />

@@ -65,7 +65,7 @@ export default function BrandsPage() {
 
       {/* ==================== BREADCRUMBS ==================== */}
       <div className="bg-slate-50 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <div className="max-w-[1560px] mx-auto px-3 sm:px-5 lg:px-6 2xl:px-10 py-3">
           <nav className="flex items-center gap-2 text-xs text-gray-500">
             <Link href="/" className="hover:text-ebayBlue transition">
               Home
@@ -77,7 +77,7 @@ export default function BrandsPage() {
       </div>
 
       {/* ==================== BRANDS HERO ==================== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6 w-full">
+      <section className="max-w-[1560px] mx-auto px-3 sm:px-5 lg:px-6 2xl:px-10 pt-8 pb-6 w-full">
         <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-slate-950 via-blue-950 to-slate-950 text-white py-12 sm:py-16 px-6 sm:px-12 shadow-2xl border border-blue-900/40">
           <div
             className="absolute inset-0 opacity-[0.12] pointer-events-none"
@@ -87,7 +87,7 @@ export default function BrandsPage() {
             }}
           />
 
-          <div className="relative z-10 max-w-3xl">
+          <div className="relative z-10 max-w-4xl">
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-1.5 text-xs font-bold text-blue-200 mb-4 shadow-xs">
               <Sparkles className="w-3.5 h-3.5 text-blue-300" />
               <span>AUTHENTIC INDUSTRIAL MANUFACTURERS</span>
@@ -97,7 +97,7 @@ export default function BrandsPage() {
               Verified Industrial <span className="text-blue-400">OEM Brands</span>
             </h1>
 
-            <p className="text-slate-300 text-sm sm:text-base mt-3 max-w-2xl leading-relaxed">
+            <p className="text-slate-300 text-sm sm:text-base mt-3 max-w-3xl leading-relaxed">
               Source genuine, factory-tested inventory from the world’s leading manufacturers: Siemens, Allen-Bradley, Fluke, Schneider Electric, ABB, Omron, Keysight, and more. Backed by guaranteed OEM specifications and serial verification.
             </p>
           </div>
@@ -105,7 +105,7 @@ export default function BrandsPage() {
       </section>
 
       {/* ==================== FILTER & SEARCH BAR ==================== */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 w-full">
+      <section className="max-w-[1560px] mx-auto px-3 sm:px-5 lg:px-6 2xl:px-10 py-4 w-full">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50 p-4 rounded-2xl border border-gray-200">
           {/* Category Tabs */}
           <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto no-scrollbar">
@@ -139,8 +139,8 @@ export default function BrandsPage() {
       </section>
 
       {/* ==================== BRANDS GRID ==================== */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <main className="max-w-[1560px] mx-auto px-3 sm:px-5 lg:px-6 2xl:px-10 py-6 flex-1 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredBrands.map((brand) => {
             const activeListings = brandProductCount[brand.name] || 0;
             return (

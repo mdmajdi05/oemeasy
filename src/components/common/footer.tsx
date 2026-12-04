@@ -278,6 +278,15 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link
+                    href="/html-sitemap"
+                    className="inline-flex items-center gap-1 hover:text-ebayBlue transition-colors"
+                  >
+                    <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
+                    <span>HTML Sitemap</span>
+                  </Link>
+                </li>
+                <li>
                   <button
                     type="button"
                     onClick={() =>
