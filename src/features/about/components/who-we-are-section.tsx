@@ -96,7 +96,7 @@ export function WhoWeAreSection() {
                 surplus hardware sit idle in storerooms worldwide.
               </p>
               <p>
-                <strong>oemeasy.com</strong> is a specialized industrial B2B/B2C
+                <strong>OEMeasy.com</strong> is a specialized industrial B2B/B2C
                 marketplace uniting verified automation suppliers, panel shops,
                 and metrology labs—delivering genuine, bench-checked parts in
                 24–48 hours under strict escrow protection.
@@ -184,7 +184,7 @@ export function WhoWeAreSection() {
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-slate-100">
                   <Image
                     src="/images/about-industrial.jpg"
-                    alt="Engineer testing industrial automation hardware inside an oemeasy verification facility"
+                    alt="Engineer testing industrial automation hardware inside an OEMeasy verification facility"
                     fill
                     loading="eager"
                     sizes="(max-width: 1024px) 100vw, 50vw"

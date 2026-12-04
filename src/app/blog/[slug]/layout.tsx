@@ -28,7 +28,7 @@ export async function generateMetadata({
     title: article.title,
     description: article.excerpt,
     path: `/blog/${article.slug}`,
-    keywords: [article.category, ...article.relatedMpns, 'oemeasy.com'],
+    keywords: [article.category, ...article.relatedMpns, 'OEMeasy.com'],
     type: 'article',
   });
 }

@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useProductStore } from '@/store';
 
-const HERO_BRAND = 'oemeasy.com';
+const HERO_BRAND = 'OEMeasy.com';
 
 type TypingPhase = 'pause-full' | 'deleting' | 'pause-empty' | 'typing';
 

@@ -64,7 +64,7 @@ export function BlogHeader({
               <div className="max-w-2xl">
                 <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-200 mb-3.5 shadow-xs">
                   <BookOpen className="w-3.5 h-3.5 text-blue-300" />
-                  <span>oemeasy.com Engineering Journal</span>
+                  <span>OEMeasy.com Engineering Journal</span>
                 </div>
 
                 <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-white tracking-tight leading-[1.12]">

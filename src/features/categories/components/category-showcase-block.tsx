@@ -4,9 +4,11 @@ import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CategoryDivision } from '@/data/categories-content';
+import { brandToSlug, getBrandBySlug } from '@/data/brands-content';
 import { Product } from '@/types';
-import { useCurrencyStore, useFilterStore, useUIStore } from '@/store';
+import { useCurrencyStore, useFilterStore } from '@/store';
 import { ProductIllustration } from '@/components/common/product-illustration';
+import { productHref } from '@/lib/product-routes';
 import { useInView } from '@/lib/use-in-view';
 import { useIsHydrated, formatUsdFallback } from '@/lib/use-is-hydrated';
 import {
@@ -40,7 +42,6 @@ export function CategoryShowcaseBlock({
   const { formatPrice } = useCurrencyStore();
   const { resetFilters, setCategory, setSearchQuery, toggleBrand } =
     useFilterStore();
-  const { openProductModal } = useUIStore();
   const { ref, isInView } = useInView<HTMLElement>({ threshold: 0.08 });
 
   const Icon = DIVISION_ICONS[division.iconName];
@@ -167,20 +168,32 @@ export function CategoryShowcaseBlock({
               Authorized OEM Brands
             </span>
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
-              {division.topBrands.map((brand, bIdx) => (
-                <React.Fragment key={brand}>
-                  <button
-                    type="button"
-                    onClick={() => handleBrandClick(brand)}
-                    className="font-bold text-slate-700 hover:text-ebayBlue hover:underline transition-colors cursor-pointer"
-                  >
-                    {brand}
-                  </button>
-                  {bIdx < division.topBrands.length - 1 && (
-                    <span className="text-gray-300">/</span>
-                  )}
-                </React.Fragment>
-              ))}
+              {division.topBrands.map((brand, bIdx) => {
+                const brandRecord = getBrandBySlug(brandToSlug(brand));
+                return (
+                  <React.Fragment key={brand}>
+                    {brandRecord ? (
+                      <Link
+                        href={`/brands/${brandRecord.slug}`}
+                        className="font-bold text-slate-700 hover:text-ebayBlue hover:underline transition-colors"
+                      >
+                        {brand}
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleBrandClick(brand)}
+                        className="font-bold text-slate-700 hover:text-ebayBlue hover:underline transition-colors cursor-pointer"
+                      >
+                        {brand}
+                      </button>
+                    )}
+                    {bIdx < division.topBrands.length - 1 && (
+                      <span className="text-gray-300">/</span>
+                    )}
+                  </React.Fragment>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -192,11 +205,10 @@ export function CategoryShowcaseBlock({
               const keySpecs = Object.entries(product.specs).slice(0, 2);
 
               return (
-                <button
+                <Link
                   key={product.id}
-                  type="button"
-                  onClick={() => openProductModal(product.id)}
-                  className="h-full text-left bg-white rounded-2xl border border-gray-200/80 hover:border-ebayBlue p-4 shadow-2xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+                  href={productHref(product)}
+                  className="h-full text-left bg-white rounded-2xl border border-gray-200/80 hover:border-ebayBlue p-4 shadow-2xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div>
                     {/* Vector Illustration Area */}
@@ -264,7 +276,7 @@ export function CategoryShowcaseBlock({
                       <span>Inspect</span>
                     </span>
                   </div>
-                </button>
+                </Link>
               );
             })}
           </div>

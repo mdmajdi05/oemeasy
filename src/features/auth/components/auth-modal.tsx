@@ -1,29 +1,29 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useUIStore, useAuthStore } from '@/store';
 import { X, Lock } from 'lucide-react';
 
-export function AuthModal() {
-  const { activeModal, authModalMode, openAuthModal, closeModal, showToast } =
-    useUIStore();
-  const { signIn } = useAuthStore();
-
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+function AuthModalContent({
+  authModalMode,
+  openAuthModal,
+  closeModal,
+  signIn,
+  showToast,
+}: {
+  authModalMode: 'signin' | 'register';
+  openAuthModal: (mode: 'signin' | 'register') => void;
+  closeModal: () => void;
+  signIn: (name: string, email: string) => void;
+  showToast: (message: string, type?: 'success' | 'info' | 'warn') => void;
+}) {
+  const [name, setName] = useState(
+    authModalMode === 'signin' ? 'Alex Miller' : ''
+  );
+  const [email, setEmail] = useState(
+    authModalMode === 'signin' ? 'alex@industrialcorp.com' : ''
+  );
   const [password, setPassword] = useState('industrial2026');
-
-  useEffect(() => {
-    if (authModalMode === 'signin') {
-      setName('Alex Miller');
-      setEmail('alex@industrialcorp.com');
-    } else {
-      setName('');
-      setEmail('');
-    }
-  }, [authModalMode]);
-
-  if (activeModal !== 'auth') return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -131,5 +131,24 @@ export function AuthModal() {
         </form>
       </div>
     </div>
+  );
+}
+
+export function AuthModal() {
+  const { activeModal, authModalMode, openAuthModal, closeModal, showToast } =
+    useUIStore();
+  const { signIn } = useAuthStore();
+
+  if (activeModal !== 'auth') return null;
+
+  return (
+    <AuthModalContent
+      key={authModalMode}
+      authModalMode={authModalMode}
+      openAuthModal={openAuthModal}
+      closeModal={closeModal}
+      signIn={signIn}
+      showToast={showToast}
+    />
   );
 }

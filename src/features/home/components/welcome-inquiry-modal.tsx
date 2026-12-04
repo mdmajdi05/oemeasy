@@ -26,7 +26,7 @@ function buildInquiryMessage(senderName: string, requirement: string): string {
   const cleanName = senderName.trim();
   const cleanReq = requirement.trim();
 
-  const lines = ['Hello oemeasy.com Team,'];
+  const lines = ['Hello OEMeasy.com Team,'];
   if (cleanName) {
     lines.push(`Name / Company: ${cleanName}`);
   }
@@ -84,7 +84,7 @@ export function WelcomeInquiryModal() {
     inquiryMessage
   )}`;
   const mailtoUrl = `mailto:${CONTACT_DETAILS.primaryEmail}?subject=${encodeURIComponent(
-    `[oemeasy.com Quick Inquiry] ${senderName.trim() || 'Industrial Spares'}`
+    `[OEMeasy.com Quick Inquiry] ${senderName.trim() || 'Industrial Spares'}`
   )}&body=${encodeURIComponent(inquiryMessage)}`;
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -131,7 +131,7 @@ export function WelcomeInquiryModal() {
             Need Industrial Spares Fast?
           </h2>
           <p className="text-xs text-gray-600 mt-1 leading-relaxed">
-            <strong>oemeasy.com</strong> delivers genuine, inspected PLCs,
+            <strong>OEMeasy.com</strong> delivers genuine, inspected PLCs,
             switchgear &amp; test instruments in 24h from India &amp; UAE hubs.
           </p>
         </div>

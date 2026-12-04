@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { BLOG_ARTICLES, BlogArticle } from '@/data/blog-content';
 import { useProductStore, useCurrencyStore, useUIStore } from '@/store';
 import { ProductIllustration } from '@/components/common/product-illustration';
+import { productHref } from '@/lib/product-routes';
 import { useIsHydrated, formatUsdFallback } from '@/lib/use-is-hydrated';
 import { absoluteUrl } from '@/lib/seo';
 import {
@@ -27,11 +28,11 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
   const isHydrated = useIsHydrated();
   const { products } = useProductStore();
   const { formatPrice } = useCurrencyStore();
-  const { openProductModal, showToast } = useUIStore();
+  const { showToast } = useUIStore();
 
   const articleUrl = absoluteUrl(`/blog/${article.slug}`);
   const encodedUrl = encodeURIComponent(articleUrl);
-  const encodedTitle = encodeURIComponent(`${article.title} — oemeasy.com`);
+  const encodedTitle = encodeURIComponent(`${article.title} — OEMeasy.com`);
 
   const shareLinks = [
     {
@@ -217,7 +218,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
                       {article.author}
                     </div>
                     <div className="text-xs text-gray-500">
-                      {article.authorRole} • oemeasy.com Engineering Desk
+                      {article.authorRole} • OEMeasy.com Engineering Desk
                     </div>
                   </div>
                 </div>
@@ -363,11 +364,10 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
 
               <div className="space-y-3">
                 {relatedProducts.map((product) => (
-                  <button
+                  <Link
                     key={product.id}
-                    type="button"
-                    onClick={() => openProductModal(product.id)}
-                    className="w-full text-left bg-white rounded-xl border border-gray-200 hover:border-ebayBlue p-3.5 shadow-2xs hover:shadow-md transition flex items-center gap-3 group cursor-pointer"
+                    href={productHref(product)}
+                    className="w-full text-left bg-white rounded-xl border border-gray-200 hover:border-ebayBlue p-3.5 shadow-2xs hover:shadow-md transition flex items-center gap-3 group"
                   >
                     <ProductIllustration
                       type={product.svgType}
@@ -390,7 +390,7 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
                         {product.title}
                       </div>
                     </div>
-                  </button>
+                  </Link>
                 ))}
               </div>
 

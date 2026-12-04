@@ -79,7 +79,7 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
       : products.filter((item) => item.id !== product.id).slice(0, 4);
 
   const whatsappInquiryUrl = `${CONTACT_DETAILS.whatsappHref}?text=${encodeURIComponent(
-    `Hello oemeasy.com Team,\nI would like pricing & lead time for:\n• Part No. (MPN): ${product.mpn}\n• Brand: ${product.brand}\n• Item: ${product.title}`
+    `Hello OEMeasy.com Team,\nI would like pricing & lead time for:\n• Part No. (MPN): ${product.mpn}\n• Brand: ${product.brand}\n• Item: ${product.title}`
   )}`;
 
   const handleBidSubmit = (e: React.FormEvent) => {
@@ -435,7 +435,7 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
               </div>
               <div className="flex items-center gap-2 text-emerald-700 font-semibold pt-2 border-t border-gray-100 text-xs">
                 <Shield className="w-4 h-4 shrink-0" />
-                <span>Eligible for oemeasy.com Buyer Protection &amp; Money Back Guarantee</span>
+                <span>Eligible for OEMeasy.com Buyer Protection &amp; Money Back Guarantee</span>
               </div>
             </div>
 

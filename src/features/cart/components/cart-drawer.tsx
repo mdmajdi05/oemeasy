@@ -169,7 +169,7 @@ export function CartDrawer() {
               Go to Checkout
             </button>
             <p className="text-[11px] text-center text-gray-500">
-              Protected by oemeasy Money Back Guarantee
+              Protected by OEMeasy Money Back Guarantee
             </p>
           </div>
         )}

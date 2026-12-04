@@ -28,7 +28,7 @@ export function AboutSection() {
             {/* Eyebrow Pill Badge */}
             <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200/70 rounded-full px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-ebayBlue mb-4 shadow-2xs">
               <Info className="w-3.5 h-3.5 text-ebayBlue" />
-              <span>About oemeasy.com</span>
+              <span>About OEMeasy.com</span>
             </div>
 
             {/* Two-line Headline with Highlighted Accent */}
@@ -41,7 +41,7 @@ export function AboutSection() {
 
             {/* Lead Paragraph with Left Vertical Accent */}
             <p className="border-l-[3px] border-ebayBlue pl-4 text-sm sm:text-base font-semibold text-slate-900 leading-relaxed mb-5">
-              oemeasy.com is a trusted B2B industrial marketplace connecting
+              OEMeasy.com is a trusted B2B industrial marketplace connecting
               manufacturing plants, panel builders, and automation integrators
               with verified switchgear, PLCs, servo drives, and precision test
               equipment worldwide.
@@ -116,7 +116,7 @@ export function AboutSection() {
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-slate-100">
                   <Image
                     src="/images/about-industrial.jpg"
-                    alt="Engineer testing industrial DIN-rail PLC modules and servo drives with a digital multimeter in the oemeasy verification lab"
+                    alt="Engineer testing industrial DIN-rail PLC modules and servo drives with a digital multimeter in the OEMeasy verification lab"
                     fill
                     loading="eager"
                     sizes="(max-width: 1024px) 100vw, 50vw"

@@ -18,7 +18,7 @@ export function BlogNewsletter() {
 
     setSubscribed(true);
     setEmail('');
-    showToast('Subscribed to the weekly oemeasy.com Engineering Digest!', 'success');
+    showToast('Subscribed to the weekly OEMeasy.com Engineering Digest!', 'success');
   };
 
   return (

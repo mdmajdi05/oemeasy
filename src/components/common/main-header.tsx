@@ -354,7 +354,7 @@ export function MainHeader() {
                 }}
                 className="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200/80 text-xs font-bold text-ebayBlue hover:bg-blue-100 cursor-pointer"
               >
-                + Sell on oemeasy
+                + Sell on OEMeasy
               </button>
 
               <button

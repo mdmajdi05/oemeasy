@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.baseUrl),
   title: {
     default:
-      "oemeasy.com | Industrial Electrical, Automation & Test Equipment Marketplace",
-    template: "%s | oemeasy.com",
+      "OEMeasy.com | Industrial Electrical, Automation & Test Equipment Marketplace",
+    template: "%s | OEMeasy.com",
   },
   description: SITE_CONFIG.description,
   keywords: [
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title:
-      "oemeasy.com | Industrial Electrical, Automation & Test Equipment Marketplace",
+      "OEMeasy.com | Industrial Electrical, Automation & Test Equipment Marketplace",
     description: SITE_CONFIG.description,
     url: SITE_CONFIG.baseUrl,
     siteName: SITE_CONFIG.name,
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "oemeasy.com | Verified Industrial OEM Marketplace",
+    title: "OEMeasy.com | Verified Industrial OEM Marketplace",
     description: SITE_CONFIG.description,
   },
   verification: {

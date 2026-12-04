@@ -47,7 +47,7 @@ export default function HomePage() {
       {/* Hero Banner */}
       <HeroBanner />
 
-      {/* About oemeasy.com (2-Column Precision & Verification Showcase) */}
+      {/* About OEMeasy.com (2-Column Precision & Verification Showcase) */}
       <AboutSection />
 
       {/* Simple 4-Step Procurement Flow */}

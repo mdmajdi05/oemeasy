@@ -3,6 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { BlogArticle } from '@/data/blog-content';
+import { INITIAL_PRODUCTS } from '@/data/mock-products';
+import { productHref } from '@/lib/product-routes';
 import { useInView } from '@/lib/use-in-view';
 import {
   ArrowRight,
@@ -60,15 +62,24 @@ export function FeaturedPostCard({ article }: FeaturedPostCardProps) {
                   <FileCode2 className="w-3.5 h-3.5 text-ebayBlue" />
                   Covered MPNs:
                 </span>
-                {article.relatedMpns.map((mpn) => (
-                  <Link
-                    key={mpn}
-                    href={`/category?q=${encodeURIComponent(mpn)}`}
-                    className="font-mono text-[11px] font-bold bg-slate-50 hover:bg-blue-50 text-slate-800 hover:text-ebayBlue border border-gray-200 hover:border-blue-300 px-2.5 py-0.5 rounded-md transition-colors"
-                  >
-                    {mpn}
-                  </Link>
-                ))}
+                {article.relatedMpns.map((mpn) => {
+                  const matchedProduct = INITIAL_PRODUCTS.find(
+                    (item) => item.mpn.toLowerCase() === mpn.toLowerCase()
+                  );
+                  const href = matchedProduct
+                    ? productHref(matchedProduct)
+                    : `/category?q=${encodeURIComponent(mpn)}`;
+
+                  return (
+                    <Link
+                      key={mpn}
+                      href={href}
+                      className="font-mono text-[11px] font-bold bg-slate-50 hover:bg-blue-50 text-slate-800 hover:text-ebayBlue border border-gray-200 hover:border-blue-300 px-2.5 py-0.5 rounded-md transition-colors"
+                    >
+                      {mpn}
+                    </Link>
+                  );
+                })}
               </div>
             </div>
 

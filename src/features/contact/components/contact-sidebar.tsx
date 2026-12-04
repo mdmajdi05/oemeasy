@@ -154,7 +154,7 @@ export function ContactSidebar() {
       {/* ==================== 4. WHY CHOOSE OEMEASY.COM ==================== */}
       <div className="bg-blue-50/60 rounded-2xl border border-blue-200/70 p-5">
         <h3 className="text-sm font-black text-slate-950 mb-4">
-          Why Choose oemeasy.com?
+          Why Choose OEMeasy.com?
         </h3>
 
         <div className="space-y-3.5">

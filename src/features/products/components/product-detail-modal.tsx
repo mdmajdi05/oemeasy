@@ -10,7 +10,7 @@ import {
   useWatchlistStore,
 } from '@/store';
 import { ProductIllustration } from '@/components/common/product-illustration';
-import { X, Heart, Shield, Check, Info } from 'lucide-react';
+import { X, Heart, Shield, Info } from 'lucide-react';
 
 export function ProductDetailModal() {
   const { activeModal, selectedProductId, closeModal, openDrawer, showToast } =
@@ -279,7 +279,7 @@ export function ProductDetailModal() {
                 </div>
                 <div className="flex items-center gap-1.5 text-emerald-700 font-semibold pt-1 border-t border-gray-100">
                   <Shield className="w-4 h-4 shrink-0" />
-                  <span>Eligible for oemeasy Money Back Guarantee</span>
+                  <span>Eligible for OEMeasy Money Back Guarantee</span>
                 </div>
               </div>
 

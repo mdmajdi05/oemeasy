@@ -5,10 +5,10 @@ import { buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'About Us — Verified OEM Spares & 4-Stage Quality Lab',
   description:
-    'Learn how oemeasy.com eliminates plant downtime with anti-counterfeit serial inspection, load bench testing, NIST calibration, and 24h express dispatch from global hubs.',
+    'Learn how OEMeasy.com eliminates plant downtime with anti-counterfeit serial inspection, load bench testing, NIST calibration, and 24h express dispatch from global hubs.',
   path: '/about',
   keywords: [
-    'about oemeasy',
+    'about OEMeasy',
     'verified industrial spares',
     'OEM quality assurance',
     'industrial surplus escrow',

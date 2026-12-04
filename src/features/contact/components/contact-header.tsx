@@ -49,7 +49,7 @@ export function ContactHeader() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.12]">
-              Contact <span className="text-blue-400">oemeasy.com</span>
+              Contact <span className="text-blue-400">OEMeasy.com</span>
             </h1>
 
             <p className="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">

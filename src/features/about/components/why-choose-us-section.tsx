@@ -53,7 +53,7 @@ export function WhyChooseUsSection() {
 
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight leading-tight">
             Why Engineers &amp; Plants Switch to{' '}
-            <span className="text-ebayBlue">oemeasy.com</span>
+            <span className="text-ebayBlue">OEMeasy.com</span>
           </h2>
 
           <p className="text-sm sm:text-base text-gray-600 mt-2.5 leading-relaxed">
@@ -130,7 +130,7 @@ export function WhyChooseUsSection() {
         >
           <div className="text-center mb-6">
             <h3 className="text-xl sm:text-2xl font-black text-slate-950">
-              oemeasy.com vs. Traditional Channels
+              OEMeasy.com vs. Traditional Channels
             </h3>
             <p className="text-xs sm:text-sm text-gray-600 mt-1">
               Side-by-side procurement speed, pricing flexibility, and risk protection.
@@ -141,7 +141,7 @@ export function WhyChooseUsSection() {
             {/* Column Headers (Desktop) */}
             <div className="hidden md:grid grid-cols-12 gap-4 px-5 pb-2 text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
               <div className="col-span-3">Criteria</div>
-              <div className="col-span-5 text-ebayBlue">oemeasy.com Marketplace</div>
+              <div className="col-span-5 text-ebayBlue">OEMeasy.com Marketplace</div>
               <div className="col-span-4">Traditional Brokers / OEM Wait</div>
             </div>
 

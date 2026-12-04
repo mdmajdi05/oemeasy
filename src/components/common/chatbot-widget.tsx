@@ -60,7 +60,7 @@ export function ChatbotWidget() {
       {isHydrated && isOpen && (
         <div
           role="dialog"
-          aria-label="oemeasy.com Quick Assistant"
+          aria-label="OEMeasy.com Quick Assistant"
           className="w-[calc(100vw-2.5rem)] sm:w-[360px] max-h-[72vh] bg-white rounded-2xl border border-gray-200 shadow-2xl flex flex-col overflow-hidden animate-modal-pop"
         >
           {/* Compact Blue Header */}
@@ -71,7 +71,7 @@ export function ChatbotWidget() {
               </div>
               <div className="min-w-0">
                 <h3 className="text-sm font-bold leading-tight truncate">
-                  oemeasy Assistant
+                  OEMeasy Assistant
                 </h3>
                 <p className="text-[11px] text-blue-100 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />

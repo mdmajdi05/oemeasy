@@ -12,11 +12,11 @@ export interface WhyChooseContactItem {
 }
 
 export const CONTACT_DETAILS = {
-  phoneDisplay: '+91 7982498712',
-  phoneHref: 'tel:+917982498712',
+  phoneDisplay: '+91 7823021932',
+  phoneHref: 'tel:+917823021932',
   phoneHours: 'Mon–Fri, 9AM–6PM IST',
-  whatsappDisplay: '+91 7982498712',
-  whatsappHref: 'https://wa.me/917982498712',
+  whatsappDisplay: '+91 7823021932',
+  whatsappHref: 'https://wa.me/917823021932',
   whatsappSubtitle: 'Chat instantly',
   primaryEmail: 'sales@oemeasy.com',
   ccEmails: ['contact@oemeasy.com', 'support@oemeasy.com'],

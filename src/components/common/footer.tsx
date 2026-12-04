@@ -70,30 +70,6 @@ const SOCIAL_LINKS: SocialLinkItem[] = [
       </svg>
     ),
   },
-  {
-    id: 'youtube',
-    label: 'YouTube',
-    href: 'https://www.youtube.com/@oemeasy',
-    colorClass:
-      'text-[#FF0000] bg-red-50 border-red-200 hover:bg-[#FF0000] hover:text-white hover:border-[#FF0000]',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current" aria-hidden="true">
-        <path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z" />
-      </svg>
-    ),
-  },
-  {
-    id: 'x',
-    label: 'X (Twitter)',
-    href: 'https://x.com/oemeasy',
-    colorClass:
-      'text-slate-900 bg-slate-100 border-slate-300 hover:bg-slate-900 hover:text-white hover:border-slate-900',
-    icon: (
-      <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
-        <path d="M18.24 2.25h3.31l-7.23 8.26L22.83 21.75h-6.66l-5.22-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z" />
-      </svg>
-    ),
-  },
 ];
 
 const TRADE_BADGES = [
@@ -159,7 +135,7 @@ export function Footer() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`oemeasy.com on ${item.label}`}
+                    aria-label={`OEMeasy.com on ${item.label}`}
                     title={item.label}
                     className={`w-9 h-9 rounded-lg border flex items-center justify-center shadow-2xs transition-all duration-150 hover:-translate-y-0.5 ${item.colorClass}`}
                   >
@@ -241,7 +217,7 @@ export function Footer() {
                   className="inline-flex items-center gap-1 hover:text-ebayBlue transition-colors"
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-                  <span>About oemeasy.com</span>
+                  <span>About OEMeasy.com</span>
                 </Link>
               </li>
               <li>
@@ -306,7 +282,7 @@ export function Footer() {
                     type="button"
                     onClick={() =>
                       showToast(
-                        'Buyer Protection covers 100% of verified orders on oemeasy.com',
+                        'Buyer Protection covers 100% of verified orders on OEMeasy.com',
                         'info'
                       )
                     }
@@ -370,7 +346,7 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-xs text-gray-500 text-center">
-            <p>&copy; 2026 oemeasy.com Industrial Marketplace. All rights reserved.</p>
+            <p>&copy; 2026 OEMeasy.com Industrial Marketplace. All rights reserved.</p>
             <span className="hidden sm:inline text-gray-300">|</span>
             <p>Built for Electrical Engineers, Plant Buyers &amp; OEM Distributors.</p>
           </div>

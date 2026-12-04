@@ -53,8 +53,15 @@ export async function generateMetadata({
     });
   }
 
-  const meta =
-    CATEGORY_META[canonicalKey] || CATEGORY_META['electrical-equipment'];
+  const meta = CATEGORY_META[canonicalKey];
+  if (!meta) {
+    return buildPageMetadata({
+      title: 'Category Not Found',
+      description:
+        'Browse verified industrial OEM electrical, automation, and test equipment categories on OEMeasy.com.',
+      path: `/category/${slug.toLowerCase()}`,
+    });
+  }
 
   return buildPageMetadata({
     title: meta.title,
@@ -82,8 +89,10 @@ export default async function CategorySlugLayout({
     permanentRedirect(target === 'all' ? '/category' : `/category/${target}`);
   }
 
-  const meta =
-    CATEGORY_META[lowerSlug] || CATEGORY_META['electrical-equipment'];
+  const meta = CATEGORY_META[lowerSlug];
+  if (!meta) {
+    return <>{children}</>;
+  }
 
   const matchingProducts = INITIAL_PRODUCTS.filter(
     (p) => p.category === meta.filterKey

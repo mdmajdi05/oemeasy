@@ -81,7 +81,7 @@ export function SellModal() {
         <div className="flex items-center justify-between px-5 py-4 border-b border-gray-200 bg-surface">
           <div>
             <h3 className="font-extrabold text-gray-900 text-lg">
-              Sell on oemeasy.com
+              Sell on OEMeasy.com
             </h3>
             <p className="text-xs text-gray-500">
               List industrial electrical, automation, or test equipment live

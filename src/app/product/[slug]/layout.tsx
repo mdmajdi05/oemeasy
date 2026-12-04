@@ -27,7 +27,7 @@ export async function generateMetadata({
     return buildPageMetadata({
       title: 'Industrial OEM Spare Part Not Found',
       description:
-        'Browse verified industrial OEM spares, PLCs, switchgear, and test instruments on oemeasy.com.',
+        'Browse verified industrial OEM spares, PLCs, switchgear, and test instruments on OEMeasy.com.',
       path: `/product/${slug.toLowerCase()}`,
     });
   }

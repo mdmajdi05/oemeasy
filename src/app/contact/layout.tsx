@@ -5,10 +5,10 @@ import { buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Contact Us — Direct Sourcing, Sales & Technical Support',
   description:
-    'Contact oemeasy.com in India and UAE for urgent plant-down spares, bulk BOM pricing, MPN fitment guidance, or surplus procurement support.',
+    'Contact OEMeasy.com in India and UAE for urgent plant-down spares, bulk BOM pricing, MPN fitment guidance, or surplus procurement support.',
   path: '/contact',
   keywords: [
-    'contact oemeasy',
+    'contact OEMeasy',
     'industrial spares sourcing',
     'bulk RFQ inquiry',
     'India UAE industrial supplier',

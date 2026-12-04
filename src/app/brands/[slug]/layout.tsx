@@ -20,7 +20,7 @@ export async function generateMetadata({
     return buildPageMetadata({
       title: 'Verified OEM Brand Spares',
       description:
-        'Browse verified industrial OEM spare parts, automation hardware, and test instruments on oemeasy.com.',
+        'Browse verified industrial OEM spare parts, automation hardware, and test instruments on OEMeasy.com.',
       path: `/brands/${slug.toLowerCase()}`,
     });
   }

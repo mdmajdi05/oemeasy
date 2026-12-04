@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import {
   useUIStore,
   useWatchlistStore,
@@ -9,12 +10,13 @@ import {
   useCartStore,
 } from '@/store';
 import { ProductIllustration } from '@/components/common/product-illustration';
+import { productHref } from '@/lib/product-routes';
 import { useIsHydrated } from '@/lib/use-is-hydrated';
 import { X, Trash2, Heart, ShoppingCart } from 'lucide-react';
 
 export function WatchlistDrawer() {
   const isHydrated = useIsHydrated();
-  const { activeDrawer, closeDrawer, openProductModal, showToast } =
+  const { activeDrawer, closeDrawer, showToast } =
     useUIStore();
   const { productIds, toggleWatchlist } = useWatchlistStore();
   const { getProductById } = useProductStore();
@@ -86,12 +88,10 @@ export function WatchlistDrawer() {
                 className="flex items-start gap-3 p-3 rounded-xl border border-gray-200 bg-white hover:border-gray-300 transition"
               >
                 {/* Visual Thumbnail */}
-                <div
-                  className="w-20 h-20 rounded-lg overflow-hidden shrink-0 border border-gray-200 bg-surface cursor-pointer"
-                  onClick={() => {
-                    closeDrawer();
-                    openProductModal(product.id);
-                  }}
+                <Link
+                  href={productHref(product)}
+                  onClick={closeDrawer}
+                  className="w-20 h-20 rounded-lg overflow-hidden shrink-0 border border-gray-200 bg-surface block"
                 >
                   <ProductIllustration
                     type={product.svgType}
@@ -99,20 +99,18 @@ export function WatchlistDrawer() {
                     className="w-16 h-12"
                     containerClassName="h-20 p-1"
                   />
-                </div>
+                </Link>
 
                 {/* Info */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-1">
-                    <h5
-                      onClick={() => {
-                        closeDrawer();
-                        openProductModal(product.id);
-                      }}
-                      className="font-semibold text-xs text-gray-900 line-clamp-2 leading-tight cursor-pointer hover:text-ebayBlue"
+                    <Link
+                      href={productHref(product)}
+                      onClick={closeDrawer}
+                      className="font-semibold text-xs text-gray-900 line-clamp-2 leading-tight hover:text-ebayBlue"
                     >
                       {product.title}
-                    </h5>
+                    </Link>
                     <button
                       onClick={() => {
                         toggleWatchlist(product.id);

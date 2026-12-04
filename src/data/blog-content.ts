@@ -276,7 +276,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       {
         heading: 'Matching Buying Mode to Maintenance Urgency',
         paragraphs: [
-          'Every maintenance department juggles two opposing pressures: restoring stopped lines immediately while keeping annual MRO spare budgets lean. oemeasy.com structures all three procurement channels inside one escrow-protected workflow.',
+          'Every maintenance department juggles two opposing pressures: restoring stopped lines immediately while keeping annual MRO spare budgets lean. OEMeasy.com structures all three procurement channels inside one escrow-protected workflow.',
         ],
         checklist: [
           'Line-Down Emergency: Select Buy It Now for same-day 24h air dispatch.',

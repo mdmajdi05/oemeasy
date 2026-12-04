@@ -47,7 +47,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     verifiedPart: 'Siemens 6ES7214-1AG40-0XB0',
     category: 'Automation & PLCs',
     quote:
-      'A primary packaging line went down on Friday morning. Factory lead time from traditional distributors was 6 weeks. We ordered a factory-sealed SIMATIC S7-1200 CPU via oemeasy.com and had it on our bench in 22 hours with intact hologram seals.',
+      'A primary packaging line went down on Friday morning. Factory lead time from traditional distributors was 6 weeks. We ordered a factory-sealed SIMATIC S7-1200 CPU via OEMeasy.com and had it on our bench in 22 hours with intact hologram seals.',
   },
   {
     id: 't2',
@@ -99,7 +99,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     verifiedPart: 'Mitsubishi HG-KR43B & Omron E2E',
     category: 'Motion & Sensing',
     quote:
-      'Finding discontinued or hard-to-allocate MELSERVO motors usually requires risky broker calls. On oemeasy.com, bench-test results, clean terminal photos, and instant USD/INR/global freight options are right upfront.',
+      'Finding discontinued or hard-to-allocate MELSERVO motors usually requires risky broker calls. On OEMeasy.com, bench-test results, clean terminal photos, and instant USD/INR/global freight options are right upfront.',
   },
   {
     id: 't6',
@@ -119,7 +119,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-1',
-    question: 'How does oemeasy.com guarantee that industrial parts are genuine OEM and not counterfeit?',
+    question: 'How does OEMeasy.com guarantee that industrial parts are genuine OEM and not counterfeit?',
     answer:
       'Every listing passes strict anti-counterfeit screening: physical inspection of manufacturer tamper-evident hologram seals, laser-etched serial number verification, clean terminal checks, and power-up diagnostic bench testing on refurbished or open-box units. If any MPN or condition does not match the listing, our 100% Money Back Guarantee covers your full payment.',
   },
@@ -155,7 +155,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'faq-7',
-    question: 'Can my company sell excess factory surplus or submit a bulk RFQ on oemeasy.com?',
+    question: 'Can my company sell excess factory surplus or submit a bulk RFQ on OEMeasy.com?',
     answer:
       'Yes. Click "+ Sell" in the top navigation bar to list factory-sealed overstock, clean panel pulls, or surplus test instruments in minutes. For multi-line BOMs or enterprise procurement, contact our sourcing desk via the Contact page for same-day bulk quoting.',
   },
@@ -163,7 +163,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-8',
     question: 'What protection is included if an ordered component arrives damaged or incompatible?',
     answer:
-      'All transactions are protected by oemeasy Buyer Protection (Escrow). Payment is protected throughout transit and commissioning, backed by a 30-day return window when an item arrives damaged, non-functional, or materially different from its verified MPN specification.',
+      'All transactions are protected by OEMeasy Buyer Protection (Escrow). Payment is protected throughout transit and commissioning, backed by a 30-day return window when an item arrives damaged, non-functional, or materially different from its verified MPN specification.',
   },
 ];
 

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import {
   useAuthStore,
   useCurrencyStore,
@@ -9,20 +9,17 @@ import {
   useUIStore,
   useFilterStore,
 } from '@/store';
+import { useIsHydrated } from '@/lib/use-is-hydrated';
 import { Heart, ShoppingCart, ArrowLeftRight, Flame, Plus } from 'lucide-react';
 
 export function TopUtilityBar() {
-  const [mounted, setMounted] = useState(false);
+  const isHydrated = useIsHydrated();
   const { user, signOut } = useAuthStore();
   const { currency, toggleCurrency } = useCurrencyStore();
   const { getCount: getWatchlistCount } = useWatchlistStore();
   const { getTotalItems: getCartTotalItems } = useCartStore();
   const { openAuthModal, openSellModal, openDrawer, showToast } = useUIStore();
   const { isDeal, setIsDeal } = useFilterStore();
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const handleDailyDeals = () => {
     setIsDeal(true);
@@ -33,8 +30,8 @@ export function TopUtilityBar() {
     }
   };
 
-  const watchlistCount = mounted ? getWatchlistCount() : 0;
-  const cartCount = mounted ? getCartTotalItems() : 0;
+  const watchlistCount = isHydrated ? getWatchlistCount() : 0;
+  const cartCount = isHydrated ? getCartTotalItems() : 0;
 
   return (
     <div className="bg-white border-b border-gray-200 text-xs sm:text-sm select-none">
@@ -42,7 +39,7 @@ export function TopUtilityBar() {
         {/* Left Utility Links */}
         <div className="flex items-center gap-3 sm:gap-5 overflow-hidden">
           <div className="flex items-center gap-1 whitespace-nowrap">
-            {mounted && user ? (
+            {isHydrated && user ? (
               <span className="flex items-center gap-1.5 text-gray-700">
                 <span className="text-gray-500">Hi,</span>
                 <span className="font-semibold text-gray-900">{user.name}</span>
@@ -93,7 +90,7 @@ export function TopUtilityBar() {
             onClick={openSellModal}
             className="text-gray-700 hover:text-ebayBlue hover:underline font-medium whitespace-nowrap hidden sm:inline cursor-pointer"
           >
-            Sell on oemeasy
+            Sell on OEMeasy
           </button>
         </div>
 

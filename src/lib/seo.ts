@@ -8,8 +8,8 @@ const rawSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://oemeasy.com';
 
 export const SITE_CONFIG = {
-  name: 'oemeasy.com',
-  legalName: 'oemeasy.com Industrial Marketplace',
+  name: 'OEMeasy.com',
+  legalName: 'OEMeasy.com Industrial Marketplace',
   baseUrl: rawSiteUrl.replace(/\/+$/, ''),
   description:
     'B2B & B2C Industrial Marketplace for verified electrical switchgear, PLCs, servo drives, factory automation spares, and NIST-calibrated test & measurement equipment.',

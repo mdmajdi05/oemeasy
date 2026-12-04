@@ -20,7 +20,7 @@ export const CHATBOT_NODES: Record<string, ChatbotNode> = {
   welcome: {
     id: 'welcome',
     question:
-      'Hi! Welcome to oemeasy.com. What can our industrial desk help you with today?',
+      'Hi! Welcome to OEMeasy.com. What can our industrial desk help you with today?',
     options: [
       {
         id: 'opt-find-part',
@@ -199,7 +199,7 @@ export const CHATBOT_NODES: Record<string, ChatbotNode> = {
   'gst-escrow': {
     id: 'gst-escrow',
     question:
-      'All verified orders receive GST / commercial tax invoices at checkout and are covered by oemeasy Escrow Buyer Protection.',
+      'All verified orders receive GST / commercial tax invoices at checkout and are covered by OEMeasy Escrow Buyer Protection.',
     options: [
       {
         id: 'opt-cat-gst',
@@ -280,10 +280,10 @@ export function buildChatbotWhatsAppUrl(selectedNotes: string[]): string {
   const cleanNotes = selectedNotes.filter((n) => n.trim().length > 0);
   const message =
     cleanNotes.length > 0
-      ? `Hello oemeasy.com Team,\nI chatted with the assistant regarding:\n- ${cleanNotes.join(
+      ? `Hello OEMeasy.com Team,\nI chatted with the assistant regarding:\n- ${cleanNotes.join(
           '\n- '
         )}`
-      : 'Hello oemeasy.com Team,\nI would like help finding industrial OEM spare parts.';
+      : 'Hello OEMeasy.com Team,\nI would like help finding industrial OEM spare parts.';
 
   return `${CONTACT_DETAILS.whatsappHref}?text=${encodeURIComponent(message)}`;
 }

@@ -55,7 +55,7 @@ export function AboutHero() {
             </h1>
 
             <p className="mt-4 text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
-              oemeasy.com connects manufacturing plants, panel builders, and
+              OEMeasy.com connects manufacturing plants, panel builders, and
               automation engineers directly with bench-tested switchgear,
               PLCs, drives, and NIST-calibrated test instruments worldwide.
             </p>

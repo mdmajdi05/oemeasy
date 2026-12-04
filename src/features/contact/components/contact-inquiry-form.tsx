@@ -45,7 +45,7 @@ export function ContactInquiryForm({
     }
 
     const subject = encodeURIComponent(
-      `[oemeasy.com Inquiry] ${inquiryType} - ${company.trim() || fullName.trim()}`
+      `[OEMeasy.com Inquiry] ${inquiryType} - ${company.trim() || fullName.trim()}`
     );
 
     const bodyLines = [
