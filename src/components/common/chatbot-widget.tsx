@@ -10,14 +10,18 @@ import {
 import { CONTACT_DETAILS } from '@/data/contact-content';
 import { useIsHydrated } from '@/lib/use-is-hydrated';
 import { useChatbotStore } from '@/store';
+import { ChatbotMascot } from '@/components/common/chatbot-mascot';
 import {
+  ArrowUpRight,
+  ChevronRight,
   MessageCircle,
-  X,
+  Phone,
   RotateCcw,
   Send,
-  ArrowUpRight,
-  Phone,
+  ShieldCheck,
   Sparkles,
+  X,
+  Zap,
 } from 'lucide-react';
 
 /** Floating bottom-right guided Q&A assistant backed by `src/data/chatbot.ts` and persisted in `localStorage`. */
@@ -54,39 +58,58 @@ export function ChatbotWidget() {
     setInputText('');
   };
 
+  const showOpenDialog = isHydrated && isOpen;
+
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5">
       {/* Expandable Chat Window (rendered after client hydration to sync localStorage cleanly) */}
-      {isHydrated && isOpen && (
+      {showOpenDialog && (
         <div
           role="dialog"
           aria-label="OEMeasy.com Quick Assistant"
-          className="w-[calc(100vw-2.5rem)] sm:w-[360px] max-h-[72vh] bg-white rounded-2xl border border-gray-200 shadow-2xl flex flex-col overflow-hidden animate-modal-pop"
+          className="w-[calc(100vw-2rem)] sm:w-[392px] max-h-[76vh] bg-white rounded-3xl border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.32)] flex flex-col overflow-hidden animate-modal-pop"
         >
-          {/* Compact Blue Header */}
-          <div className="bg-gradient-to-r from-ebayBlue to-blue-600 text-white px-4 py-3 flex items-center justify-between gap-2 shrink-0">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
-                <Sparkles className="w-4 h-4 text-white" />
+          {/* Architectural Dark-Navy + Blue Header */}
+          <div className="relative overflow-hidden bg-gradient-to-r from-slate-950 via-blue-950 to-ebayBlue text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-[0.12] pointer-events-none"
+              style={{
+                backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)',
+                backgroundSize: '16px 16px',
+              }}
+            />
+
+            <div className="relative z-10 flex items-center gap-3 min-w-0">
+              <div className="relative w-11 h-11 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
+                <ChatbotMascot className="w-10 h-10" />
+                <span className="absolute -bottom-0.5 -right-0.5 flex h-3 w-3">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-400 border-2 border-slate-950" />
+                </span>
               </div>
               <div className="min-w-0">
-                <h3 className="text-sm font-bold leading-tight truncate">
-                  OEMeasy Assistant
-                </h3>
-                <p className="text-[11px] text-blue-100 flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
-                  <span>Select an option or type MPN</span>
+                <div className="flex items-center gap-1.5">
+                  <h3 className="text-sm font-extrabold tracking-tight leading-tight truncate">
+                    OEMeasy Assistant
+                  </h3>
+                  <span className="text-[9px] font-bold uppercase tracking-wider bg-white/15 border border-white/20 px-1.5 py-0.5 rounded-full text-blue-100 shrink-0">
+                    Live
+                  </span>
+                </div>
+                <p className="text-[11px] text-blue-100/90 truncate mt-0.5">
+                  Select an option or enter MPN
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="relative z-10 flex items-center gap-1 shrink-0">
               <button
                 type="button"
                 onClick={resetChat}
                 title="Restart chat"
                 aria-label="Restart chat"
-                className="p-1.5 rounded-lg hover:bg-white/15 text-blue-100 hover:text-white transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-blue-100 hover:text-white transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
@@ -95,27 +118,51 @@ export function ChatbotWidget() {
                 onClick={() => setOpen(false)}
                 title="Minimize chat"
                 aria-label="Minimize chat"
-                className="p-1.5 rounded-lg hover:bg-white/15 text-blue-100 hover:text-white transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-blue-100 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
           </div>
 
+          {/* Micro Trust Bar */}
+          <div className="bg-blue-50/80 border-b border-blue-100/80 px-4 py-1.5 flex items-center justify-between text-[10px] font-semibold text-slate-700 shrink-0">
+            <span className="inline-flex items-center gap-1">
+              <ShieldCheck className="w-3 h-3 text-ebayBlue" />
+              <span>Serial Verified</span>
+            </span>
+            <span className="text-slate-300">•</span>
+            <span className="inline-flex items-center gap-1">
+              <Zap className="w-3 h-3 text-amber-600" />
+              <span>24h Dispatch</span>
+            </span>
+            <span className="text-slate-300">•</span>
+            <span className="inline-flex items-center gap-1 text-emerald-700">
+              <Sparkles className="w-3 h-3" />
+              <span>Instant WhatsApp</span>
+            </span>
+          </div>
+
           {/* Persisted Transcript + Interactive Option Chips */}
-          <div className="flex-1 overflow-y-auto px-3.5 py-3 space-y-3 bg-slate-50/60">
+          <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-3.5 bg-gradient-to-b from-slate-50/90 to-white">
             {messages.map((msg) => (
               <div
                 key={msg.id}
-                className={`flex ${
+                className={`flex items-end gap-2 ${
                   msg.sender === 'user' ? 'justify-end' : 'justify-start'
                 }`}
               >
+                {msg.sender !== 'user' && (
+                  <div className="w-7 h-7 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 shadow-2xs mb-0.5">
+                    <ChatbotMascot className="w-6 h-6" />
+                  </div>
+                )}
+
                 <div
-                  className={`max-w-[85%] px-3 py-2 rounded-2xl text-xs sm:text-[13px] leading-relaxed shadow-2xs ${
+                  className={`max-w-[82%] px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed ${
                     msg.sender === 'user'
-                      ? 'bg-ebayBlue text-white rounded-br-xs font-medium'
-                      : 'bg-white text-gray-800 border border-gray-200 rounded-bl-xs'
+                      ? 'bg-gradient-to-br from-ebayBlue to-blue-700 text-white rounded-2xl rounded-br-xs font-medium shadow-sm'
+                      : 'bg-white text-slate-800 border border-slate-200/90 rounded-2xl rounded-bl-xs shadow-2xs'
                   }`}
                 >
                   {msg.text}
@@ -124,7 +171,7 @@ export function ChatbotWidget() {
             ))}
 
             {/* Clickable Question Options from src/data/chatbot.ts */}
-            <div className="pt-1 flex flex-wrap gap-1.5">
+            <div className="pt-1 pl-9 flex flex-wrap gap-1.5">
               {activeNode.options.map((opt) => {
                 if (opt.kind === 'whatsapp') {
                   return (
@@ -133,10 +180,11 @@ export function ChatbotWidget() {
                       href={buildChatbotWhatsAppUrl(selectedNotes)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all active:scale-95 bg-emerald-600 hover:bg-emerald-700 text-white shadow-2xs"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-95 bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm"
                     >
+                      <MessageCircle className="w-3.5 h-3.5 shrink-0" />
                       <span>{opt.label}</span>
-                      <ArrowUpRight className="w-3 h-3 shrink-0 opacity-85" />
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-85" />
                     </a>
                   );
                 }
@@ -146,9 +194,9 @@ export function ChatbotWidget() {
                     <a
                       key={opt.id}
                       href={CONTACT_DETAILS.phoneHref}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all active:scale-95 bg-blue-50 hover:bg-blue-100 text-ebayBlue border border-blue-200"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-95 bg-blue-50 hover:bg-blue-100 text-ebayBlue border border-blue-200 shadow-2xs"
                     >
-                      <Phone className="w-3 h-3 shrink-0" />
+                      <Phone className="w-3.5 h-3.5 shrink-0" />
                       <span>{opt.label}</span>
                     </a>
                   );
@@ -160,10 +208,10 @@ export function ChatbotWidget() {
                       key={opt.id}
                       href={opt.target}
                       onClick={() => setOpen(false)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all active:scale-95 bg-slate-900 hover:bg-slate-800 text-white shadow-2xs"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-95 bg-slate-900 hover:bg-slate-800 text-white shadow-sm"
                     >
                       <span>{opt.label}</span>
-                      <ArrowUpRight className="w-3 h-3 shrink-0 opacity-85" />
+                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-85" />
                     </Link>
                   );
                 }
@@ -173,9 +221,10 @@ export function ChatbotWidget() {
                     key={opt.id}
                     type="button"
                     onClick={() => opt.target && selectOption(opt.label, opt.target)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer active:scale-95 bg-white hover:bg-blue-50 text-gray-800 hover:text-ebayBlue border border-gray-200 hover:border-ebayBlue/50 shadow-2xs"
+                    className="group/chip inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer hover:-translate-y-0.5 active:scale-95 bg-white hover:bg-blue-50/90 text-slate-800 hover:text-ebayBlue border border-slate-200 hover:border-ebayBlue/50 shadow-2xs"
                   >
                     <span>{opt.label}</span>
+                    <ChevronRight className="w-3 h-3 text-slate-400 group-hover/chip:text-ebayBlue group-hover/chip:translate-x-0.5 transition-all" />
                   </button>
                 );
               })}
@@ -185,42 +234,50 @@ export function ChatbotWidget() {
           </div>
 
           {/* Optional MPN / Short Question Input */}
-          <form
-            onSubmit={handleFormSubmit}
-            className="p-2.5 bg-white border-t border-gray-200 flex items-center gap-2 shrink-0"
-          >
-            <input
-              type="text"
-              value={inputText}
-              onChange={(e) => setInputText(e.target.value)}
-              placeholder="Type part no. or question..."
-              className="flex-1 px-3 py-1.5 text-xs sm:text-sm bg-slate-50 border border-gray-200 rounded-full outline-none focus:bg-white focus:border-ebayBlue transition"
-            />
-            <button
-              type="submit"
-              aria-label="Send message"
-              className="w-8 h-8 rounded-full bg-ebayBlue hover:bg-ebayBlueHover text-white flex items-center justify-center shrink-0 transition cursor-pointer disabled:opacity-50"
-              disabled={!inputText.trim()}
+          <div className="bg-white border-t border-slate-200/80 px-3 pt-2.5 pb-2 shrink-0">
+            <form
+              onSubmit={handleFormSubmit}
+              className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl p-1.5 pl-3.5 focus-within:bg-white focus-within:border-ebayBlue focus-within:ring-2 focus-within:ring-ebayBlue/15 transition-all"
             >
-              <Send className="w-3.5 h-3.5" />
-            </button>
-          </form>
+              <input
+                type="text"
+                value={inputText}
+                onChange={(e) => setInputText(e.target.value)}
+                placeholder="Type part no. (MPN) or question..."
+                className="flex-1 text-xs sm:text-sm bg-transparent text-slate-900 placeholder-slate-400 outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Send message"
+                className="w-8 h-8 rounded-xl bg-gradient-to-r from-ebayBlue to-blue-600 hover:from-ebayBlueHover hover:to-ebayBlue text-white flex items-center justify-center shrink-0 transition-all shadow-xs cursor-pointer disabled:opacity-45 active:scale-95"
+                disabled={!inputText.trim()}
+              >
+                <Send className="w-3.5 h-3.5" />
+              </button>
+            </form>
+            <p className="text-[10px] text-center text-slate-400 mt-1.5 font-medium">
+              OEMeasy Sourcing Desk • Instant guided MPN help
+            </p>
+          </div>
         </div>
       )}
 
-      {/* Floating Bottom-Right Circular Chat Launcher */}
+      {/* Floating Waving Robot Mascot Launcher */}
       <button
         type="button"
         onClick={toggleOpen}
-        aria-label={isHydrated && isOpen ? 'Close chatbot' : 'Open chatbot'}
-        className="relative w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-ebayBlue hover:bg-ebayBlueHover text-white shadow-xl hover:shadow-2xl flex items-center justify-center transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+        aria-label={showOpenDialog ? 'Close chatbot' : 'Open OEMeasy Parts Assistant'}
+        className={`group relative flex items-center justify-center transition-all duration-300 cursor-pointer ${
+          showOpenDialog
+            ? 'w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white shadow-xl hover:scale-105 active:scale-95'
+            : 'p-0 bg-transparent hover:scale-110 active:scale-95 animate-float-slow drop-shadow-[0_14px_24px_rgba(37,99,235,0.42)]'
+        }`}
       >
-        {isHydrated && isOpen ? (
-          <X className="w-6 h-6" />
+        {showOpenDialog ? (
+          <X className="w-6 h-6 transition-transform duration-200 group-hover:rotate-90" />
         ) : (
-          <MessageCircle className="w-6 h-6" strokeWidth={2.2} />
+          <ChatbotMascot className="w-20 h-20 sm:w-24 sm:h-24" />
         )}
-        <span className="absolute top-0.5 right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white" />
       </button>
     </div>
   );

@@ -98,3 +98,103 @@ body {
 .animate-modal-pop {
   animation: modalPopIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+@keyframes floatReverse {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.animate-float-reverse {
+  animation: floatReverse 5s ease-in-out infinite;
+}
+
+@keyframes radarSpin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-spin {
+  animation: radarSpin 16s linear infinite;
+}
+
+@keyframes scanSweep {
+  0%,
+  100% {
+    transform: translateY(-48px);
+    opacity: 0.15;
+  }
+
+  50% {
+    transform: translateY(48px);
+    opacity: 0.75;
+  }
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 3.4s ease-in-out infinite;
+}
+
+@keyframes mascotWave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  20% {
+    transform: rotate(-14deg);
+  }
+
+  40% {
+    transform: rotate(12deg);
+  }
+
+  60% {
+    transform: rotate(-10deg);
+  }
+
+  80% {
+    transform: rotate(8deg);
+  }
+}
+
+.animate-mascot-wave {
+  transform-box: fill-box;
+  transform-origin: 20% 85%;
+  animation: mascotWave 2.6s ease-in-out infinite;
+}
+
+@keyframes busFlow {
+  0% {
+    transform: translateY(-20%);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(520%);
+    opacity: 0;
+  }
+}
+
+.animate-bus-flow {
+  animation: busFlow 4.5s ease-in-out infinite;
+}
+
