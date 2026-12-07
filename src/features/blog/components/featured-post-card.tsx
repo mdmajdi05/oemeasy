@@ -68,7 +68,7 @@ export function FeaturedPostCard({ article }: FeaturedPostCardProps) {
                   );
                   const href = matchedProduct
                     ? productHref(matchedProduct)
-                    : `/category?q=${encodeURIComponent(mpn)}`;
+                    : `/products?q=${encodeURIComponent(mpn)}`;
 
                   return (
                     <Link

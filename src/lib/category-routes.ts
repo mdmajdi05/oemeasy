@@ -32,9 +32,9 @@ export function categoryToSlug(
   return 'all';
 }
 
-/** Returns the single canonical URL path for a category filter (`All` maps to `/category`). */
+/** Returns the single canonical URL path for a category filter (`All` maps to `/products`). */
 export function categoryHref(category: Category | 'All'): string {
-  if (category === 'All') return '/category';
+  if (category === 'All') return '/products';
   return `/category/${categoryToSlug(category)}`;
 }
 

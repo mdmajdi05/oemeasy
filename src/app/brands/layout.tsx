@@ -1,6 +1,11 @@
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/common/json-ld';
-import { buildBreadcrumbSchema, buildPageMetadata } from '@/lib/seo';
+import { BRANDS_DIRECTORY_FAQS } from '@/data/brands-content';
+import {
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildPageMetadata,
+} from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Verified Global OEM Manufacturers & Brands Directory',
@@ -29,6 +34,7 @@ export default function BrandsLayout({
           { name: 'OEM Brands Directory', path: '/brands' },
         ])}
       />
+      <JsonLd data={buildFaqSchema(BRANDS_DIRECTORY_FAQS)} />
       {children}
     </>
   );

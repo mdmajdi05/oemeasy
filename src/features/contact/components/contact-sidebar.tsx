@@ -179,23 +179,7 @@ export function ContactSidebar() {
         </div>
       </div>
 
-      {/* ==================== 5. PREFER RFQ? ==================== */}
-      <div className="bg-blue-50/50 rounded-2xl border border-blue-200/70 p-5">
-        <h3 className="text-sm font-black text-slate-950 mb-1">Prefer RFQ?</h3>
-        <p className="text-xs text-gray-600 leading-relaxed mb-3">
-          For structured procurement requests with product specs, quantities,
-          and timelines.
-        </p>
-        <Link
-          href="/rfq"
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-ebayBlue hover:text-ebayBlueHover hover:underline group"
-        >
-          <span>Submit RFQ</span>
-          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-        </Link>
-      </div>
-
-      {/* ==================== 6. QUICK ANSWERS? ==================== */}
+      {/* ==================== 5. QUICK ANSWERS? ==================== */}
       <div className="bg-blue-50/50 rounded-2xl border border-blue-200/70 p-5">
         <h3 className="text-sm font-black text-slate-950 mb-1">
           Quick Answers?

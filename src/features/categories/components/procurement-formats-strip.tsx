@@ -60,7 +60,7 @@ export function ProcurementFormatsStrip({
   const handleSelectFormat = (format: BuyingFormat) => {
     resetFilters();
     setBuyingFormat(format);
-    router.push('/category');
+    router.push('/products');
   };
 
   return (

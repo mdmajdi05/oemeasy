@@ -61,7 +61,7 @@ export function FilterSidebar({ className, onFilterChange }: FilterSidebarProps)
     setCategory(selected);
     onFilterChange?.();
 
-    if (pathname?.startsWith('/category')) {
+    if (pathname?.startsWith('/products') || pathname?.startsWith('/category')) {
       const targetUrl = categoryHref(selected);
       if (pathname !== targetUrl) {
         router.push(targetUrl, { scroll: false });
@@ -81,7 +81,7 @@ export function FilterSidebar({ className, onFilterChange }: FilterSidebarProps)
               resetFilters();
               onFilterChange?.();
               if (pathname?.startsWith('/category/')) {
-                router.push('/category', { scroll: false });
+                router.push('/products', { scroll: false });
               }
             }}
             className="text-xs font-semibold text-ebayBlue hover:underline cursor-pointer"
@@ -116,9 +116,8 @@ export function FilterSidebar({ className, onFilterChange }: FilterSidebarProps)
                       className="text-ebayBlue focus:ring-ebayBlue cursor-pointer"
                     />
                     <span
-                      className={`text-xs sm:text-sm leading-snug ${
-                        category === cat.value ? 'font-semibold text-gray-900' : 'text-gray-700'
-                      }`}
+                      className={`text-xs sm:text-sm leading-snug ${category === cat.value ? 'font-semibold text-gray-900' : 'text-gray-700'
+                        }`}
                     >
                       {cat.label}
                     </span>
@@ -146,11 +145,10 @@ export function FilterSidebar({ className, onFilterChange }: FilterSidebarProps)
                     setBuyingFormat(fmt.value);
                     onFilterChange?.();
                   }}
-                  className={`text-xs font-semibold px-2.5 py-2 rounded-lg border transition cursor-pointer ${
-                    isSelected
-                      ? 'bg-gray-900 text-white border-gray-900'
-                      : 'bg-white text-gray-700 border-gray-200 hover:border-gray-400'
-                  }`}
+                  className={`text-xs font-semibold px-2.5 py-2 rounded-lg border transition cursor-pointer ${isSelected
+                    ? 'bg-gray-900 text-white border-gray-900'
+                    : 'bg-white text-gray-700 border-gray-200 hover:border-gray-400'
+                    }`}
                 >
                   {fmt.label}
                 </button>

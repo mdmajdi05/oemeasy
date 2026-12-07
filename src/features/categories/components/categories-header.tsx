@@ -13,7 +13,7 @@ interface CategoriesHeaderProps {
 }
 
 const DIVISION_TABS = [
-  { id: 'all', label: 'All Divisions' },
+  { id: 'all', label: 'All Products' },
   { id: 'electrical-equipment', label: 'Electrical Equipment' },
   {
     id: 'industrial-automation-motion-control',
@@ -39,9 +39,7 @@ export function CategoriesHeader({
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            <span className="font-bold text-slate-900">
-              Hardware Categories
-            </span>
+            <span className="font-bold text-slate-900">Products</span>
           </nav>
 
           <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
@@ -74,17 +72,17 @@ export function CategoriesHeader({
               <div className="max-w-2xl">
                 <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-200 mb-3.5 shadow-xs">
                   <Layers className="w-3.5 h-3.5 text-blue-300" />
-                  <span>Industrial Catalog Taxonomy</span>
+                  <span>Verified Industrial Catalog</span>
                 </div>
 
                 <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-black text-white tracking-tight leading-[1.12]">
-                  Browse Hardware by{' '}
-                  <span className="text-blue-400">Engineering Division</span>
+                  All Verified{' '}
+                  <span className="text-blue-400">Industrial Products</span>
                 </h1>
 
                 <p className="text-sm sm:text-base text-slate-300 mt-3 leading-relaxed">
-                  Select an equipment division, jump directly to a hardware
-                  class or OEM brand, or inspect live bench-tested stock below.
+                  Filter by equipment division, OEM brand, condition grade, or
+                  buying format to inspect live bench-tested stock.
                 </p>
               </div>
 
@@ -130,11 +128,10 @@ export function CategoriesHeader({
                       key={tab.id}
                       type="button"
                       onClick={() => onSelectDivision(tab.id)}
-                      className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ${
-                        isActive
-                          ? 'bg-ebayBlue text-white shadow-md'
-                          : 'text-slate-200 hover:text-white hover:bg-white/10'
-                      }`}
+                      className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ${isActive
+                        ? 'bg-ebayBlue text-white shadow-md'
+                        : 'text-slate-200 hover:text-white hover:bg-white/10'
+                        }`}
                     >
                       {tab.label}
                     </button>

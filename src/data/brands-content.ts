@@ -1,4 +1,5 @@
 import { CanonicalCategorySlug } from '@/lib/category-routes';
+import type { FaqItem } from '@/data/home-content';
 
 export interface BrandCatalogItem {
   name: string;
@@ -194,4 +195,68 @@ export const OEM_BRANDS: BrandCatalogItem[] = [
 export function getBrandBySlug(slug: string): BrandCatalogItem | undefined {
   const lower = slug.toLowerCase();
   return OEM_BRANDS.find((b) => b.slug === lower || brandToSlug(b.name) === lower);
+}
+
+/** Curated FAQs rendered on `/brands` and emitted as FAQPage JSON-LD. */
+export const BRANDS_DIRECTORY_FAQS: FaqItem[] = [
+  {
+    id: 'brands-faq-1',
+    question: 'Are the industrial brands listed on OEMeasy.com genuine OEM equipment?',
+    answer:
+      'Yes. All listed brand spares undergo physical seal inspection, serial-number verification, and condition grading before dispatch. OEMeasy.com operates as an independent industrial marketplace connecting buyers with verified stock and does not imply direct OEM factory authorization unless explicitly documented on a listing.',
+  },
+  {
+    id: 'brands-faq-2',
+    question: 'What if the OEM brand or exact MPN my plant needs is not listed here?',
+    answer:
+      'Share your Manufacturer Part Number (MPN) or multi-line Bill of Materials through our Contact page or message our sourcing desk on WhatsApp. Our procurement team sources additional global OEM lines and discontinued automation spares on demand.',
+  },
+  {
+    id: 'brands-faq-3',
+    question: 'What product condition grades are available across these brands?',
+    answer:
+      'Listings specify exact condition grades: New - Factory Sealed (unopened original OEM box), New - Open Box (unused inspection/kitting surplus), Seller Refurbished (bench load-tested with warranty), and Used.',
+  },
+  {
+    id: 'brands-faq-4',
+    question: 'Do Fluke, Keysight, and FLIR instruments include calibration documentation?',
+    answer:
+      'Eligible precision test and measurement instruments clearly indicate calibration status on their product pages and ship with traceable NIST/ISO calibration certificates where specified.',
+  },
+  {
+    id: 'brands-faq-5',
+    question: 'How fast is dispatch, and are GST or commercial tax invoices provided?',
+    answer:
+      'In-stock spares dispatch within 24 hours from verified fulfillment hubs including India and UAE. All verified orders receive GST / commercial invoices at checkout and are covered by 30-day Escrow Buyer Protection.',
+  },
+];
+
+/** Generates brand-specific FAQs for individual `/brands/[slug]` landing pages. */
+export function buildBrandFaqs(brand: BrandCatalogItem): FaqItem[] {
+  return [
+    {
+      id: `${brand.slug}-faq-1`,
+      question: `How does OEMeasy verify ${brand.name} industrial spare parts?`,
+      answer:
+        `Every ${brand.name} unit passes multi-stage physical seal checks, serial-number verification, and condition grading. OEMeasy.com is an independent marketplace supplying ${brand.name} hardware (${brand.popularParts.join(', ')}) and does not imply manufacturer authorization unless documented.`,
+    },
+    {
+      id: `${brand.slug}-faq-2`,
+      question: `Which ${brand.name} part numbers and series can I source on OEMeasy.com?`,
+      answer:
+        `We regularly carry ${brand.name} ${brand.category} hardware including popular MPNs such as ${brand.popularParts.join(', ')}. If an exact suffix or revision is missing, reach out via our Contact page or WhatsApp desk with your MPN.`,
+    },
+    {
+      id: `${brand.slug}-faq-3`,
+      question: `What warranty and buyer protection cover ${brand.name} orders?`,
+      answer:
+        `Every verified ${brand.name} order is covered by OEMeasy Escrow Buyer Protection with a 30-day return window if an item arrives damaged, non-functional, or different from its listed MPN and condition.`,
+    },
+    {
+      id: `${brand.slug}-faq-4`,
+      question: `Can I order ${brand.name} spares in bulk or request GST/commercial invoices?`,
+      answer:
+        `Yes. Single items can be purchased directly via Buy It Now or Make an Offer, and bulk BOM requirements can be sent to our sourcing team via the Contact page with formal commercial or GST invoicing.`,
+    },
+  ];
 }

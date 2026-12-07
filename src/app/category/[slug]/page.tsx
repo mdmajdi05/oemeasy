@@ -7,6 +7,8 @@ import { MainHeader } from '@/components/common/main-header';
 import { FilterSidebar } from '@/features/filters/components/filter-sidebar';
 import { BrandUrlSync } from '@/features/filters/components/brand-url-sync';
 import { ProductGrid } from '@/features/products/components/product-grid';
+import { CategoryAboutFaq } from '@/features/categories/components/category-about-faq';
+import { buildCategoryFaqs, CATEGORY_DIVISIONS } from '@/data/categories-content';
 import { Footer } from '@/components/common/footer';
 import { ToastContainer } from '@/components/common/toast-container';
 import { useFilterStore, useProductStore, useUIStore } from '@/store';
@@ -78,6 +80,8 @@ export default function CategoryPage() {
   if (!catConfig) {
     return notFound();
   }
+
+  const divisionRecord = CATEGORY_DIVISIONS.find((d) => d.slug === slug);
 
   const categoryProducts =
     catConfig.name === 'All'
@@ -176,6 +180,15 @@ export default function CategoryPage() {
           <FilterSidebar className="hidden lg:block w-full lg:w-64 xl:w-72 shrink-0" />
           <ProductGrid />
         </div>
+
+        {divisionRecord && (
+          <div className="mt-14">
+            <CategoryAboutFaq
+              division={divisionRecord}
+              faqs={buildCategoryFaqs(divisionRecord)}
+            />
+          </div>
+        )}
       </main>
 
       {/* Mobile Filters Slide-over */}

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { permanentRedirect } from 'next/navigation';
 import { JsonLd } from '@/components/common/json-ld';
+import { buildCategoryFaqs, CATEGORY_DIVISIONS } from '@/data/categories-content';
 import { INITIAL_PRODUCTS } from '@/data/mock-products';
 import {
   CATEGORY_SLUG_ALIASES,
@@ -8,6 +9,7 @@ import {
 } from '@/lib/category-routes';
 import {
   buildBreadcrumbSchema,
+  buildFaqSchema,
   buildPageMetadata,
   buildProductItemListSchema,
 } from '@/lib/seo';
@@ -46,10 +48,10 @@ export async function generateMetadata({
 
   if (canonicalKey === 'all') {
     return buildPageMetadata({
-      title: 'All Industrial Hardware Categories & Live Inventory',
+      title: 'All Industrial OEM Products & Live Inventory',
       description:
         'Filter and shop verified electrical distribution equipment, PLCs, VFDs, servo motors, and calibrated test & measurement instruments.',
-      path: '/category',
+      path: '/products',
     });
   }
 
@@ -81,12 +83,12 @@ export default async function CategorySlugLayout({
   const lowerSlug = slug.toLowerCase();
 
   if (lowerSlug === 'all' || lowerSlug === 'search') {
-    permanentRedirect('/category');
+    permanentRedirect('/products');
   }
 
   if (CATEGORY_SLUG_ALIASES[lowerSlug]) {
     const target = CATEGORY_SLUG_ALIASES[lowerSlug];
-    permanentRedirect(target === 'all' ? '/category' : `/category/${target}`);
+    permanentRedirect(target === 'all' ? '/products' : `/category/${target}`);
   }
 
   const meta = CATEGORY_META[lowerSlug];
@@ -97,6 +99,7 @@ export default async function CategorySlugLayout({
   const matchingProducts = INITIAL_PRODUCTS.filter(
     (p) => p.category === meta.filterKey
   );
+  const divisionRecord = CATEGORY_DIVISIONS.find((d) => d.slug === lowerSlug);
 
   return (
     <>
@@ -108,6 +111,9 @@ export default async function CategorySlugLayout({
         ])}
       />
       <JsonLd data={buildProductItemListSchema(matchingProducts, meta.title)} />
+      {divisionRecord && (
+        <JsonLd data={buildFaqSchema(buildCategoryFaqs(divisionRecord))} />
+      )}
       {children}
     </>
   );

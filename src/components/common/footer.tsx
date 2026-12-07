@@ -154,6 +154,15 @@ export function Footer() {
             <ul className="space-y-2.5 text-gray-600">
               <li>
                 <Link
+                  href="/products"
+                  className="inline-flex items-center gap-1 hover:text-ebayBlue transition-colors"
+                >
+                  <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
+                  <span>All Products</span>
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/category"
                   className="inline-flex items-center gap-1 hover:text-ebayBlue transition-colors"
                 >
@@ -227,15 +236,6 @@ export function Footer() {
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
                   <span>Industrial Technical Blog</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/rfq"
-                  className="inline-flex items-center gap-1 hover:text-ebayBlue transition-colors"
-                >
-                  <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-                  <span>Bulk BOM Quotations (RFQ)</span>
                 </Link>
               </li>
               <li>

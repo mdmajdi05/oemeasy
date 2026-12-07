@@ -101,7 +101,7 @@ export function buildWebSiteSchema() {
     url: SITE_CONFIG.baseUrl,
     potentialAction: {
       '@type': 'SearchAction',
-      target: `${SITE_CONFIG.baseUrl}/category?q={search_term_string}`,
+      target: `${SITE_CONFIG.baseUrl}/products?q={search_term_string}`,
       'query-input': 'required name=search_term_string',
     },
   };
@@ -210,5 +210,27 @@ export function buildProductItemListSchema(products: Product[], listName: string
       position: index + 1,
       item: toProductSchemaFields(product),
     })),
+  };
+}
+
+export function buildCategoryDirectorySchema(
+  categories: { name: string; description: string; slug: string }[]
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Industrial Hardware Categories & Engineering Divisions',
+    url: absoluteUrl('/category'),
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: categories.length,
+      itemListElement: categories.map((category, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: category.name,
+        description: category.description,
+        url: absoluteUrl(`/category/${category.slug}`),
+      })),
+    },
   };
 }

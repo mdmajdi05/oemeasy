@@ -8,7 +8,7 @@ import {
   CheckCircle2,
   ChevronRight,
   ExternalLink,
-  FileSpreadsheet,
+  Headphones,
   Heart,
   Info,
   MapPin,
@@ -390,7 +390,7 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
               </div>
             )}
 
-            {/* Direct WhatsApp + Bulk RFQ Bar */}
+            {/* Direct WhatsApp + Contact Desk Bar */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <a
                 href={whatsappInquiryUrl}
@@ -403,11 +403,11 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
                 <ExternalLink className="w-3.5 h-3.5 opacity-80 shrink-0" />
               </a>
               <Link
-                href={`/rfq?mpn=${encodeURIComponent(product.mpn)}&brand=${encodeURIComponent(product.brand)}`}
+                href="/contact"
                 className="flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm py-3 px-4 rounded-xl transition shadow-xs"
               >
-                <FileSpreadsheet className="w-4 h-4 shrink-0" />
-                <span>Request Bulk Quote (RFQ)</span>
+                <Headphones className="w-4 h-4 shrink-0" />
+                <span>Contact Sourcing Desk</span>
               </Link>
             </div>
 

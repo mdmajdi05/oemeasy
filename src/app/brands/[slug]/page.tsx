@@ -7,13 +7,14 @@ import { MainHeader } from '@/components/common/main-header';
 import { Footer } from '@/components/common/footer';
 import { ToastContainer } from '@/components/common/toast-container';
 import { ProductCard } from '@/features/products/components/product-card';
-import { getBrandBySlug, OEM_BRANDS } from '@/data/brands-content';
+import { BrandAboutFaq } from '@/features/brands/components/brand-about-faq';
+import { buildBrandFaqs, getBrandBySlug, OEM_BRANDS } from '@/data/brands-content';
 import { useFilterStore, useProductStore } from '@/store';
 import {
   ChevronRight,
   ShieldCheck,
   ArrowRight,
-  FileSpreadsheet,
+  Headphones,
   Sparkles,
 } from 'lucide-react';
 
@@ -168,18 +169,18 @@ export default function BrandDetailPage() {
           <div className="bg-slate-50 rounded-3xl border border-gray-200 p-8 sm:p-12 text-center">
             <ShieldCheck className="w-10 h-10 text-ebayBlue mx-auto mb-3" />
             <h2 className="text-lg sm:text-xl font-black text-gray-900">
-              Source {brand.name} Parts via Direct RFQ
+              Source {brand.name} Parts via Direct Desk
             </h2>
             <p className="text-xs sm:text-sm text-gray-600 mt-2 max-w-lg mx-auto leading-relaxed">
               We source factory-sealed and surplus {brand.name} MPNs ({brand.popularParts.join(', ')}) on demand from our global distributor network with 24h air dispatch.
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               <Link
-                href={`/rfq?mpn=${encodeURIComponent(brand.popularParts[0] || brand.name)}`}
+                href="/contact"
                 className="inline-flex items-center gap-2 bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-full transition shadow-sm"
               >
-                <FileSpreadsheet className="w-4 h-4" />
-                <span>Request {brand.name} Quote (RFQ)</span>
+                <Headphones className="w-4 h-4" />
+                <span>Request {brand.name} Quote</span>
               </Link>
               <Link
                 href={`/category/${brand.categorySlug}`}
@@ -219,6 +220,8 @@ export default function BrandDetailPage() {
             ))}
           </div>
         </section>
+
+        <BrandAboutFaq brand={brand} faqs={buildBrandFaqs(brand)} />
       </main>
 
       {/* Modals & Drawers */}

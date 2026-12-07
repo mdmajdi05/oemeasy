@@ -102,9 +102,9 @@ export const CHATBOT_NODES: Record<string, ChatbotNode> = {
       },
       {
         id: 'opt-rfq-part',
-        label: 'Open Bulk RFQ Form',
+        label: 'Contact Sourcing Desk',
         kind: 'link',
-        target: '/rfq',
+        target: '/contact',
       },
       {
         id: 'opt-call-part',
@@ -151,13 +151,13 @@ export const CHATBOT_NODES: Record<string, ChatbotNode> = {
   'bulk-rfq': {
     id: 'bulk-rfq',
     question:
-      'Need multi-line BOM pricing or factory surplus lots? Submit your BOM list on our RFQ page or share it directly on WhatsApp.',
+      'Need multi-line BOM pricing or factory surplus lots? Send your BOM list via our Contact page or share it directly on WhatsApp.',
     options: [
       {
         id: 'opt-open-rfq',
-        label: 'Open Bulk RFQ Form',
+        label: 'Open Contact & Inquiry Form',
         kind: 'link',
-        target: '/rfq',
+        target: '/contact',
       },
       {
         id: 'opt-wa-rfq',
@@ -205,7 +205,7 @@ export const CHATBOT_NODES: Record<string, ChatbotNode> = {
         id: 'opt-cat-gst',
         label: 'Explore Marketplace',
         kind: 'link',
-        target: '/category',
+        target: '/products',
       },
       {
         id: 'opt-contact-gst',
@@ -224,7 +224,7 @@ export const CHATBOT_NODES: Record<string, ChatbotNode> = {
   'custom-followup': {
     id: 'custom-followup',
     question:
-      'Thanks! Your query has been saved. Send it straight to our engineering desk on WhatsApp or via formal RFQ for fastest pricing:',
+      'Thanks! Your query has been saved. Send it straight to our engineering desk on WhatsApp or via our Contact form for fastest pricing:',
     options: [
       {
         id: 'opt-wa-custom',
@@ -233,9 +233,9 @@ export const CHATBOT_NODES: Record<string, ChatbotNode> = {
       },
       {
         id: 'opt-rfq-custom',
-        label: 'Submit via RFQ Form',
+        label: 'Open Contact Form',
         kind: 'link',
-        target: '/rfq',
+        target: '/contact',
       },
       {
         id: 'opt-back-home-7',

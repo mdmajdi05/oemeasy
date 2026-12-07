@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/common/json-ld';
-import { getBrandBySlug } from '@/data/brands-content';
+import { buildBrandFaqs, getBrandBySlug } from '@/data/brands-content';
 import { INITIAL_PRODUCTS } from '@/data/mock-products';
 import {
   buildBreadcrumbSchema,
+  buildFaqSchema,
   buildPageMetadata,
   buildProductItemListSchema,
 } from '@/lib/seo';
@@ -70,6 +71,7 @@ export default async function BrandSlugLayout({
           `${brand.name} Verified Industrial OEM Inventory`
         )}
       />
+      <JsonLd data={buildFaqSchema(buildBrandFaqs(brand))} />
       {children}
     </>
   );

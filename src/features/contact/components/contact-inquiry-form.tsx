@@ -8,7 +8,7 @@ import {
   Mail,
   Phone,
   Building,
-  Globe,
+  Globe, 
   Hash,
   MessageSquare,
   Send,

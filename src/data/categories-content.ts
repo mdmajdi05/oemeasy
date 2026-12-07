@@ -1,4 +1,5 @@
 import { Category } from '@/types';
+import type { FaqItem } from '@/data/home-content';
 
 export interface SubcategoryLink {
   label: string;
@@ -80,3 +81,62 @@ export const CATEGORY_DIVISIONS: CategoryDivision[] = [
     topBrands: ['Fluke', 'Keysight', 'FLIR'],
   },
 ];
+
+export const CATEGORY_DIRECTORY_FAQS: FaqItem[] = [
+  {
+    id: 'category-faq-1',
+    question: 'Which industrial equipment categories are covered on OEMeasy.com?',
+    answer:
+      'OEMeasy.com organizes verified inventory across three core engineering divisions: Electrical Equipment & Supplies (MCBs, MCCBs, contactors, DIN-rail SMPS, safety relays), Industrial Automation & Motion Control (PLCs, VFDs, AC servo motors, proximity sensors), and Test & Measurement Equipment (digital oscilloscopes, True-RMS multimeters, thermal cameras, loop calibrators).',
+  },
+  {
+    id: 'category-faq-2',
+    question: 'How do I narrow down a specific hardware class or Manufacturer Part Number (MPN)?',
+    answer:
+      'Select any engineering division or hardware class tile above to open that category page pre-filtered to matching stock, or visit the All Products catalog to filter across divisions by OEM brand, condition grade, and buying format.',
+  },
+  {
+    id: 'category-faq-3',
+    question: 'What condition grades apply across Electrical, Automation, and Test categories?',
+    answer:
+      'Every listing specifies an exact verified condition: New - Factory Sealed (unopened OEM box), New - Open Box (unused inspection surplus), Seller Refurbished (bench load-tested with warranty), or Used.',
+  },
+  {
+    id: 'category-faq-4',
+    question: 'Do Test & Measurement instruments ship with calibration certificates?',
+    answer:
+      'Calibration status and traceable NIST/ISO documentation are clearly documented per individual SKU. Precision instruments from Fluke, Keysight, and FLIR undergo functional bench verification prior to dispatch.',
+  },
+  {
+    id: 'category-faq-5',
+    question: 'Can industrial buyers request multi-unit pricing or GST / commercial invoices?',
+    answer:
+      'Yes. Direct orders generate GST or commercial export invoices at checkout backed by 30-day Escrow Buyer Protection. For bulk BOM quantities or hard-to-source obsolete MPNs, contact our sourcing desk via Contact or WhatsApp.',
+  },
+];
+
+/** Generates division-specific FAQs for `/category/[slug]` landing pages. */
+export function buildCategoryFaqs(division: CategoryDivision): FaqItem[] {
+  return [
+    {
+      id: `${division.slug}-faq-1`,
+      question: `What equipment types are stocked in ${division.name}?`,
+      answer: `${division.description} Supported hardware classes include ${division.subcategories.map((s) => s.label).join(', ')}.`,
+    },
+    {
+      id: `${division.slug}-faq-2`,
+      question: `Which OEM manufacturers are supported in ${division.name}?`,
+      answer: `Our ${division.name} division carries hardware from leading industrial OEMs including ${division.topBrands.join(', ')}, all subject to physical seal inspection and serial verification.`,
+    },
+    {
+      id: `${division.slug}-faq-3`,
+      question: `How does OEMeasy verify ${division.name} spares before dispatch?`,
+      answer: `Every unit passes our 4-stage inspection workflow covering OEM housing seal verification, part-number/revision matching, terminal and visual continuity checks, and condition grading prior to insured dispatch.`,
+    },
+    {
+      id: `${division.slug}-faq-4`,
+      question: `What if an exact rating, coil voltage, or MPN variant isn't visible here?`,
+      answer: `Reach out through our Contact page or WhatsApp parts desk with your target Manufacturer Part Number (MPN) and technical rating. Our sourcing team checks partner distributor stock in India, UAE, Europe, and North America.`,
+    },
+  ];
+}

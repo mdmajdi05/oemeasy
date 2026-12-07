@@ -403,12 +403,10 @@ export function BlogArticleView({ article }: BlogArticleViewProps) {
                 </Link>
 
                 <Link
-                  href={`/rfq?mpn=${encodeURIComponent(
-                    article.relatedMpns[0] || ''
-                  )}`}
+                  href="/contact"
                   className="w-full inline-flex items-center justify-center gap-1 text-xs font-bold text-slate-700 hover:text-ebayBlue py-1 transition"
                 >
-                  <span>Request Bulk Quote (RFQ)</span>
+                  <span>Contact Sourcing Desk</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>

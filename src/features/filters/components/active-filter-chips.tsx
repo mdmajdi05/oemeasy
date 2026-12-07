@@ -37,14 +37,14 @@ export function ActiveFilterChips() {
   const handleClearCategory = () => {
     setCategory('All');
     if (pathname?.startsWith('/category/')) {
-      router.push('/category', { scroll: false });
+      router.push('/products', { scroll: false });
     }
   };
 
   const handleClearAll = () => {
     resetFilters();
     if (pathname?.startsWith('/category/')) {
-      router.push('/category', { scroll: false });
+      router.push('/products', { scroll: false });
     }
   };
 

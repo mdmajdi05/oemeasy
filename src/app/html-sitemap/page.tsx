@@ -30,19 +30,24 @@ const CORE_PAGES = [
     note: 'Featured automation spares, live categories & buyer protection overview',
   },
   {
+    href: '/products',
+    label: 'All Industrial OEM Products',
+    note: 'Complete catalog grid showcasing every listed industrial spare part',
+  },
+  {
+    href: '/products',
+    label: 'All Industrial OEM Products',
+    note: 'Complete filterable catalog across electrical, automation & test equipment',
+  },
+  {
     href: '/category',
-    label: 'All Industrial Hardware Categories',
-    note: 'Filterable catalog across electrical, automation & test equipment',
+    label: 'Hardware Categories & Engineering Divisions',
+    note: 'Overview of electrical, automation & test equipment divisions and hardware classes',
   },
   {
     href: '/brands',
     label: 'OEM Brands Directory',
     note: `${OEM_BRANDS.length} supported tier-1 industrial OEM manufacturers`,
-  },
-  {
-    href: '/rfq',
-    label: 'Request Bulk Quote (RFQ)',
-    note: 'Single-line and multi-line BOM quotations & surplus sourcing',
   },
   {
     href: '/blog',
@@ -242,7 +247,7 @@ export default function HtmlSitemapPage() {
               </h2>
             </div>
             <Link
-              href="/category"
+              href="/products"
               className="text-xs font-bold text-ebayBlue hover:underline"
             >
               Filter Live Inventory →

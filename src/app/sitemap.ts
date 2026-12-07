@@ -16,10 +16,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: absoluteUrl('/category'),
+      url: absoluteUrl('/products'),
       lastModified: now,
       changeFrequency: 'daily',
-      priority: 0.9,
+      priority: 0.95,
+    },
+    {
+      url: absoluteUrl('/category'),
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.85,
     },
     {
       url: absoluteUrl('/brands'),
@@ -44,12 +50,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.75,
-    },
-    {
-      url: absoluteUrl('/rfq'),
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.85,
     },
     {
       url: absoluteUrl('/html-sitemap'),
