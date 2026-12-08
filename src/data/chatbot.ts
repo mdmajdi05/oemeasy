@@ -15,6 +15,9 @@ export interface ChatbotNode {
 }
 
 export const INITIAL_CHATBOT_NODE_ID = 'welcome';
+export const MAX_CHATBOT_QUESTIONS = 3;
+export const LEAD_FORM_BOT_PROMPT =
+  "I've noted your questions! Please fill in your quick contact details below and our sourcing desk will reply with pricing, stock, and lead time.";
 
 export const CHATBOT_NODES: Record<string, ChatbotNode> = {
   welcome: {
@@ -36,7 +39,7 @@ export const CHATBOT_NODES: Record<string, ChatbotNode> = {
       },
       {
         id: 'opt-rfq',
-        label: 'Bulk BOM Quote (RFQ)',
+        label: 'Bulk BOM Quote',
         kind: 'node',
         target: 'bulk-rfq',
       },
@@ -284,6 +287,62 @@ export function buildChatbotWhatsAppUrl(selectedNotes: string[]): string {
           '\n- '
         )}`
       : 'Hello OEMeasy.com Team,\nI would like help finding industrial OEM spare parts.';
+
+  return `${CONTACT_DETAILS.whatsappHref}?text=${encodeURIComponent(message)}`;
+}
+
+export interface ChatbotLeadPayload {
+  name: string;
+  email: string;
+  phone: string;
+  requirement: string;
+  selectedNotes: string[];
+}
+
+/** Builds a pre-filled mailto URL from the inline chatbot lead-capture form. */
+export function buildChatbotLeadMailtoUrl({
+  name,
+  email,
+  phone,
+  requirement,
+  selectedNotes,
+}: ChatbotLeadPayload): string {
+  const subject = encodeURIComponent(
+    `[OEMeasy.com Chatbot Inquiry] ${name.trim()}`
+  );
+  const historyLines =
+    selectedNotes.length > 0 ? selectedNotes.join(' -> ') : 'Direct query';
+
+  const bodyLines = [
+    `Name: ${name.trim()}`,
+    `Email: ${email.trim()}`,
+    `Phone / WhatsApp: ${phone.trim() || 'N/A'}`,
+    `Chat Topics / MPNs: ${historyLines}`,
+    '',
+    'Requirement / Message:',
+    requirement.trim(),
+  ];
+
+  const cc = CONTACT_DETAILS.ccEmails.join(',');
+  return `mailto:${CONTACT_DETAILS.primaryEmail}?cc=${encodeURIComponent(
+    cc
+  )}&subject=${subject}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
+}
+
+/** Builds a pre-filled WhatsApp URL containing the user's inline chatbot lead details. */
+export function buildChatbotLeadWhatsAppUrl({
+  name,
+  email,
+  phone,
+  requirement,
+}: ChatbotLeadPayload): string {
+  const message = [
+    'Hello OEMeasy.com Team,',
+    `Name: ${name.trim() || 'N/A'}`,
+    `Email: ${email.trim() || 'N/A'}`,
+    `Phone: ${phone.trim() || 'N/A'}`,
+    `Requirement: ${requirement.trim() || 'Need quote / availability'}`,
+  ].join('\n');
 
   return `${CONTACT_DETAILS.whatsappHref}?text=${encodeURIComponent(message)}`;
 }

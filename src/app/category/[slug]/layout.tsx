@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { permanentRedirect } from 'next/navigation';
 import { JsonLd } from '@/components/common/json-ld';
 import { buildCategoryFaqs, CATEGORY_DIVISIONS } from '@/data/categories-content';
-import { INITIAL_PRODUCTS } from '@/data/mock-products';
 import {
   CATEGORY_SLUG_ALIASES,
   normalizeCategorySlug,
@@ -11,7 +10,6 @@ import {
   buildBreadcrumbSchema,
   buildFaqSchema,
   buildPageMetadata,
-  buildProductItemListSchema,
 } from '@/lib/seo';
 
 const CATEGORY_META: Record<
@@ -62,6 +60,7 @@ export async function generateMetadata({
       description:
         'Browse verified industrial OEM electrical, automation, and test equipment categories on OEMeasy.com.',
       path: `/category/${slug.toLowerCase()}`,
+      noIndex: true,
     });
   }
 
@@ -96,9 +95,6 @@ export default async function CategorySlugLayout({
     return <>{children}</>;
   }
 
-  const matchingProducts = INITIAL_PRODUCTS.filter(
-    (p) => p.category === meta.filterKey
-  );
   const divisionRecord = CATEGORY_DIVISIONS.find((d) => d.slug === lowerSlug);
 
   return (
@@ -110,7 +106,6 @@ export default async function CategorySlugLayout({
           { name: meta.title, path: `/category/${lowerSlug}` },
         ])}
       />
-      <JsonLd data={buildProductItemListSchema(matchingProducts, meta.title)} />
       {divisionRecord && (
         <JsonLd data={buildFaqSchema(buildCategoryFaqs(divisionRecord))} />
       )}

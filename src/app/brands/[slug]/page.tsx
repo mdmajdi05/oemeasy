@@ -67,10 +67,7 @@ export default function BrandDetailPage() {
               OEM Brands
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-gray-400" />
-            <span className="font-bold text-gray-900 flex items-center gap-1.5">
-              <span>{brand.flag}</span>
-              <span>{brand.name}</span>
-            </span>
+            <span className="font-bold text-gray-900">{brand.name}</span>
           </nav>
         </div>
       </div>
@@ -91,7 +88,7 @@ export default function BrandDetailPage() {
               <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-3.5 py-1 text-xs font-bold text-blue-200 mb-3 backdrop-blur-md">
                 <Sparkles className="w-3.5 h-3.5 text-blue-300" />
                 <span>
-                  {brand.flag} {brand.country} • {brand.badge}
+                  {brand.badge} • {brand.category}
                 </span>
               </div>
 

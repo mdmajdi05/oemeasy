@@ -328,8 +328,8 @@ export function Footer() {
                 <Mail className="w-3.5 h-3.5 text-ebayBlue shrink-0" />
                 <span>{CONTACT_DETAILS.primaryEmail}</span>
               </a>
-              <div className="flex items-start gap-2 text-[11px] text-gray-500">
-                <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0 mt-0.5" />
+              <div className="flex items-center gap-2 text-[11px] text-gray-500">
+                <MapPin className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                 <span>
                   {CONTACT_OFFICES.map((office) =>
                     office.title.replace(' Office', '')
@@ -341,23 +341,49 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Dedicated 2-Column Global Office Locations Strip */}
+        <div className="mt-8 pt-6 border-t border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-4">
+          {CONTACT_OFFICES.map((office) => (
+            <div
+              key={office.id}
+              className="bg-white rounded-2xl border border-gray-200/90 px-4 py-3.5 flex items-start gap-3 shadow-2xs"
+            >
+              <div className="w-8 h-8 rounded-lg bg-blue-50 border border-blue-100 text-ebayBlue flex items-center justify-center shrink-0 mt-0.5">
+                <MapPin className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <span className="block text-xs font-extrabold text-gray-900">
+                  {office.title}
+                </span>
+                <p className="text-xs text-gray-600 mt-0.5 leading-relaxed">
+                  {office.address}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
         {/* Trade & Compliance Strip */}
-        <div className="mt-9 pt-5 border-t border-gray-200 flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div className="mt-6 pt-5 border-t border-gray-200 flex flex-col lg:flex-row items-center justify-between gap-4">
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
             {TRADE_BADGES.map((badge) => (
               <span
                 key={badge}
-                className="px-2.5 py-1 rounded-full bg-white border border-gray-200 text-[11px] font-medium text-gray-600"
+                className="px-2.5 py-1 rounded-full bg-white border border-gray-200 text-[11px] font-medium text-gray-600 whitespace-nowrap"
               >
                 {badge}
               </span>
             ))}
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-xs text-gray-500 text-center">
-            <p>&copy; 2026 OEMeasy.com Industrial Marketplace. All rights reserved.</p>
-            <span className="hidden sm:inline text-gray-300">|</span>
-            <p>Built for Electrical Engineers, Plant Buyers &amp; OEM Distributors.</p>
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-xs text-gray-500 text-center lg:pr-12">
+            <p className="whitespace-nowrap">
+              &copy; 2026 OEMeasy.com Industrial Marketplace. All rights reserved.
+            </p>
+            <span className="hidden xl:inline text-gray-300">|</span>
+            <p className="whitespace-nowrap">
+              Built for Electrical Engineers, Plant Buyers &amp; OEM Distributors.
+            </p>
           </div>
         </div>
       </div>

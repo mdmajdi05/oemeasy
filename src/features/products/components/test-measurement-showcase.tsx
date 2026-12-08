@@ -459,13 +459,13 @@ export function TestMeasurementShowcase() {
         </div>
 
         {/* ==================== 6. BOTTOM EXPLORE BUTTON ==================== */}
-        <div className="mt-8 text-center">
+        <div className="mt-8 flex justify-center px-2">
           <Link
             href="/category/test-and-measurement"
-            className="inline-flex items-center gap-2 bg-transparent border-2 border-ebayBlue text-ebayBlue hover:bg-ebayBlue hover:text-white font-bold text-xs sm:text-sm px-7 py-3 rounded-full transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-ebayBlue text-ebayBlue hover:bg-ebayBlue hover:text-white font-bold text-[11px] sm:text-sm px-4 sm:px-7 py-2.5 sm:py-3 rounded-full transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
           >
             <span>Explore Test &amp; Measurement Equipment</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>
       </div>

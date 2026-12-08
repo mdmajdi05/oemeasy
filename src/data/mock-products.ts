@@ -1,6 +1,32 @@
-import { Product } from '@/types';
+import { Product, SvgType } from '@/types';
 
-export const INITIAL_PRODUCTS: Product[] = [
+export const PRODUCT_IMAGE_BY_SVG_TYPE: Record<SvgType, string> = {
+  mcb: '/images/products/mcb.webp',
+  contactor: '/images/products/contactor.webp',
+  smps: '/images/products/smps.webp',
+  mccb: '/images/products/mccb.webp',
+  plc: '/images/products/plc.webp',
+  vfd: '/images/products/vfd.webp',
+  sensor: '/images/products/sensor.webp',
+  servo: '/images/products/servo.webp',
+  multimeter: '/images/products/multimeter.webp',
+  oscilloscope: '/images/products/oscilloscope.webp',
+  thermal: '/images/products/thermal.webp',
+  calibrator: '/images/products/calibrator.webp',
+};
+
+/** Returns the product's explicit image path or falls back by its svgType. */
+export function getProductImagePath(
+  product: Pick<Product, 'image' | 'svgType'>
+): string {
+  return (
+    product.image ||
+    PRODUCT_IMAGE_BY_SVG_TYPE[product.svgType] ||
+    '/images/products/plc.webp'
+  );
+}
+
+const RAW_INITIAL_PRODUCTS: Product[] = [
   // 1. Electrical Equipment & Supplies
   {
     id: 101,
@@ -397,3 +423,8 @@ export const INITIAL_PRODUCTS: Product[] = [
     isDeal: false,
   },
 ];
+
+export const INITIAL_PRODUCTS: Product[] = RAW_INITIAL_PRODUCTS.map((product) => ({
+  ...product,
+  image: getProductImagePath(product),
+}));

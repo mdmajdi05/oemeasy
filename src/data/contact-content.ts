@@ -34,16 +34,15 @@ export const INQUIRY_TYPES: string[] = [
 
 export const CONTACT_OFFICES: ContactOffice[] = [
   {
+    id: 'usa-office',
+    title: 'USA Office',
+    address: '12436 FM 1960 Rd W Unit #1480, Houston, TX 77065, USA',
+  },
+  {
     id: 'india-office',
     title: 'India Office',
     address:
       'A-24/5, 3rd Floor, NH-19, Mohan Cooperative Industrial Estate, New Delhi, Delhi 110044',
-  },
-  {
-    id: 'uae-office',
-    title: 'UAE Office',
-    address:
-      'Business Centre, Sharjah Publishing City Free Zone, Sharjah, United Arab Emirates',
   },
 ];
 
@@ -73,7 +72,7 @@ export const WHY_CHOOSE_CONTACT: WhyChooseContactItem[] = [
     id: 'presence',
     title: 'Local Presence in Key Markets',
     description:
-      'Offices in India and UAE plus regional dispatch expertise for Middle East, Europe, US, and APAC procurement.',
+      'Offices in USA and India plus regional dispatch expertise for North America, Europe, Middle East, and APAC procurement.',
     iconName: 'globe',
   },
 ];

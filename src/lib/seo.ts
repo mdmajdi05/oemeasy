@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { CONTACT_DETAILS, CONTACT_OFFICES } from '@/data/contact-content';
 import { BlogArticle } from '@/data/blog-content';
 import { FaqItem } from '@/data/home-content';
-import { Product } from '@/types';
 
 const rawSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://oemeasy.com';
@@ -11,6 +10,8 @@ export const SITE_CONFIG = {
   name: 'OEMeasy.com',
   legalName: 'OEMeasy.com Industrial Marketplace',
   baseUrl: rawSiteUrl.replace(/\/+$/, ''),
+  defaultOgImage: '/images/about-industrial.jpg',
+  logo: '/oem-icon?v=4',
   description:
     'B2B & B2C Industrial Marketplace for verified electrical switchgear, PLCs, servo drives, factory automation spares, and NIST-calibrated test & measurement equipment.',
   email: CONTACT_DETAILS.primaryEmail,
@@ -26,12 +27,22 @@ export function absoluteUrl(path = '/'): string {
     : `${SITE_CONFIG.baseUrl}${normalized}`;
 }
 
+/** Resolves either a site-relative path or an external http(s) URL to an absolute URL. */
+export function resolveAssetUrl(pathOrUrl: string): string {
+  if (pathOrUrl.startsWith('http://') || pathOrUrl.startsWith('https://')) {
+    return pathOrUrl;
+  }
+  return absoluteUrl(pathOrUrl);
+}
+
 interface PageMetadataOptions {
   title: string;
   description: string;
   path: string;
   keywords?: string[];
   type?: 'website' | 'article';
+  image?: string;
+  noIndex?: boolean;
 }
 
 /** Generates consistent Next.js Metadata (title, canonical, OpenGraph, Twitter) per route. */
@@ -41,29 +52,57 @@ export function buildPageMetadata({
   path,
   keywords,
   type = 'website',
+  image = SITE_CONFIG.defaultOgImage,
+  noIndex = false,
 }: PageMetadataOptions): Metadata {
   const canonicalUrl = absoluteUrl(path);
+  const fullTitle = `${title} | ${SITE_CONFIG.name}`;
+  const ogImageUrl = resolveAssetUrl(image);
 
   return {
     title,
     description,
     keywords,
+    ...(noIndex
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+          },
+        }
+      : {}),
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${title} | ${SITE_CONFIG.name}`,
+      title: fullTitle,
       description,
       url: canonicalUrl,
       siteName: SITE_CONFIG.name,
       type,
       locale: 'en_US',
+      images: [
+        {
+          url: ogImageUrl,
+          alt: fullTitle,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${title} | ${SITE_CONFIG.name}`,
+      title: fullTitle,
       description,
+      images: [ogImageUrl],
     },
+  };
+}
+
+function buildOrganizationLogo() {
+  return {
+    '@type': 'ImageObject',
+    url: absoluteUrl(SITE_CONFIG.logo),
+    width: 180,
+    height: 180,
   };
 }
 
@@ -73,6 +112,7 @@ export function buildOrganizationSchema() {
     '@type': 'Organization',
     name: SITE_CONFIG.name,
     url: SITE_CONFIG.baseUrl,
+    logo: buildOrganizationLogo(),
     description: SITE_CONFIG.description,
     email: SITE_CONFIG.email,
     telephone: SITE_CONFIG.phone,
@@ -88,7 +128,12 @@ export function buildOrganizationSchema() {
     address: SITE_CONFIG.offices.map((office) => ({
       '@type': 'PostalAddress',
       streetAddress: office.address,
-      addressCountry: office.id === 'india-office' ? 'IN' : 'AE',
+      addressCountry:
+        office.id === 'india-office'
+          ? 'IN'
+          : office.id === 'usa-office'
+            ? 'US'
+            : 'AE',
     })),
   };
 }
@@ -160,56 +205,8 @@ export function buildArticleSchema(article: BlogArticle) {
       '@type': 'Organization',
       name: SITE_CONFIG.name,
       url: SITE_CONFIG.baseUrl,
+      logo: buildOrganizationLogo(),
     },
-  };
-}
-
-import { productHref } from '@/lib/product-routes';
-
-function toProductSchemaFields(product: Product) {
-  return {
-    '@type': 'Product',
-    name: product.title,
-    mpn: product.mpn,
-    sku: product.mpn,
-    url: absoluteUrl(productHref(product)),
-    brand: {
-      '@type': 'Brand',
-      name: product.brand,
-    },
-    category: product.category,
-    description: product.datasheet,
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'USD',
-      price: product.price.toFixed(2),
-      availability: 'https://schema.org/InStock',
-      itemCondition: product.condition.includes('New')
-        ? 'https://schema.org/NewCondition'
-        : 'https://schema.org/RefurbishedCondition',
-      url: absoluteUrl(productHref(product)),
-    },
-  };
-}
-
-export function buildProductSchema(product: Product) {
-  return {
-    '@context': 'https://schema.org',
-    ...toProductSchemaFields(product),
-  };
-}
-
-export function buildProductItemListSchema(products: Product[], listName: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: listName,
-    numberOfItems: products.length,
-    itemListElement: products.map((product, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      item: toProductSchemaFields(product),
-    })),
   };
 }
 

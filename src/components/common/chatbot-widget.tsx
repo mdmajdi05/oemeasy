@@ -5,21 +5,27 @@ import Link from 'next/link';
 import {
   CHATBOT_NODES,
   INITIAL_CHATBOT_NODE_ID,
+  MAX_CHATBOT_QUESTIONS,
+  buildChatbotLeadMailtoUrl,
+  buildChatbotLeadWhatsAppUrl,
   buildChatbotWhatsAppUrl,
 } from '@/data/chatbot';
 import { CONTACT_DETAILS } from '@/data/contact-content';
 import { useIsHydrated } from '@/lib/use-is-hydrated';
-import { useChatbotStore } from '@/store';
+import { useChatbotStore, useUIStore } from '@/store';
 import { ChatbotMascot } from '@/components/common/chatbot-mascot';
 import {
   ArrowUpRight,
+  CheckCircle2,
   ChevronRight,
+  Mail,
   MessageCircle,
   Phone,
   RotateCcw,
   Send,
   ShieldCheck,
   Sparkles,
+  User,
   X,
   Zap,
 } from 'lucide-react';
@@ -27,38 +33,82 @@ import {
 /** Floating bottom-right guided Q&A assistant backed by `src/data/chatbot.ts` and persisted in `localStorage`. */
 export function ChatbotWidget() {
   const isHydrated = useIsHydrated();
+  const { showToast } = useUIStore();
   const {
     isOpen,
     currentNodeId,
     messages,
     selectedNotes,
+    questionCount,
+    leadSubmitted,
     toggleOpen,
     setOpen,
     selectOption,
     sendUserText,
+    markLeadSubmitted,
     resetChat,
   } = useChatbotStore();
 
   const [inputText, setInputText] = useState('');
+  const [leadName, setLeadName] = useState('');
+  const [leadEmail, setLeadEmail] = useState('');
+  const [leadPhone, setLeadPhone] = useState('');
+  const [requirementDraft, setRequirementDraft] = useState<string | null>(null);
+  const [formError, setFormError] = useState('');
+
   const endRef = useRef<HTMLDivElement | null>(null);
 
   const activeNode =
     CHATBOT_NODES[currentNodeId] ?? CHATBOT_NODES[INITIAL_CHATBOT_NODE_ID];
+  const hasReachedLimit = questionCount >= MAX_CHATBOT_QUESTIONS;
+  const requirementValue = requirementDraft ?? selectedNotes.join(' • ');
 
   useEffect(() => {
     if (isOpen) {
       endRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [isOpen, messages.length]);
+  }, [isOpen, messages.length, hasReachedLimit, leadSubmitted]);
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!inputText.trim()) return;
+    if (!inputText.trim() || hasReachedLimit) return;
     sendUserText(inputText);
     setInputText('');
   };
 
+  const handleRestartChat = () => {
+    resetChat();
+    setInputText('');
+    setLeadName('');
+    setLeadEmail('');
+    setLeadPhone('');
+    setRequirementDraft(null);
+    setFormError('');
+  };
+
+  const handleLeadSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!leadName.trim() || !leadEmail.trim() || !requirementValue.trim()) {
+      setFormError('Please enter your name, email, and part requirement.');
+      return;
+    }
+
+    setFormError('');
+    const mailtoUrl = buildChatbotLeadMailtoUrl({
+      name: leadName,
+      email: leadEmail,
+      phone: leadPhone,
+      requirement: requirementValue,
+      selectedNotes,
+    });
+
+    window.location.href = mailtoUrl;
+    markLeadSubmitted(leadName.trim());
+    showToast('Inquiry prepared — opening your email client.', 'success');
+  };
+
   const showOpenDialog = isHydrated && isOpen;
+  const remainingQuestions = Math.max(0, MAX_CHATBOT_QUESTIONS - questionCount);
 
   return (
     <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2.5">
@@ -67,7 +117,7 @@ export function ChatbotWidget() {
         <div
           role="dialog"
           aria-label="OEMeasy.com Quick Assistant"
-          className="w-[calc(100vw-2rem)] sm:w-[392px] max-h-[76vh] bg-white rounded-3xl border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.32)] flex flex-col overflow-hidden animate-modal-pop"
+          className="w-[calc(100vw-2rem)] sm:w-[392px] max-h-[80vh] bg-white rounded-3xl border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(15,23,42,0.32)] flex flex-col overflow-hidden animate-modal-pop"
         >
           {/* Architectural Dark-Navy + Blue Header */}
           <div className="relative overflow-hidden bg-gradient-to-r from-slate-950 via-blue-950 to-ebayBlue text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
@@ -98,7 +148,11 @@ export function ChatbotWidget() {
                   </span>
                 </div>
                 <p className="text-[11px] text-blue-100/90 truncate mt-0.5">
-                  Select an option or enter MPN
+                  {hasReachedLimit
+                    ? leadSubmitted
+                      ? 'Inquiry ready for sourcing desk'
+                      : 'Complete quick inquiry form below'
+                    : `Select option or type MPN (${remainingQuestions} left)`}
                 </p>
               </div>
             </div>
@@ -106,7 +160,7 @@ export function ChatbotWidget() {
             <div className="relative z-10 flex items-center gap-1 shrink-0">
               <button
                 type="button"
-                onClick={resetChat}
+                onClick={handleRestartChat}
                 title="Restart chat"
                 aria-label="Restart chat"
                 className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-blue-100 hover:text-white transition-colors cursor-pointer"
@@ -143,7 +197,7 @@ export function ChatbotWidget() {
             </span>
           </div>
 
-          {/* Persisted Transcript + Interactive Option Chips */}
+          {/* Persisted Transcript + Guided Options / Lead-Capture Form */}
           <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-3.5 bg-gradient-to-b from-slate-50/90 to-white">
             {messages.map((msg) => (
               <div
@@ -170,94 +224,252 @@ export function ChatbotWidget() {
               </div>
             ))}
 
-            {/* Clickable Question Options from src/data/chatbot.ts */}
-            <div className="pt-1 pl-9 flex flex-wrap gap-1.5">
-              {activeNode.options.map((opt) => {
-                if (opt.kind === 'whatsapp') {
+            {/* Stage 1: Guided Question Chips (shown until question limit is reached) */}
+            {!hasReachedLimit && (
+              <div className="pt-1 pl-9 flex flex-wrap gap-1.5">
+                {activeNode.options.map((opt) => {
+                  if (opt.kind === 'whatsapp') {
+                    return (
+                      <a
+                        key={opt.id}
+                        href={buildChatbotWhatsAppUrl(selectedNotes)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-95 bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{opt.label}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-85" />
+                      </a>
+                    );
+                  }
+
+                  if (opt.kind === 'phone') {
+                    return (
+                      <a
+                        key={opt.id}
+                        href={CONTACT_DETAILS.phoneHref}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-95 bg-blue-50 hover:bg-blue-100 text-ebayBlue border border-blue-200 shadow-2xs"
+                      >
+                        <Phone className="w-3.5 h-3.5 shrink-0" />
+                        <span>{opt.label}</span>
+                      </a>
+                    );
+                  }
+
+                  if (opt.kind === 'link' && opt.target) {
+                    return (
+                      <Link
+                        key={opt.id}
+                        href={opt.target}
+                        onClick={() => setOpen(false)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-95 bg-slate-900 hover:bg-slate-800 text-white shadow-sm"
+                      >
+                        <span>{opt.label}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-85" />
+                      </Link>
+                    );
+                  }
+
                   return (
-                    <a
+                    <button
                       key={opt.id}
-                      href={buildChatbotWhatsAppUrl(selectedNotes)}
+                      type="button"
+                      onClick={() => opt.target && selectOption(opt.label, opt.target)}
+                      className="group/chip inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer hover:-translate-y-0.5 active:scale-95 bg-white hover:bg-blue-50/90 text-slate-800 hover:text-ebayBlue border border-slate-200 hover:border-ebayBlue/50 shadow-2xs"
+                    >
+                      <span>{opt.label}</span>
+                      <ChevronRight className="w-3 h-3 text-slate-400 group-hover/chip:text-ebayBlue group-hover/chip:translate-x-0.5 transition-all" />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Stage 2: Generated Inline Lead-Capture Form at Question Limit */}
+            {hasReachedLimit && !leadSubmitted && (
+              <div className="pl-9 pt-1">
+                <form
+                  onSubmit={handleLeadSubmit}
+                  className="bg-white rounded-2xl border border-blue-200/90 shadow-md p-3.5 space-y-2.5"
+                >
+                  <div className="flex items-center justify-between pb-1.5 border-b border-slate-100">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-ebayBlue">
+                      Quick Sourcing Inquiry
+                    </span>
+                    <span className="text-[10px] font-semibold text-emerald-700">
+                      2–4h Reply
+                    </span>
+                  </div>
+
+                  {formError && (
+                    <p className="text-[11px] font-semibold text-red-600 bg-red-50 border border-red-200 rounded-lg px-2.5 py-1.5">
+                      {formError}
+                    </p>
+                  )}
+
+                  <div className="relative">
+                    <User className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="text"
+                      required
+                      value={leadName}
+                      onChange={(e) => setLeadName(e.target.value)}
+                      placeholder="Full Name *"
+                      className="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-ebayBlue rounded-xl pl-8 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 outline-none transition"
+                    />
+                  </div>
+
+                  <div className="relative">
+                    <Mail className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="email"
+                      required
+                      value={leadEmail}
+                      onChange={(e) => setLeadEmail(e.target.value)}
+                      placeholder="Work Email *"
+                      className="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-ebayBlue rounded-xl pl-8 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 outline-none transition"
+                    />
+                  </div>
+
+                  <div className="relative">
+                    <Phone className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      type="tel"
+                      value={leadPhone}
+                      onChange={(e) => setLeadPhone(e.target.value)}
+                      placeholder="Phone / WhatsApp (Optional)"
+                      className="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-ebayBlue rounded-xl pl-8 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 outline-none transition"
+                    />
+                  </div>
+
+                  <textarea
+                    rows={2}
+                    required
+                    value={requirementValue}
+                    onChange={(e) => setRequirementDraft(e.target.value)}
+                    placeholder="Part No. (MPN), quantity & notes *"
+                    className="w-full bg-slate-50 focus:bg-white border border-slate-200 focus:border-ebayBlue rounded-xl px-3 py-2 text-xs text-slate-900 placeholder-slate-400 outline-none transition resize-none"
+                  />
+
+                  <div className="flex flex-col sm:flex-row gap-2 pt-0.5">
+                    <button
+                      type="submit"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-ebayBlue to-blue-600 hover:from-ebayBlueHover hover:to-ebayBlue text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-xs transition cursor-pointer active:scale-95"
+                    >
+                      <Send className="w-3.5 h-3.5" />
+                      <span>Submit Inquiry</span>
+                    </button>
+
+                    <a
+                      href={buildChatbotLeadWhatsAppUrl({
+                        name: leadName,
+                        email: leadEmail,
+                        phone: leadPhone,
+                        requirement: requirementValue,
+                        selectedNotes,
+                      })}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-95 bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm"
+                      className="inline-flex items-center justify-center gap-1.5 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs py-2.5 px-3 rounded-xl shadow-xs transition"
                     >
-                      <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-                      <span>{opt.label}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-85" />
+                      <MessageCircle className="w-3.5 h-3.5" />
+                      <span>WhatsApp</span>
                     </a>
-                  );
-                }
+                  </div>
+                </form>
+              </div>
+            )}
 
-                if (opt.kind === 'phone') {
-                  return (
-                    <a
-                      key={opt.id}
-                      href={CONTACT_DETAILS.phoneHref}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-95 bg-blue-50 hover:bg-blue-100 text-ebayBlue border border-blue-200 shadow-2xs"
-                    >
-                      <Phone className="w-3.5 h-3.5 shrink-0" />
-                      <span>{opt.label}</span>
-                    </a>
-                  );
-                }
+            {/* Stage 3: Post-Submit Confirmation Card */}
+            {hasReachedLimit && leadSubmitted && (
+              <div className="pl-9 pt-1 space-y-2.5">
+                <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  <div className="text-xs text-emerald-950 leading-relaxed">
+                    <p className="font-bold">Inquiry Ready</p>
+                    <p className="text-[11px] text-emerald-800 mt-0.5">
+                      Our sourcing team replies to {CONTACT_DETAILS.primaryEmail}{' '}
+                      inquiries within 2–4 business hours.
+                    </p>
+                  </div>
+                </div>
 
-                if (opt.kind === 'link' && opt.target) {
-                  return (
-                    <Link
-                      key={opt.id}
-                      href={opt.target}
-                      onClick={() => setOpen(false)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all hover:-translate-y-0.5 active:scale-95 bg-slate-900 hover:bg-slate-800 text-white shadow-sm"
-                    >
-                      <span>{opt.label}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-85" />
-                    </Link>
-                  );
-                }
-
-                return (
+                <div className="flex flex-wrap gap-2">
                   <button
-                    key={opt.id}
                     type="button"
-                    onClick={() => opt.target && selectOption(opt.label, opt.target)}
-                    className="group/chip inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer hover:-translate-y-0.5 active:scale-95 bg-white hover:bg-blue-50/90 text-slate-800 hover:text-ebayBlue border border-slate-200 hover:border-ebayBlue/50 shadow-2xs"
+                    onClick={handleRestartChat}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 shadow-2xs transition cursor-pointer"
                   >
-                    <span>{opt.label}</span>
-                    <ChevronRight className="w-3 h-3 text-slate-400 group-hover/chip:text-ebayBlue group-hover/chip:translate-x-0.5 transition-all" />
+                    <RotateCcw className="w-3.5 h-3.5 text-ebayBlue" />
+                    <span>Start New Chat</span>
                   </button>
-                );
-              })}
-            </div>
+                  <a
+                    href={buildChatbotLeadWhatsAppUrl({
+                      name: leadName,
+                      email: leadEmail,
+                      phone: leadPhone,
+                      requirement: requirementValue,
+                      selectedNotes,
+                    })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#16A34A] hover:bg-[#15803D] text-white shadow-xs transition"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>Chat on WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            )}
 
             <div ref={endRef} />
           </div>
 
-          {/* Optional MPN / Short Question Input */}
+          {/* Bottom MPN / Question Bar (hidden once limit generates the inquiry form) */}
           <div className="bg-white border-t border-slate-200/80 px-3 pt-2.5 pb-2 shrink-0">
-            <form
-              onSubmit={handleFormSubmit}
-              className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl p-1.5 pl-3.5 focus-within:bg-white focus-within:border-ebayBlue focus-within:ring-2 focus-within:ring-ebayBlue/15 transition-all"
-            >
-              <input
-                type="text"
-                value={inputText}
-                onChange={(e) => setInputText(e.target.value)}
-                placeholder="Type part no. (MPN) or question..."
-                className="flex-1 text-xs sm:text-sm bg-transparent text-slate-900 placeholder-slate-400 outline-none"
-              />
-              <button
-                type="submit"
-                aria-label="Send message"
-                className="w-8 h-8 rounded-xl bg-gradient-to-r from-ebayBlue to-blue-600 hover:from-ebayBlueHover hover:to-ebayBlue text-white flex items-center justify-center shrink-0 transition-all shadow-xs cursor-pointer disabled:opacity-45 active:scale-95"
-                disabled={!inputText.trim()}
-              >
-                <Send className="w-3.5 h-3.5" />
-              </button>
-            </form>
-            <p className="text-[10px] text-center text-slate-400 mt-1.5 font-medium">
-              OEMeasy Sourcing Desk • Instant guided MPN help
-            </p>
+            {!hasReachedLimit ? (
+              <>
+                <form
+                  onSubmit={handleFormSubmit}
+                  className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl p-1.5 pl-3.5 focus-within:bg-white focus-within:border-ebayBlue focus-within:ring-2 focus-within:ring-ebayBlue/15 transition-all"
+                >
+                  <input
+                    type="text"
+                    value={inputText}
+                    onChange={(e) => setInputText(e.target.value)}
+                    placeholder="Type part no. (MPN) or question..."
+                    className="flex-1 text-xs sm:text-sm bg-transparent text-slate-900 placeholder-slate-400 outline-none"
+                  />
+                  <button
+                    type="submit"
+                    aria-label="Send message"
+                    className="w-8 h-8 rounded-xl bg-gradient-to-r from-ebayBlue to-blue-600 hover:from-ebayBlueHover hover:to-ebayBlue text-white flex items-center justify-center shrink-0 transition-all shadow-xs cursor-pointer disabled:opacity-45 active:scale-95"
+                    disabled={!inputText.trim()}
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                  </button>
+                </form>
+                <p className="text-[10px] text-center text-slate-400 mt-1.5 font-medium">
+                  Question {questionCount + 1} of {MAX_CHATBOT_QUESTIONS} • Quick inquiry form unlocks at the end
+                </p>
+              </>
+            ) : (
+              <div className="flex items-center justify-between text-[11px] text-slate-500 py-1 px-1">
+                <span>
+                  {leadSubmitted
+                    ? 'Inquiry submitted via assistant'
+                    : 'Complete the form above to get pricing'}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleRestartChat}
+                  className="font-bold text-ebayBlue hover:underline cursor-pointer"
+                >
+                  Restart Chat
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}

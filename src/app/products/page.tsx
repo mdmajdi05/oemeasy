@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/common/json-ld';
 import { CategoriesDirectory } from '@/features/categories/components/categories-directory';
-import { INITIAL_PRODUCTS } from '@/data/mock-products';
 import {
   buildBreadcrumbSchema,
   buildPageMetadata,
-  buildProductItemListSchema,
 } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
@@ -29,12 +27,6 @@ export default function ProductsPage() {
           { name: 'Home', path: '/' },
           { name: 'Products', path: '/products' },
         ])}
-      />
-      <JsonLd
-        data={buildProductItemListSchema(
-          INITIAL_PRODUCTS,
-          'All Industrial OEM Hardware Listings'
-        )}
       />
       <CategoriesDirectory />
     </>

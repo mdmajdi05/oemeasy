@@ -26,7 +26,7 @@ export function ContactHeader() {
       </div>
 
       {/* ==================== DARK ARCHITECTURAL CONTACT HEADER ==================== */}
-      <section className="max-w-[1560px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
+      <section className="max-w-[1320px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2">
         <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white py-12 sm:py-16 px-6 sm:px-12 shadow-2xl border border-blue-900/40 text-center">
           {/* Subtle Architectural Dot Grid */}
           <div

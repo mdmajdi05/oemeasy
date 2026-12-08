@@ -27,11 +27,11 @@ export default function ContactPage() {
       {/* Architectural Contact Header */}
       <ContactHeader />
 
-      {/* Main 2-Column Contact Layout */} 
-      <main className="max-w-[1560px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Main 2-Column Contact Layout */}
+      <main className="max-w-[1320px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left: Send Us Your Inquiry Form */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 lg:sticky lg:top-28">
             <ContactInquiryForm
               inquiryType={inquiryType}
               onInquiryTypeChange={setInquiryType}

@@ -4,10 +4,13 @@ import { JsonLd } from "@/components/common/json-ld";
 import { ChatbotWidget } from "@/components/common/chatbot-widget";
 import {
   SITE_CONFIG,
+  absoluteUrl,
   buildOrganizationSchema,
   buildWebSiteSchema,
 } from "@/lib/seo";
 import "./globals.css";
+
+const defaultOgImageUrl = absoluteUrl(SITE_CONFIG.defaultOgImage);
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.baseUrl),
@@ -38,11 +41,20 @@ export const metadata: Metadata = {
     siteName: SITE_CONFIG.name,
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: defaultOgImageUrl,
+        width: 1264,
+        height: 848,
+        alt: "OEMeasy.com Industrial Electrical, Automation & Test Equipment Marketplace",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "OEMeasy.com | Verified Industrial OEM Marketplace",
     description: SITE_CONFIG.description,
+    images: [defaultOgImageUrl],
   },
   verification: {
     google: "1UGdppCMnIeCKqlVtHkII6pGtQi5waI9nIETx2v_0L0",

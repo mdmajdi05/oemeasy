@@ -134,9 +134,9 @@ export function ProductDetailModal() {
                     {product.condition}
                   </span>
                 </div>
-                <h1 className="text-lg sm:text-xl font-extrabold text-gray-900 leading-snug">
+                <h2 className="text-lg sm:text-xl font-extrabold text-gray-900 leading-snug">
                   {product.title}
-                </h1>
+                </h2>
               </div>
 
               {/* Buying / Bidding Controls */}

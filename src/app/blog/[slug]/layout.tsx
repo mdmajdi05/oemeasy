@@ -21,6 +21,7 @@ export async function generateMetadata({
       description: 'Requested technical guide could not be found.',
       path: `/blog/${slug}`,
       type: 'article',
+      noIndex: true,
     });
   }
 

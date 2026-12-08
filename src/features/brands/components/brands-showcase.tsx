@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { OEM_BRANDS } from '@/data/brands-content';
 import { useProductStore } from '@/store';
@@ -69,67 +70,65 @@ export function BrandsShowcase() {
 
       {/* ==================== INFINITE MOTION TRACK ==================== */}
       <div className="relative w-full group">
-        <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-6 sm:w-20 lg:w-28 bg-gradient-to-r from-white via-white/80 to-transparent z-10" />
-        <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 sm:w-20 lg:w-28 bg-gradient-to-l from-white via-white/80 to-transparent z-10" />
-
         <div className="brand-track py-2 px-3 sm:px-4 gap-3.5 sm:gap-5">
           {marqueeList.map((brand, idx) => {
             const count = brandCountMap[brand.name] || 0;
             return (
               <div
                 key={`${brand.slug}-${idx}`}
-                className="w-[272px] sm:w-[340px] shrink-0 bg-white rounded-2xl border border-gray-200/90 hover:border-ebayBlue p-4 sm:p-5 shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group/card relative overflow-hidden text-left"
+                className="w-[272px] sm:w-[340px] shrink-0 bg-white rounded-2xl border border-gray-200/90 hover:border-ebayBlue shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between group/card relative overflow-hidden text-left"
               >
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-ebayBlue to-blue-500 opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" />
-
                 <div>
-                  <div className="flex items-center justify-between mb-2.5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl select-none" title={brand.country}>
-                        {brand.flag}
-                      </span>
-                      <span className="text-xs font-semibold text-gray-500">
-                        {brand.country}
-                      </span>
-                    </div>
-
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-gray-700 border border-gray-200/80">
+                  <Link
+                    href={`/brands/${brand.slug}`}
+                    className="relative block h-32 sm:h-40 w-full bg-slate-50/75 overflow-hidden border-b border-gray-100"
+                  >
+                    <Image
+                      src={brand.image}
+                      alt={`${brand.name} official logo`}
+                      width={800}
+                      height={400}
+                      className="w-full h-full object-contain object-center"
+                    />
+                    <span className="absolute top-1.5 right-2 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white text-slate-700 border border-gray-200/90 shadow-2xs leading-tight">
                       {brand.badge}
                     </span>
-                  </div>
-
-                  <Link href={`/brands/${brand.slug}`} className="inline-block">
-                    <h3 className="text-lg sm:text-xl font-black text-gray-900 group-hover/card:text-ebayBlue transition-colors tracking-tight">
-                      {brand.name}
-                    </h3>
                   </Link>
 
-                  <span className="block text-xs font-semibold text-blue-600/90 mb-2">
-                    {brand.category}
-                  </span>
+                  <div className="p-4 pb-0">
+                    <Link href={`/brands/${brand.slug}`} className="inline-block">
+                      <h3 className="text-base sm:text-lg font-black text-gray-900 group-hover/card:text-ebayBlue transition-colors tracking-tight leading-snug">
+                        {brand.name}
+                      </h3>
+                    </Link>
 
-                  <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed mb-3.5">
-                    {brand.description}
-                  </p>
-
-                  <div className="pt-2.5 border-t border-gray-100">
-                    <span className="block text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-1.5">
-                      Verified MPNs
+                    <span className="block text-[11px] font-semibold text-blue-600/90 mb-1.5">
+                      {brand.category}
                     </span>
-                    <div className="flex flex-wrap gap-1">
-                      {brand.popularParts.slice(0, 3).map((mpn) => (
-                        <span
-                          key={mpn}
-                          className="font-mono text-[10px] font-bold bg-slate-50 text-gray-700 border border-gray-200 px-2 py-0.5 rounded-md"
-                        >
-                          {mpn}
-                        </span>
-                      ))}
+
+                    <p className="text-xs text-gray-600 line-clamp-2 leading-relaxed mb-3">
+                      {brand.description}
+                    </p>
+
+                    <div className="pt-2.5 border-t border-gray-100">
+                      <span className="block text-[10px] uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+                        Verified MPNs
+                      </span>
+                      <div className="flex flex-wrap gap-1">
+                        {brand.popularParts.slice(0, 3).map((mpn) => (
+                          <span
+                            key={mpn}
+                            className="font-mono text-[10px] font-bold bg-slate-50 text-gray-700 border border-gray-200 px-1.5 py-0.5 rounded-md"
+                          >
+                            {mpn}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between">
+                <div className="px-4 py-3 mt-3 border-t border-gray-100 flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                     <span className="text-xs font-bold text-gray-800">

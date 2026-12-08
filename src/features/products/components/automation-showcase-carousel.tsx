@@ -58,10 +58,10 @@ export function AutomationShowcaseCarousel() {
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 640) {
-        setCardWidth(Math.max(264, Math.min(340, window.innerWidth - 40)));
+        setCardWidth(Math.max(296, Math.min(460, window.innerWidth - 28)));
         setCardGap(14);
       } else if (window.innerWidth < 1024) {
-        setCardWidth(420);
+        setCardWidth(460);
         setCardGap(22);
       } else {
         setCardWidth(520);
@@ -264,7 +264,7 @@ export function AutomationShowcaseCarousel() {
                       setCurrentIndex(idx);
                     }
                   }}
-                  className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl sm:rounded-[32px] cursor-pointer select-none min-h-[280px] sm:h-[320px] ${
+                  className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl sm:rounded-[32px] cursor-pointer select-none min-h-[340px] sm:min-h-[320px] sm:h-[320px] ${
                     isCenter
                       ? 'bg-white border-2 border-ebayBlue shadow-2xl ring-4 ring-blue-50/70'
                       : 'bg-white/95 border border-gray-200 shadow-md hover:border-gray-400'
@@ -304,14 +304,14 @@ export function AutomationShowcaseCarousel() {
                     </button>
                   </div>
 
-                  {/* Body: Split Text & Illustration */}
-                  <div className="relative z-10 px-3.5 sm:px-5 flex-1 flex items-center justify-between gap-2.5 sm:gap-4 my-1">
+                  {/* Body: Stacked on Mobile (Larger Visual), Split Row on Desktop */}
+                  <div className="relative z-10 px-4 sm:px-5 flex-1 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 my-1.5">
                     <div className="flex-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] text-gray-500 mb-1">
-                        <span className="font-mono font-bold text-gray-700 bg-gray-100 px-1.5 py-0.5 rounded border border-gray-200 text-[10px]">
+                      <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] text-gray-500 mb-1.5">
+                        <span className="font-mono font-bold text-gray-700 bg-gray-100 px-2 py-0.5 rounded border border-gray-200 text-[10px]">
                           {product.mpn}
                         </span>
-                        <span className="text-emerald-700 font-semibold text-[10px] flex items-center gap-1 truncate">
+                        <span className="text-emerald-700 font-semibold text-[11px] flex items-center gap-1 truncate">
                           <CheckCircle2 className="w-3 h-3 inline text-emerald-600 shrink-0" />
                           {product.condition}
                         </span>
@@ -319,7 +319,7 @@ export function AutomationShowcaseCarousel() {
 
                       <h3
                         className={`font-black text-gray-900 group-hover:text-ebayBlue transition line-clamp-2 tracking-tight leading-snug ${
-                          isCenter ? 'text-sm sm:text-lg' : 'text-sm sm:text-base'
+                          isCenter ? 'text-base sm:text-lg' : 'text-sm sm:text-base'
                         }`}
                       >
                         {product.title}
@@ -345,7 +345,7 @@ export function AutomationShowcaseCarousel() {
                       )}
                     </div>
 
-                    <div className="relative w-22 sm:w-36 lg:w-40 h-20 sm:h-28 flex items-center justify-center shrink-0 bg-surface/80 rounded-2xl border border-gray-100 p-2">
+                    <div className="relative w-full sm:w-36 lg:w-40 h-28 sm:h-28 flex items-center justify-center shrink-0 bg-surface/80 rounded-2xl border border-gray-100 p-2.5">
                       <ProductIllustration
                         type={product.svgType}
                         category={product.category}
@@ -412,13 +412,13 @@ export function AutomationShowcaseCarousel() {
         </div>
 
         {/* ==================== 6. BOTTOM EXPLORE BUTTON ==================== */}
-        <div className="mt-8 text-center">
+        <div className="mt-8 flex justify-center px-2">
           <Link
             href="/category/industrial-automation-motion-control"
-            className="inline-flex items-center gap-2 bg-transparent border-2 border-ebayBlue text-ebayBlue hover:bg-ebayBlue hover:text-white font-bold text-xs sm:text-sm px-7 py-3 rounded-full transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-ebayBlue text-ebayBlue hover:bg-ebayBlue hover:text-white font-bold text-[11px] sm:text-sm px-4 sm:px-7 py-2.5 sm:py-3 rounded-full transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
           >
             <span>Explore Industrial Automation &amp; Motion</span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 shrink-0" />
           </Link>
         </div>
       </div>

@@ -5,8 +5,11 @@ import { INITIAL_PRODUCTS } from '@/data/mock-products';
 import { productHref } from '@/lib/product-routes';
 import { absoluteUrl } from '@/lib/seo';
 
+// Update this date when catalog inventory, categories, or core pages change.
+const CATALOG_LAST_MODIFIED = new Date('2026-12-08T00:00:00.000Z');
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  const now = CATALOG_LAST_MODIFIED;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

@@ -4,6 +4,7 @@ import type { FaqItem } from '@/data/home-content';
 export interface BrandCatalogItem {
   name: string;
   slug: string;
+  image: string;
   category: string;
   categorySlug: CanonicalCategorySlug;
   country: string;
@@ -25,6 +26,7 @@ export const OEM_BRANDS: BrandCatalogItem[] = [
   {
     name: 'Siemens',
     slug: 'siemens',
+    image: '/images/brands/siemens.webp',
     category: 'Automation & Electrical',
     categorySlug: 'industrial-automation-motion-control',
     country: 'Germany',
@@ -37,6 +39,7 @@ export const OEM_BRANDS: BrandCatalogItem[] = [
   {
     name: 'Allen-Bradley',
     slug: 'allen-bradley',
+    image: '/images/brands/allen-bradley.webp',
     category: 'Industrial Automation',
     categorySlug: 'industrial-automation-motion-control',
     country: 'United States',
@@ -49,6 +52,7 @@ export const OEM_BRANDS: BrandCatalogItem[] = [
   {
     name: 'Fluke',
     slug: 'fluke',
+    image: '/images/brands/fluke.webp',
     category: 'Test & Measurement',
     categorySlug: 'test-and-measurement',
     country: 'United States',
@@ -61,6 +65,7 @@ export const OEM_BRANDS: BrandCatalogItem[] = [
   {
     name: 'Schneider Electric',
     slug: 'schneider-electric',
+    image: '/images/brands/schneider-electric.webp',
     category: 'Electrical Supplies',
     categorySlug: 'electrical-equipment',
     country: 'France',
@@ -73,6 +78,7 @@ export const OEM_BRANDS: BrandCatalogItem[] = [
   {
     name: 'ABB',
     slug: 'abb',
+    image: '/images/brands/abb.webp',
     category: 'Electrical & Automation',
     categorySlug: 'electrical-equipment',
     country: 'Switzerland',
@@ -85,6 +91,7 @@ export const OEM_BRANDS: BrandCatalogItem[] = [
   {
     name: 'Omron',
     slug: 'omron',
+    image: '/images/brands/omron.webp',
     category: 'Sensors & Automation',
     categorySlug: 'industrial-automation-motion-control',
     country: 'Japan',
@@ -97,6 +104,7 @@ export const OEM_BRANDS: BrandCatalogItem[] = [
   {
     name: 'Keysight',
     slug: 'keysight',
+    image: '/images/brands/keysight.webp',
     category: 'Test & Measurement',
     categorySlug: 'test-and-measurement',
     country: 'United States',
@@ -109,6 +117,7 @@ export const OEM_BRANDS: BrandCatalogItem[] = [
   {
     name: 'Mitsubishi',
     slug: 'mitsubishi',
+    image: '/images/brands/mitsubishi.webp',
     category: 'Motion & Servos',
     categorySlug: 'industrial-automation-motion-control',
     country: 'Japan',
@@ -121,6 +130,7 @@ export const OEM_BRANDS: BrandCatalogItem[] = [
   {
     name: 'Delta',
     slug: 'delta',
+    image: '/images/brands/delta.webp',
     category: 'Micro PLCs & Drives',
     categorySlug: 'industrial-automation-motion-control',
     country: 'Taiwan',
@@ -133,6 +143,7 @@ export const OEM_BRANDS: BrandCatalogItem[] = [
   {
     name: 'Yaskawa',
     slug: 'yaskawa',
+    image: '/images/brands/yaskawa.webp',
     category: 'Heavy-Duty Drives',
     categorySlug: 'industrial-automation-motion-control',
     country: 'Japan',
@@ -145,6 +156,7 @@ export const OEM_BRANDS: BrandCatalogItem[] = [
   {
     name: 'FLIR',
     slug: 'flir',
+    image: '/images/brands/flir.webp',
     category: 'Thermal Imaging',
     categorySlug: 'test-and-measurement',
     country: 'United States',
@@ -157,6 +169,7 @@ export const OEM_BRANDS: BrandCatalogItem[] = [
   {
     name: 'Eaton',
     slug: 'eaton',
+    image: '/images/brands/eaton.webp',
     category: 'Circuit Protection',
     categorySlug: 'electrical-equipment',
     country: 'United States',
@@ -169,6 +182,7 @@ export const OEM_BRANDS: BrandCatalogItem[] = [
   {
     name: 'Phoenix Contact',
     slug: 'phoenix-contact',
+    image: '/images/brands/phoenix-contact.webp',
     category: 'DIN-Rail Power & I/O',
     categorySlug: 'electrical-equipment',
     country: 'Germany',
@@ -181,6 +195,7 @@ export const OEM_BRANDS: BrandCatalogItem[] = [
   {
     name: 'Mean Well',
     slug: 'mean-well',
+    image: '/images/brands/mean-well.webp',
     category: 'Industrial SMPS',
     categorySlug: 'electrical-equipment',
     country: 'Taiwan',

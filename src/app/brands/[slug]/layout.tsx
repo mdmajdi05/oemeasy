@@ -1,12 +1,10 @@
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/common/json-ld';
 import { buildBrandFaqs, getBrandBySlug } from '@/data/brands-content';
-import { INITIAL_PRODUCTS } from '@/data/mock-products';
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,
   buildPageMetadata,
-  buildProductItemListSchema,
 } from '@/lib/seo';
 
 export async function generateMetadata({
@@ -23,6 +21,7 @@ export async function generateMetadata({
       description:
         'Browse verified industrial OEM spare parts, automation hardware, and test instruments on OEMeasy.com.',
       path: `/brands/${slug.toLowerCase()}`,
+      noIndex: true,
     });
   }
 
@@ -30,6 +29,7 @@ export async function generateMetadata({
     title: `${brand.name} Industrial Spares & Automation Equipment`,
     description: `${brand.description} Source genuine ${brand.name} parts (${brand.popularParts.join(', ')}) with serial inspection and express global dispatch.`,
     path: `/brands/${brand.slug}`,
+    image: brand.image,
     keywords: [
       `${brand.name} spares`,
       `${brand.name} industrial parts`,
@@ -52,10 +52,6 @@ export default async function BrandSlugLayout({
     return <>{children}</>;
   }
 
-  const brandProducts = INITIAL_PRODUCTS.filter(
-    (p) => p.brand.toLowerCase() === brand.name.toLowerCase()
-  );
-
   return (
     <>
       <JsonLd
@@ -64,12 +60,6 @@ export default async function BrandSlugLayout({
           { name: 'OEM Brands', path: '/brands' },
           { name: brand.name, path: `/brands/${brand.slug}` },
         ])}
-      />
-      <JsonLd
-        data={buildProductItemListSchema(
-          brandProducts,
-          `${brand.name} Verified Industrial OEM Inventory`
-        )}
       />
       <JsonLd data={buildFaqSchema(buildBrandFaqs(brand))} />
       {children}

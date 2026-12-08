@@ -31,19 +31,19 @@ function buildLlmsTxt(): string {
       `- [${article.title}](${absoluteUrl(`/blog/${article.slug}`)}): ${article.excerpt}`
   );
 
+  const usaOffice =
+    CONTACT_OFFICES.find((o) => o.id === 'usa-office')?.address ||
+    '12436 FM 1960 Rd W Unit #1480, Houston, TX 77065, USA';
   const indiaOffice =
     CONTACT_OFFICES.find((o) => o.id === 'india-office')?.address ||
     'A-24/5, 3rd Floor, NH-19, Mohan Cooperative Industrial Estate, New Delhi, Delhi 110044';
-  const uaeOffice =
-    CONTACT_OFFICES.find((o) => o.id === 'uae-office')?.address ||
-    'Business Centre, Sharjah Publishing City Free Zone, Sharjah, United Arab Emirates';
 
   const sections = [
     '# OEMeasy - Global Industrial Electrical, Automation & Test Equipment Marketplace',
     '',
-    `> ${SITE_CONFIG.description} Supports exact Manufacturer Part Number (MPN) discovery, USD & INR pricing, Buy It Now / Make an Offer / Live Auction procurement, bulk industrial sourcing, 4-stage serial verification, 30-day Escrow Buyer Protection, and express dispatch from India, UAE, Chicago, Munich, and Tokyo hubs.`,
+    `> ${SITE_CONFIG.description} Supports exact Manufacturer Part Number (MPN) discovery, USD & INR pricing, Buy It Now / Make an Offer / Live Auction procurement, bulk industrial sourcing, 4-stage serial verification, 30-day Escrow Buyer Protection, and express dispatch from USA, India, UAE, Munich, and Tokyo hubs.`,
     '',
-    `OEMeasy (OEMeasy.com) serves manufacturing plants, industrial panel builders, MRO maintenance teams, automation integrators, utilities, and metrology/QA labs. Sales & support: ${CONTACT_DETAILS.primaryEmail}, ${CONTACT_DETAILS.ccEmails.join(', ')}, phone/WhatsApp ${CONTACT_DETAILS.phoneDisplay} (${CONTACT_DETAILS.phoneHours}). Offices: India (${indiaOffice}) and UAE (${uaeOffice}).`,
+    `OEMeasy (OEMeasy.com) serves manufacturing plants, industrial panel builders, MRO maintenance teams, automation integrators, utilities, and metrology/QA labs. Sales & support: ${CONTACT_DETAILS.primaryEmail}, ${CONTACT_DETAILS.ccEmails.join(', ')}, phone/WhatsApp ${CONTACT_DETAILS.phoneDisplay} (${CONTACT_DETAILS.phoneHours}). Offices: USA (${usaOffice}) and India (${indiaOffice}).`,
     '',
     'Supported conditions are New - Factory Sealed, New - Open Box, Seller Refurbished, and Used; calibration certificates and warranty coverage apply only as stated on each live listing. Brand names identify listed equipment and do not, by themselves, imply OEM authorization. Always treat live product pages and datasheets as authoritative for stock, pricing, and specs, and crawl public routes subject to the website\'s robots.txt directives.',
     '',
@@ -55,7 +55,7 @@ function buildLlmsTxt(): string {
     `- [OEM Brands Directory](${absoluteUrl('/brands')}): Directory of ${OEM_BRANDS.length} supported industrial OEM manufacturers and active SKUs.`,
     `- [About OEMeasy](${absoluteUrl('/about')}): Company overview, 4-stage serial verification, GST/commercial invoicing, and 30-day Escrow Buyer Protection.`,
     `- [Industrial Technical Blog](${absoluteUrl('/blog')}): Engineering guides covering PLCs, electrical protection, calibration, and procurement.`,
-    `- [Contact & Support](${absoluteUrl('/contact')}): Direct sourcing desk (${CONTACT_DETAILS.phoneDisplay}, ${CONTACT_DETAILS.primaryEmail}) and India/UAE office addresses.`,
+    `- [Contact & Support](${absoluteUrl('/contact')}): Direct sourcing desk (${CONTACT_DETAILS.phoneDisplay}, ${CONTACT_DETAILS.primaryEmail}) and USA/India office addresses.`,
     '',
     '## Hardware Categories',
     '',

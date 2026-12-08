@@ -42,6 +42,7 @@ export interface Product {
   sellerFeedback: string;
   location: string;
   svgType: SvgType;
+  image?: string;
   warranty: string;
   datasheet: string;
   specs: Record<string, string>;

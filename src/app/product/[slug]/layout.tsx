@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/common/json-ld';
-import { INITIAL_PRODUCTS } from '@/data/mock-products';
+import { INITIAL_PRODUCTS, getProductImagePath } from '@/data/mock-products';
 import { categoryHref } from '@/lib/category-routes';
 import { findProductBySlug, productHref, productToSlug } from '@/lib/product-routes';
 import {
   buildBreadcrumbSchema,
   buildPageMetadata,
-  buildProductSchema,
 } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -29,6 +28,7 @@ export async function generateMetadata({
       description:
         'Browse verified industrial OEM spares, PLCs, switchgear, and test instruments on OEMeasy.com.',
       path: `/product/${slug.toLowerCase()}`,
+      noIndex: true,
     });
   }
 
@@ -36,6 +36,7 @@ export async function generateMetadata({
     title: `${product.brand} ${product.mpn} — ${product.title}`,
     description: `${product.brand} ${product.mpn} (${product.condition}). ${product.datasheet} ${product.warranty}. Fast global dispatch from ${product.location}.`,
     path: productHref(product),
+    image: getProductImagePath(product),
     keywords: [
       product.mpn,
       `${product.brand} ${product.mpn}`,
@@ -71,7 +72,6 @@ export default async function ProductSlugLayout({
           { name: `${product.brand} ${product.mpn}`, path: canonicalPath },
         ])}
       />
-      <JsonLd data={buildProductSchema(product)} />
       {children}
     </>
   );

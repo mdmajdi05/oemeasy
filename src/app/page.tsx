@@ -16,8 +16,7 @@ import { Footer } from '@/components/common/footer';
 import { ToastContainer } from '@/components/common/toast-container';
 import { JsonLd } from '@/components/common/json-ld';
 import { FAQ_ITEMS } from '@/data/home-content';
-import { INITIAL_PRODUCTS } from '@/data/mock-products';
-import { buildFaqSchema, buildProductItemListSchema } from '@/lib/seo';
+import { buildFaqSchema } from '@/lib/seo';
 
 // Modals & Drawers
 import { ProductDetailModal } from '@/features/products/components/product-detail-modal';
@@ -32,12 +31,6 @@ export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-white text-gray-900 font-sans">
       <JsonLd data={buildFaqSchema(FAQ_ITEMS)} />
-      <JsonLd
-        data={buildProductItemListSchema(
-          INITIAL_PRODUCTS,
-          'Featured Industrial OEM Spares & Automation Equipment'
-        )}
-      />
       {/* Toast Notifications */}
       <ToastContainer />
 
