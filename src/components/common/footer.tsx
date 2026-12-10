@@ -37,7 +37,7 @@ const SOCIAL_LINKS: SocialLinkItem[] = [
   {
     id: 'facebook',
     label: 'Facebook',
-    href: 'https://www.facebook.com/oemeasy',
+    href: 'https://www.facebook.com/profile.php?id=61597069421140',
     colorClass:
       'text-[#1877F2] bg-blue-50 border-blue-200 hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2]',
     icon: (
@@ -49,7 +49,7 @@ const SOCIAL_LINKS: SocialLinkItem[] = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/company/oemeasy',
+    href: 'https://www.linkedin.com/company/oemeasy/home/?viewAsMember=true',
     colorClass:
       'text-[#0A66C2] bg-sky-50 border-sky-200 hover:bg-[#0A66C2] hover:text-white hover:border-[#0A66C2]',
     icon: (
@@ -61,7 +61,7 @@ const SOCIAL_LINKS: SocialLinkItem[] = [
   {
     id: 'instagram',
     label: 'Instagram',
-    href: 'https://www.instagram.com/oemeasy',
+    href: 'https://www.instagram.com/oemeasy/',
     colorClass:
       'text-[#E4405F] bg-rose-50 border-rose-200 hover:bg-[#E4405F] hover:text-white hover:border-[#E4405F]',
     icon: (
