@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/common/json-ld';
-import { INITIAL_PRODUCTS, getProductImagePath } from '@/data/mock-products';
+import { INITIAL_PRODUCTS, getProductImagePath } from '@/lib/products-data';
 import { categoryHref } from '@/lib/category-routes';
 import { findProductBySlug, productHref, productToSlug } from '@/lib/product-routes';
 import {

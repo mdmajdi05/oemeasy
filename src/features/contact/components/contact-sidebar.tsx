@@ -7,7 +7,7 @@ import {
   CONTACT_OFFICES,
   WHY_CHOOSE_CONTACT,
   WhyChooseContactItem,
-} from '@/data/contact-content';
+} from '@/lib/contact-data';
 import {
   Phone,
   Mail,

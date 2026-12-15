@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { BrandLogo } from '@/components/common/brand-logo';
-import { CONTACT_DETAILS } from '@/data/contact-content';
+import { CONTACT_DETAILS } from '@/lib/contact-data';
 import { useUIStore } from '@/store';
 import {
   X,

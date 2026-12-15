@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import { CONTACT_DETAILS, CONTACT_OFFICES } from '@/data/contact-content';
-import { BlogArticle } from '@/data/blog-content';
-import { FaqItem } from '@/data/home-content';
+import { CONTACT_DETAILS, CONTACT_OFFICES } from '@/lib/contact-data';
+import { BlogArticle } from '@/lib/blog-data';
+import { FaqItem } from '@/lib/home-data';
 
 const rawSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://oemeasy.com';

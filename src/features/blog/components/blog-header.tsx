@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { BLOG_CATEGORIES, BlogCategory } from '@/data/blog-content';
+import { BLOG_CATEGORIES, BlogCategory } from '@/lib/blog-data';
 import { ChevronRight, BookOpen, Search, X, ShieldCheck } from 'lucide-react';
 
 interface BlogHeaderProps {

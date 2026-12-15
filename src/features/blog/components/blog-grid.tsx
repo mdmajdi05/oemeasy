@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { BlogArticle, BlogCategory } from '@/data/blog-content';
+import { BlogArticle, BlogCategory } from '@/lib/blog-data';
 import { useInView } from '@/lib/use-in-view';
 import { ArrowUpRight, Clock, FileText } from 'lucide-react';
 

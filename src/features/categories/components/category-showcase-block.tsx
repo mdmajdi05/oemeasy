@@ -3,8 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { CategoryDivision } from '@/data/categories-content';
-import { brandToSlug, getBrandBySlug } from '@/data/brands-content';
+import { CategoryDivision } from '@/lib/categories-data';
+import { brandToSlug, getBrandBySlug } from '@/lib/brands-data';
 import { Product } from '@/types';
 import { useCurrencyStore, useFilterStore } from '@/store';
 import { ProductIllustration } from '@/components/common/product-illustration';

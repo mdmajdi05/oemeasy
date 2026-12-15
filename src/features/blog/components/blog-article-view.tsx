@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { BLOG_ARTICLES, BlogArticle } from '@/data/blog-content';
+import { BLOG_ARTICLES, BlogArticle } from '@/lib/blog-data';
 import { useProductStore, useCurrencyStore, useUIStore } from '@/store';
 import { ProductIllustration } from '@/components/common/product-illustration';
 import { productHref } from '@/lib/product-routes';

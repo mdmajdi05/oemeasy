@@ -4,7 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { MainHeader } from '@/components/common/main-header';
 import { Footer } from '@/components/common/footer';
 import { ToastContainer } from '@/components/common/toast-container';
-import { BLOG_ARTICLES, BlogCategory } from '@/data/blog-content';
+import { BLOG_ARTICLES, BlogCategory } from '@/lib/blog-data';
 import { BlogHeader } from '@/features/blog/components/blog-header';
 import { FeaturedPostCard } from '@/features/blog/components/featured-post-card';
 import { BlogGrid } from '@/features/blog/components/blog-grid';

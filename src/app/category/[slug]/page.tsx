@@ -8,7 +8,7 @@ import { FilterSidebar } from '@/features/filters/components/filter-sidebar';
 import { BrandUrlSync } from '@/features/filters/components/brand-url-sync';
 import { ProductGrid } from '@/features/products/components/product-grid';
 import { CategoryAboutFaq } from '@/features/categories/components/category-about-faq';
-import { buildCategoryFaqs, CATEGORY_DIVISIONS } from '@/data/categories-content';
+import { buildCategoryFaqs, CATEGORY_DIVISIONS } from '@/lib/categories-data';
 import { Footer } from '@/components/common/footer';
 import { ToastContainer } from '@/components/common/toast-container';
 import { useFilterStore, useProductStore, useUIStore } from '@/store';

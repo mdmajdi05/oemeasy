@@ -4,15 +4,15 @@ import React from 'react';
 import Link from 'next/link';
 import { Product } from '@/types';
 import { ProductIllustration } from '@/components/common/product-illustration';
+import { buildProductInquiryMailtoUrl } from '@/lib/contact-data';
 import { productHref } from '@/lib/product-routes';
 import { formatUsdFallback, useIsHydrated } from '@/lib/use-is-hydrated';
 import {
   useCurrencyStore,
-  useCartStore,
   useWatchlistStore,
   useUIStore,
 } from '@/store';
-import { Heart, Check } from 'lucide-react';
+import { Heart, Check, Mail } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
@@ -21,11 +21,11 @@ interface ProductCardProps {
 export function ProductCard({ product }: ProductCardProps) {
   const isHydrated = useIsHydrated();
   const { formatPrice } = useCurrencyStore();
-  const { addToCart } = useCartStore();
   const { toggleWatchlist, isWatchlisted } = useWatchlistStore();
   const { showToast } = useUIStore();
 
   const detailHref = productHref(product);
+  const emailHref = buildProductInquiryMailtoUrl(product);
   const isWatched = isHydrated ? isWatchlisted(product.id) : false;
 
   const handleWatchlistClick = (e: React.MouseEvent) => {
@@ -36,12 +36,6 @@ export function ProductCard({ product }: ProductCardProps) {
     } else {
       showToast(`Removed from watchlist.`, 'info');
     }
-  };
-
-  const handleAddToCart = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    addToCart(product, 1);
-    showToast(`Added "${product.title.slice(0, 30)}..." to cart.`, 'success');
   };
 
   const condColor = product.condition.startsWith('New')
@@ -152,13 +146,17 @@ export function ProductCard({ product }: ProductCardProps) {
             </Link>
 
             {product.buyingFormat !== 'Auction' && (
-              <button
-                type="button"
-                onClick={handleAddToCart}
-                className="bg-ebayBlue hover:bg-ebayBlueHover text-white font-semibold text-xs py-2.5 px-3.5 rounded-full transition shadow-2xs cursor-pointer whitespace-nowrap"
+              <a
+                href={emailHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`Request a quote for ${product.title}`}
+                className="inline-flex items-center justify-center gap-1.5 bg-ebayBlue hover:bg-ebayBlueHover text-white font-semibold text-xs py-2.5 px-3.5 rounded-full transition shadow-2xs cursor-pointer whitespace-nowrap"
               >
-                + Cart
-              </button>
+                <Mail className="w-3.5 h-3.5 shrink-0" />
+                <span>Request a Quote</span>
+              </a>
             )}
           </div>
         </div>

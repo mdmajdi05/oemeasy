@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import { BuyingFormat, Category, Condition, FilterState, SortOption } from '@/types';
 
 interface FilterStoreState extends FilterState {
+  page: number;
+  setPage: (page: number) => void;
   setCategory: (category: Category | 'All') => void;
   setBuyingFormat: (format: BuyingFormat | 'All') => void;
   toggleCondition: (condition: Condition) => void;
@@ -26,12 +28,15 @@ const initialFilterState: FilterState = {
 
 export const useFilterStore = create<FilterStoreState>((set) => ({
   ...initialFilterState,
-  setCategory: (category) => set({ category }),
-  setBuyingFormat: (buyingFormat) => set({ buyingFormat }),
+  page: 1,
+  setPage: (page) => set({ page: Math.max(1, page) }),
+  setCategory: (category) => set({ category, page: 1 }),
+  setBuyingFormat: (buyingFormat) => set({ buyingFormat, page: 1 }),
   toggleCondition: (condition) =>
     set((state) => {
       const exists = state.conditions.includes(condition);
       return {
+        page: 1,
         conditions: exists
           ? state.conditions.filter((c) => c !== condition)
           : [...state.conditions, condition],
@@ -41,15 +46,16 @@ export const useFilterStore = create<FilterStoreState>((set) => ({
     set((state) => {
       const exists = state.brands.includes(brand);
       return {
+        page: 1,
         brands: exists
           ? state.brands.filter((b) => b !== brand)
           : [...state.brands, brand],
       };
     }),
-  setBrands: (brands) => set({ brands }),
-  setIsDeal: (isDeal) => set({ isDeal }),
-  toggleDailyDeals: () => set((state) => ({ isDeal: !state.isDeal })),
-  setSearchQuery: (searchQuery) => set({ searchQuery }),
-  setSortBy: (sortBy) => set({ sortBy }),
-  resetFilters: () => set(initialFilterState),
+  setBrands: (brands) => set({ brands, page: 1 }),
+  setIsDeal: (isDeal) => set({ isDeal, page: 1 }),
+  toggleDailyDeals: () => set((state) => ({ isDeal: !state.isDeal, page: 1 })),
+  setSearchQuery: (searchQuery) => set({ searchQuery, page: 1 }),
+  setSortBy: (sortBy) => set({ sortBy, page: 1 }),
+  resetFilters: () => set({ ...initialFilterState, page: 1 }),
 }));

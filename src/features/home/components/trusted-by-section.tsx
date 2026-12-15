@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { TRUST_STATS, TRUSTED_SECTORS, TrustStatItem } from '@/data/home-content';
+import { TRUST_STATS, TRUSTED_SECTORS, TrustStatItem } from '@/lib/home-data';
 import { useInView } from '@/lib/use-in-view';
 import { Award, Building2 } from 'lucide-react';
 

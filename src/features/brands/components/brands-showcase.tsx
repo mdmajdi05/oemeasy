@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { OEM_BRANDS } from '@/data/brands-content';
+import { OEM_BRANDS } from '@/lib/brands-data';
 import { useProductStore } from '@/store';
 import {
   Sparkles,

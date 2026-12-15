@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { ABOUT_METRICS, GLOBAL_HUBS } from '@/data/about-content';
+import { ABOUT_METRICS, GLOBAL_HUBS } from '@/lib/about-data';
 import { useInView } from '@/lib/use-in-view';
 import { Building2, Globe2, Warehouse, Clock, CheckCircle2 } from 'lucide-react';
 

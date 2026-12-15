@@ -9,8 +9,8 @@ import {
   buildChatbotLeadMailtoUrl,
   buildChatbotLeadWhatsAppUrl,
   buildChatbotWhatsAppUrl,
-} from '@/data/chatbot';
-import { CONTACT_DETAILS } from '@/data/contact-content';
+} from '@/lib/chatbot-data';
+import { CONTACT_DETAILS } from '@/lib/contact-data';
 import { useIsHydrated } from '@/lib/use-is-hydrated';
 import { useChatbotStore, useUIStore } from '@/store';
 import { ChatbotMascot } from '@/components/common/chatbot-mascot';

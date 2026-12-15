@@ -4,7 +4,7 @@ import { CategoriesOnlyHub } from '@/features/categories/components/categories-o
 import {
   CATEGORY_DIRECTORY_FAQS,
   CATEGORY_DIVISIONS,
-} from '@/data/categories-content';
+} from '@/lib/categories-data';
 import {
   buildBreadcrumbSchema,
   buildCategoryDirectorySchema,

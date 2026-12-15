@@ -7,7 +7,7 @@ import { MainHeader } from '@/components/common/main-header';
 import { Footer } from '@/components/common/footer';
 import { ToastContainer } from '@/components/common/toast-container';
 import { useProductStore } from '@/store';
-import { BRANDS_DIRECTORY_FAQS, OEM_BRANDS } from '@/data/brands-content';
+import { BRANDS_DIRECTORY_FAQS, OEM_BRANDS } from '@/lib/brands-data';
 import { BrandAboutFaq } from '@/features/brands/components/brand-about-faq';
 import {
   ArrowRight,

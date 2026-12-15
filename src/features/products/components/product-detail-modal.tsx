@@ -6,18 +6,17 @@ import {
   useUIStore,
   useProductStore,
   useCurrencyStore,
-  useCartStore,
   useWatchlistStore,
 } from '@/store';
+import { buildProductInquiryMailtoUrl } from '@/lib/contact-data';
 import { ProductIllustration } from '@/components/common/product-illustration';
-import { X, Heart, Shield, Info } from 'lucide-react';
+import { X, Heart, Shield, Info, Mail } from 'lucide-react';
 
 export function ProductDetailModal() {
-  const { activeModal, selectedProductId, closeModal, openDrawer, showToast } =
+  const { activeModal, selectedProductId, closeModal, showToast } =
     useUIStore();
   const { getProductById, placeBid, makeOffer } = useProductStore();
   const { formatPrice } = useCurrencyStore();
-  const { addToCart } = useCartStore();
   const { toggleWatchlist, isWatchlisted } = useWatchlistStore();
 
   const [bidValue, setBidValue] = useState<string>('');
@@ -196,28 +195,15 @@ export function ProductDetailModal() {
                       {product.shipping}
                     </span>
                   </div>
-                  <div className="flex flex-col sm:flex-row gap-2.5">
-                    <button
-                      onClick={() => {
-                        addToCart(product, 1);
-                        openDrawer('cart');
-                        closeModal();
-                        showToast(`Added "${product.title}" to cart!`, 'success');
-                      }}
-                      className="flex-1 bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-sm py-2.5 px-5 rounded-full transition shadow-xs cursor-pointer"
-                    >
-                      Buy It Now
-                    </button>
-                    <button
-                      onClick={() => {
-                        addToCart(product, 1);
-                        showToast(`Added "${product.title}" to cart!`, 'success');
-                      }}
-                      className="flex-1 bg-blue-50 hover:bg-blue-100 text-ebayBlue border border-blue-200 font-bold text-sm py-2.5 px-5 rounded-full transition cursor-pointer"
-                    >
-                      Add to Cart
-                    </button>
-                  </div>
+                  <a
+                    href={buildProductInquiryMailtoUrl(product)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full inline-flex items-center justify-center gap-2 bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-sm py-2.5 px-5 rounded-full transition shadow-xs cursor-pointer"
+                  >
+                    <Mail className="w-4 h-4 shrink-0" />
+                    <span>Request a Quote</span>
+                  </a>
                 </div>
               )}
 

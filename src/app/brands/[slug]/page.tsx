@@ -8,7 +8,7 @@ import { Footer } from '@/components/common/footer';
 import { ToastContainer } from '@/components/common/toast-container';
 import { ProductCard } from '@/features/products/components/product-card';
 import { BrandAboutFaq } from '@/features/brands/components/brand-about-faq';
-import { buildBrandFaqs, getBrandBySlug, OEM_BRANDS } from '@/data/brands-content';
+import { buildBrandFaqs, getBrandBySlug, OEM_BRANDS } from '@/lib/brands-data';
 import { useFilterStore, useProductStore } from '@/store';
 import {
   ChevronRight,

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { TESTIMONIALS } from '@/data/home-content';
+import { TESTIMONIALS } from '@/lib/home-data';
 import { useInView } from '@/lib/use-in-view';
 import {
   Star,

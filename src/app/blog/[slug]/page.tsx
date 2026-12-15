@@ -5,7 +5,7 @@ import { useParams, notFound } from 'next/navigation';
 import { MainHeader } from '@/components/common/main-header';
 import { Footer } from '@/components/common/footer';
 import { ToastContainer } from '@/components/common/toast-container';
-import { BLOG_ARTICLES } from '@/data/blog-content';
+import { BLOG_ARTICLES } from '@/lib/blog-data';
 import { BlogArticleView } from '@/features/blog/components/blog-article-view';
 
 // Modals & Drawers

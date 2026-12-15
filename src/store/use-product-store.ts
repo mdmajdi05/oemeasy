@@ -1,9 +1,12 @@
 import { create } from 'zustand';
 import { Product } from '@/types';
-import { INITIAL_PRODUCTS } from '@/data/mock-products';
+import { CatalogFacets } from '@/types/catalog-api.types';
+import { INITIAL_PRODUCTS } from '@/lib/products-data';
 
 interface ProductState {
   products: Product[];
+  catalogFacets: CatalogFacets | null;
+  setCatalogFacets: (facets: CatalogFacets) => void;
   addProduct: (product: Omit<Product, 'id'>) => Product;
   placeBid: (productId: number, bidAmount: number) => { success: boolean; message: string };
   makeOffer: (productId: number, offerAmount: number) => { success: boolean; message: string };
@@ -12,6 +15,8 @@ interface ProductState {
 
 export const useProductStore = create<ProductState>((set, get) => ({
   products: INITIAL_PRODUCTS,
+  catalogFacets: null,
+  setCatalogFacets: (catalogFacets) => set({ catalogFacets }),
   addProduct: (productData) => {
     const newId = Date.now();
     const newProduct: Product = {

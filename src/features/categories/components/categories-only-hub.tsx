@@ -11,9 +11,9 @@ import {
   CATEGORY_DIRECTORY_FAQS,
   CATEGORY_DIVISIONS,
   CategoryDivision,
-} from '@/data/categories-content';
+} from '@/lib/categories-data';
 import { CategoryAboutFaq } from '@/features/categories/components/category-about-faq';
-import { brandToSlug, getBrandBySlug } from '@/data/brands-content';
+import { brandToSlug, getBrandBySlug } from '@/lib/brands-data';
 import { useFilterStore, useProductStore } from '@/store';
 import { SvgType } from '@/types';
 import {

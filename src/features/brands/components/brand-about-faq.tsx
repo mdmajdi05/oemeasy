@@ -11,8 +11,8 @@ import {
   Truck,
   CheckCircle2,
 } from 'lucide-react';
-import type { BrandCatalogItem } from '@/data/brands-content';
-import type { FaqItem } from '@/data/home-content';
+import type { BrandCatalogItem } from '@/lib/brands-data';
+import type { FaqItem } from '@/lib/home-data';
 
 interface BrandAboutFaqProps {
   brand?: BrandCatalogItem;

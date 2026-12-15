@@ -1,8 +1,8 @@
-import { BLOG_ARTICLES } from '@/data/blog-content';
-import { OEM_BRANDS } from '@/data/brands-content';
-import { CATEGORY_DIVISIONS } from '@/data/categories-content';
-import { CONTACT_DETAILS, CONTACT_OFFICES } from '@/data/contact-content';
-import { INITIAL_PRODUCTS } from '@/data/mock-products';
+import { BLOG_ARTICLES } from '@/lib/blog-data';
+import { OEM_BRANDS } from '@/lib/brands-data';
+import { CATEGORY_DIVISIONS } from '@/lib/categories-data';
+import { CONTACT_DETAILS, CONTACT_OFFICES } from '@/lib/contact-data';
+import { INITIAL_PRODUCTS } from '@/lib/products-data';
 import { productHref } from '@/lib/product-routes';
 import { SITE_CONFIG, absoluteUrl } from '@/lib/seo';
 

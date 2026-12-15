@@ -2,8 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { BlogArticle } from '@/data/blog-content';
-import { INITIAL_PRODUCTS } from '@/data/mock-products';
+import { BlogArticle } from '@/lib/blog-data';
+import { INITIAL_PRODUCTS } from '@/lib/products-data';
 import { productHref } from '@/lib/product-routes';
 import { useInView } from '@/lib/use-in-view';
 import {

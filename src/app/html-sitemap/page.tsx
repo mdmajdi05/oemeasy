@@ -17,10 +17,10 @@ import { CartDrawer } from '@/features/cart/components/cart-drawer';
 import { WatchlistDrawer } from '@/features/watchlist/components/watchlist-drawer';
 import { SellModal } from '@/features/seller/components/sell-modal';
 import { AuthModal } from '@/features/auth/components/auth-modal';
-import { BLOG_ARTICLES } from '@/data/blog-content';
-import { OEM_BRANDS } from '@/data/brands-content';
-import { CATEGORY_DIVISIONS } from '@/data/categories-content';
-import { INITIAL_PRODUCTS } from '@/data/mock-products';
+import { BLOG_ARTICLES } from '@/lib/blog-data';
+import { OEM_BRANDS } from '@/lib/brands-data';
+import { CATEGORY_DIVISIONS } from '@/lib/categories-data';
+import { INITIAL_PRODUCTS } from '@/lib/products-data';
 import { productHref } from '@/lib/product-routes';
 
 const CORE_PAGES = [

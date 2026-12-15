@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/common/json-ld';
-import { BLOG_ARTICLES } from '@/data/blog-content';
+import { BLOG_ARTICLES } from '@/lib/blog-data';
 import {
   buildArticleSchema,
   buildBreadcrumbSchema,

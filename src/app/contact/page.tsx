@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { MainHeader } from '@/components/common/main-header';
 import { Footer } from '@/components/common/footer';
 import { ToastContainer } from '@/components/common/toast-container';
-import { INQUIRY_TYPES } from '@/data/contact-content';
+import { INQUIRY_TYPES } from '@/lib/contact-data';
 import { ContactHeader } from '@/features/contact/components/contact-header';
 import { ContactInquiryForm } from '@/features/contact/components/contact-inquiry-form';
 import { ContactSidebar } from '@/features/contact/components/contact-sidebar';

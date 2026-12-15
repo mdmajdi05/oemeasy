@@ -6,7 +6,7 @@ import {
   WHY_CHOOSE_ITEMS,
   COMPARISON_ROWS,
   WhyChooseItem,
-} from '@/data/about-content';
+} from '@/lib/about-data';
 import { useInView } from '@/lib/use-in-view';
 import {
   Zap,

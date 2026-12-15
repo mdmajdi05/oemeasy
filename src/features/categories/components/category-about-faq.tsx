@@ -11,8 +11,8 @@ import {
   ShieldCheck,
   Truck,
 } from 'lucide-react';
-import type { CategoryDivision } from '@/data/categories-content';
-import type { FaqItem } from '@/data/home-content';
+import type { CategoryDivision } from '@/lib/categories-data';
+import type { FaqItem } from '@/lib/home-data';
 
 interface CategoryAboutFaqProps {
   division?: CategoryDivision;

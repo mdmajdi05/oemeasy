@@ -25,16 +25,18 @@ export function FilterSidebar({ className, onFilterChange }: FilterSidebarProps)
     toggleBrand,
     resetFilters,
   } = useFilterStore();
-  const { products } = useProductStore();
+  const { products, catalogFacets } = useProductStore();
 
-  // Extract dynamic unique brands based on current category or all products
+  // Prefer server manifest facets so counts reflect all chunks without loading every chunk in the browser
   const availableBrands = React.useMemo(() => {
+    if (catalogFacets?.availableBrands?.length) {
+      return catalogFacets.availableBrands;
+    }
     const pool = category === 'All'
       ? products
       : products.filter((p) => p.category === category);
-    const unique = Array.from(new Set(pool.map((p) => p.brand))).sort();
-    return unique;
-  }, [products, category]);
+    return Array.from(new Set(pool.map((p) => p.brand))).sort();
+  }, [catalogFacets, products, category]);
 
   const conditionOptions: Condition[] = [
     'New - Factory Sealed',
@@ -97,9 +99,11 @@ export function FilterSidebar({ className, onFilterChange }: FilterSidebarProps)
           </h3>
           <div className="space-y-1.5 text-sm">
             {categories.map((cat) => {
-              const count = cat.value === 'All'
-                ? products.length
-                : products.filter((p) => p.category === cat.value).length;
+              const count =
+                cat.value === 'All'
+                  ? catalogFacets?.totalCatalog ?? products.length
+                  : catalogFacets?.categoryCounts?.[cat.value] ??
+                    products.filter((p) => p.category === cat.value).length;
 
               return (
                 <label

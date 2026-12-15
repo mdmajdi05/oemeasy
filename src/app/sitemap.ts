@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
-import { BLOG_ARTICLES } from '@/data/blog-content';
-import { OEM_BRANDS } from '@/data/brands-content';
-import { INITIAL_PRODUCTS } from '@/data/mock-products';
+import { BLOG_ARTICLES } from '@/lib/blog-data';
+import { OEM_BRANDS } from '@/lib/brands-data';
+import { INITIAL_PRODUCTS } from '@/lib/products-data';
 import { productHref } from '@/lib/product-routes';
 import { absoluteUrl } from '@/lib/seo';
 

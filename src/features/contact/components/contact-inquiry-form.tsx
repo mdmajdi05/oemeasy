@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CONTACT_DETAILS, INQUIRY_TYPES } from '@/data/contact-content';
+import { CONTACT_DETAILS, INQUIRY_TYPES } from '@/lib/contact-data';
 import { useUIStore } from '@/store';
 import {
   User,

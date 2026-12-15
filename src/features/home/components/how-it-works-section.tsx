@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { HOW_IT_WORKS_STEPS, HowItWorksStep } from '@/data/home-content';
+import { HOW_IT_WORKS_STEPS, HowItWorksStep } from '@/lib/home-data';
 import { useInView } from '@/lib/use-in-view';
 import {
   Search,

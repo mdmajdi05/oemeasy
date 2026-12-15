@@ -4,8 +4,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { BrandLogo } from '@/components/common/brand-logo';
-import { CATEGORY_DIVISIONS, CategoryDivision } from '@/data/categories-content';
-import { OEM_BRANDS } from '@/data/brands-content';
+import { CATEGORY_DIVISIONS, CategoryDivision } from '@/lib/categories-data';
+import { OEM_BRANDS } from '@/lib/brands-data';
 import { categoryHref } from '@/lib/category-routes';
 import { useIsHydrated } from '@/lib/use-is-hydrated';
 import {
@@ -873,30 +873,6 @@ export function MainHeader() {
                   }`}
               >
                 📊 Test &amp; Measurement
-              </button>
-
-              <div className="h-4 w-px bg-gray-300 mx-1 hidden sm:block shrink-0" />
-
-              <button
-                type="button"
-                onClick={() => handleCategoryNav(category, 'Auction')}
-                className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition cursor-pointer shrink-0 ${buyingFormat === 'Auction'
-                  ? 'bg-amber-800 text-white'
-                  : 'text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200'
-                  }`}
-              >
-                🔨 Live Auctions
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleCategoryNav(category, 'Make an Offer')}
-                className={`px-3 py-1.5 rounded-full font-bold whitespace-nowrap transition cursor-pointer shrink-0 ${buyingFormat === 'Make an Offer'
-                  ? 'bg-emerald-800 text-white'
-                  : 'text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200'
-                  }`}
-              >
-                Make an Offer
               </button>
             </div>
           </div>

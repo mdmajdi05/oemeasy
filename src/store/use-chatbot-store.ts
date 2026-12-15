@@ -6,7 +6,7 @@ import {
   LEAD_FORM_BOT_PROMPT,
   MAX_CHATBOT_QUESTIONS,
   resolveNodeForFreeText,
-} from '@/data/chatbot';
+} from '@/lib/chatbot-data';
 
 export interface ChatTranscriptItem {
   id: string;

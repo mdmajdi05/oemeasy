@@ -1,0 +1,140 @@
+{
+  "version": 2,
+  "chunkSize": 10,
+  "totalProducts": 60,
+  "totalChunks": 6,
+  "categoryCounts": {
+    "Electrical Equipment & Supplies": 20,
+    "Industrial Automation & Motion Control": 24,
+    "Test & Measurement": 16
+  },
+  "brands": [
+    "ABB",
+    "Allen-Bradley",
+    "Delta",
+    "Eaton",
+    "FLIR",
+    "Fluke",
+    "Keysight",
+    "Mean Well",
+    "Mitsubishi",
+    "Omron",
+    "Phoenix Contact",
+    "Schneider Electric",
+    "Siemens",
+    "Yaskawa"
+  ],
+  "chunks": [
+    {
+      "id": 0,
+      "file": "products-chunk-0.json",
+      "startIndex": 0,
+      "endIndex": 9,
+      "count": 10,
+      "categories": [
+        "Electrical Equipment & Supplies",
+        "Industrial Automation & Motion Control"
+      ],
+      "brands": [
+        "Schneider Electric",
+        "ABB",
+        "Mean Well",
+        "Eaton",
+        "Siemens",
+        "Phoenix Contact",
+        "Allen-Bradley",
+        "Omron",
+        "Mitsubishi"
+      ]
+    },
+    {
+      "id": 1,
+      "file": "products-chunk-1.json",
+      "startIndex": 10,
+      "endIndex": 19,
+      "count": 10,
+      "categories": [
+        "Industrial Automation & Motion Control",
+        "Test & Measurement",
+        "Electrical Equipment & Supplies"
+      ],
+      "brands": [
+        "Delta",
+        "Yaskawa",
+        "Fluke",
+        "Keysight",
+        "FLIR",
+        "Schneider Electric",
+        "ABB"
+      ]
+    },
+    {
+      "id": 2,
+      "file": "products-chunk-2.json",
+      "startIndex": 20,
+      "endIndex": 29,
+      "count": 10,
+      "categories": [
+        "Electrical Equipment & Supplies"
+      ],
+      "brands": [
+        "Siemens",
+        "Eaton",
+        "Phoenix Contact",
+        "Mean Well",
+        "Schneider Electric"
+      ]
+    },
+    {
+      "id": 3,
+      "file": "products-chunk-3.json",
+      "startIndex": 30,
+      "endIndex": 39,
+      "count": 10,
+      "categories": [
+        "Industrial Automation & Motion Control"
+      ],
+      "brands": [
+        "Allen-Bradley",
+        "Siemens",
+        "ABB",
+        "Omron",
+        "Mitsubishi"
+      ]
+    },
+    {
+      "id": 4,
+      "file": "products-chunk-4.json",
+      "startIndex": 40,
+      "endIndex": 49,
+      "count": 10,
+      "categories": [
+        "Industrial Automation & Motion Control",
+        "Test & Measurement"
+      ],
+      "brands": [
+        "Mitsubishi",
+        "Delta",
+        "Yaskawa",
+        "Schneider Electric",
+        "Siemens",
+        "Fluke"
+      ]
+    },
+    {
+      "id": 5,
+      "file": "products-chunk-5.json",
+      "startIndex": 50,
+      "endIndex": 59,
+      "count": 10,
+      "categories": [
+        "Test & Measurement"
+      ],
+      "brands": [
+        "Fluke",
+        "Keysight",
+        "FLIR"
+      ]
+    }
+  ]
+}

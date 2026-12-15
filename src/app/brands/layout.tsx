@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/common/json-ld';
-import { BRANDS_DIRECTORY_FAQS } from '@/data/brands-content';
+import { BRANDS_DIRECTORY_FAQS } from '@/lib/brands-data';
 import {
   buildBreadcrumbSchema,
   buildFaqSchema,

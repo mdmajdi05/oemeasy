@@ -15,7 +15,7 @@ import { FaqSection } from '@/features/home/components/faq-section';
 import { Footer } from '@/components/common/footer';
 import { ToastContainer } from '@/components/common/toast-container';
 import { JsonLd } from '@/components/common/json-ld';
-import { FAQ_ITEMS } from '@/data/home-content';
+import { FAQ_ITEMS } from '@/lib/home-data';
 import { buildFaqSchema } from '@/lib/seo';
 
 // Modals & Drawers

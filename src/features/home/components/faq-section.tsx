@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { FAQ_ITEMS } from '@/data/home-content';
+import { FAQ_ITEMS } from '@/lib/home-data';
 import { useInView } from '@/lib/use-in-view';
 import { ChevronDown, HelpCircle, ArrowRight } from 'lucide-react';
 

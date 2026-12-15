@@ -11,6 +11,7 @@ import {
   Headphones,
   Heart,
   Info,
+  Mail,
   MapPin,
   MessageCircle,
   Shield,
@@ -28,13 +29,12 @@ import { CartDrawer } from '@/features/cart/components/cart-drawer';
 import { WatchlistDrawer } from '@/features/watchlist/components/watchlist-drawer';
 import { SellModal } from '@/features/seller/components/sell-modal';
 import { AuthModal } from '@/features/auth/components/auth-modal';
-import { CONTACT_DETAILS } from '@/data/contact-content';
-import { brandToSlug, getBrandBySlug } from '@/data/brands-content';
+import { CONTACT_DETAILS, buildProductInquiryMailtoUrl } from '@/lib/contact-data';
+import { brandToSlug, getBrandBySlug } from '@/lib/brands-data';
 import { categoryHref } from '@/lib/category-routes';
 import { findProductBySlug } from '@/lib/product-routes';
 import { formatUsdFallback, useIsHydrated } from '@/lib/use-is-hydrated';
 import {
-  useCartStore,
   useCurrencyStore,
   useProductStore,
   useUIStore,
@@ -49,9 +49,8 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
   const isHydrated = useIsHydrated();
   const { products, placeBid, makeOffer } = useProductStore();
   const { formatPrice } = useCurrencyStore();
-  const { addToCart } = useCartStore();
   const { toggleWatchlist, isWatchlisted } = useWatchlistStore();
-  const { openDrawer, showToast } = useUIStore();
+  const { showToast } = useUIStore();
 
   const [bidValue, setBidValue] = useState('');
   const [offerValue, setOfferValue] = useState('');
@@ -327,29 +326,15 @@ export function ProductDetailView({ slug }: ProductDetailViewProps) {
                   </span>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      addToCart(product, 1);
-                      openDrawer('cart');
-                      showToast(`Added "${product.title}" to cart!`, 'success');
-                    }}
-                    className="flex-1 bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-sm py-3 px-6 rounded-full transition shadow-xs cursor-pointer"
-                  >
-                    Buy It Now
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      addToCart(product, 1);
-                      showToast(`Added "${product.title}" to cart!`, 'success');
-                    }}
-                    className="flex-1 bg-blue-50 hover:bg-blue-100 text-ebayBlue border border-blue-200 font-bold text-sm py-3 px-6 rounded-full transition cursor-pointer"
-                  >
-                    Add to Cart
-                  </button>
-                </div>
+                <a
+                  href={buildProductInquiryMailtoUrl(product)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-ebayBlue hover:bg-ebayBlueHover text-white font-bold text-sm py-3 px-6 rounded-full transition shadow-xs cursor-pointer"
+                >
+                  <Mail className="w-4 h-4 shrink-0" />
+                  <span>Request a Quote</span>
+                </a>
               </div>
             )}
 

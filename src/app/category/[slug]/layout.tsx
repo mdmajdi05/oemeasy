@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { permanentRedirect } from 'next/navigation';
 import { JsonLd } from '@/components/common/json-ld';
-import { buildCategoryFaqs, CATEGORY_DIVISIONS } from '@/data/categories-content';
+import { buildCategoryFaqs, CATEGORY_DIVISIONS } from '@/lib/categories-data';
 import {
   CATEGORY_SLUG_ALIASES,
   normalizeCategorySlug,

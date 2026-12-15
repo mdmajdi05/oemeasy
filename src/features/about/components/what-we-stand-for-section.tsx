@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { WHAT_WE_STAND_FOR, StandForPillar } from '@/data/about-content';
+import { WHAT_WE_STAND_FOR, StandForPillar } from '@/lib/about-data';
 import { useInView } from '@/lib/use-in-view';
 import { Microscope, Layers, Award, ShieldCheck, Compass } from 'lucide-react';
 

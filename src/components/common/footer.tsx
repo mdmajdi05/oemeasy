@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { BrandLogo } from '@/components/common/brand-logo';
-import { CONTACT_DETAILS, CONTACT_OFFICES } from '@/data/contact-content';
+import { CONTACT_DETAILS, CONTACT_OFFICES } from '@/lib/contact-data';
 import { useFilterStore, useUIStore } from '@/store';
 import {
   Phone,
