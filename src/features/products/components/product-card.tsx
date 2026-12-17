@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/types';
 import { ProductIllustration } from '@/components/common/product-illustration';
@@ -16,9 +17,10 @@ import { Heart, Check, Mail } from 'lucide-react';
 
 interface ProductCardProps {
   product: Product;
+  thumbnailSrc?: string;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, thumbnailSrc }: ProductCardProps) {
   const isHydrated = useIsHydrated();
   const { formatPrice } = useCurrencyStore();
   const { toggleWatchlist, isWatchlisted } = useWatchlistStore();
@@ -64,10 +66,22 @@ export function ProductCard({ product }: ProductCardProps) {
       {/* Visual Area */}
       <div className="relative">
         <Link href={detailHref} className="block cursor-pointer">
-          <ProductIllustration
-            type={product.svgType}
-            category={product.category}
-          />
+          {thumbnailSrc ? (
+            <div className="w-full h-48 sm:h-52 bg-[#e8e6e3] border-b border-gray-100 overflow-hidden">
+              <Image
+                src={thumbnailSrc}
+                alt={`${product.title} — OEMeasy.com verified stock`}
+                width={520}
+                height={420}
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+              />
+            </div>
+          ) : (
+            <ProductIllustration
+              type={product.svgType}
+              category={product.category}
+            />
+          )}
 
           {product.isDeal && (
             <span className="absolute top-2.5 left-2.5 bg-ebayRed text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-2xs">

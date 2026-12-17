@@ -37,7 +37,7 @@ export function ChatbotMascot({ className = 'w-20 h-20' }: ChatbotMascotProps) {
           <stop offset="28%" stopColor="#0EA5E9" />
           <stop offset="68%" stopColor="#2563EB" />
           <stop offset="100%" stopColor="#1E3A8A" />
-        </linearGradient>
+        </linearGradient> 
 
         <linearGradient id={shellRim} x1="68" y1="30" x2="68" y2="102" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#E0F2FE" />

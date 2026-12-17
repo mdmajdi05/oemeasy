@@ -1,7 +1,13 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import { useFilterStore, useProductStore, useUIStore } from '@/store';
+import {
+  buildCustomSearchQuoteEmailUrl,
+  buildCustomSearchWhatsAppUrl,
+} from '@/lib/contact-data';
 import { ProductCard } from './product-card';
 import { ActiveFilterChips } from '@/features/filters/components/active-filter-chips';
 import {
@@ -10,6 +16,8 @@ import {
   Database,
   Filter,
   Loader2,
+  Mail,
+  MessageCircle,
   RotateCcw,
   Search,
 } from 'lucide-react';
@@ -31,6 +39,11 @@ function setClientCacheEntry(key: string, payload: PaginatedProductsResponse) {
 }
 
 export function ProductGrid() {
+  const pathname = usePathname();
+  const cardThumbnailSrc = pathname?.startsWith('/category')
+    ? '/images/products/oemeasys.webp'
+    : '/images/products/oemeasy.webp';
+
   const { products, setCatalogFacets } = useProductStore();
   const {
     page,
@@ -255,7 +268,11 @@ export function ProductGrid() {
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
             {displayedProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                thumbnailSrc={cardThumbnailSrc}
+              />
             ))}
           </div>
 
@@ -294,8 +311,81 @@ export function ProductGrid() {
             </nav>
           )}
         </>
+      ) : searchQuery.trim() ? (
+        /* On-Demand Sourcing Card when user searches a custom part/reference */
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+            <article className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col">
+              <div className="w-full h-48 sm:h-52 bg-[#e8e6e3] border-b border-gray-100 overflow-hidden">
+                <Image
+                  src={cardThumbnailSrc}
+                  alt={`${searchQuery.trim()} — OEMeasy Sourcing Desk`}
+                  width={520}
+                  height={420}
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+
+              <div className="p-4 flex-1 flex flex-col">
+                <span className="inline-flex w-fit items-center text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/80 mb-2.5">
+                  OEMEASY SOURCING DESK
+                </span>
+
+                <h3 className="text-lg font-extrabold text-gray-900 break-words leading-snug">
+                  {searchQuery.trim()}
+                </h3>
+
+                <p className="font-mono text-xs text-gray-500 mt-1 break-all">
+                  P/N: {searchQuery.trim()} • Sourced on request
+                </p>
+
+                <p className="text-xs text-gray-600 mt-2.5 leading-relaxed">
+                  Our sourcing team will confirm availability, condition,
+                  traceability documentation, and lead time for this reference.
+                </p>
+
+                <div className="mt-3 pt-3 border-t border-gray-100">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-full">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                    <span>Quote Ready</span>
+                  </span>
+                </div>
+
+                <div className="mt-3 flex items-center gap-2">
+                  <a
+                    href={buildCustomSearchQuoteEmailUrl(searchQuery)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs py-2.5 px-3 rounded-xl transition cursor-pointer whitespace-nowrap"
+                  >
+                    <Mail className="w-3.5 h-3.5 shrink-0" />
+                    <span>Request a Quote</span>
+                  </a>
+                  <a
+                    href={buildCustomSearchWhatsAppUrl(searchQuery)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-xs py-2.5 px-3 rounded-xl transition cursor-pointer whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                    <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-ebayBlue hover:underline cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Clear search &amp; reset filters</span>
+          </button>
+        </div>
       ) : (
-        /* Empty State */
+        /* Empty State when filter combination has no search query */
         <div className="text-center py-16 px-4 bg-surface rounded-2xl border border-dashed border-gray-300">
           <div className="w-14 h-14 mx-auto bg-white rounded-full flex items-center justify-center shadow-xs border border-gray-200 mb-3">
             <Search className="w-7 h-7 text-gray-400" />

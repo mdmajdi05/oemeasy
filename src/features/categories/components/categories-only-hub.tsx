@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { MainHeader } from '@/components/common/main-header';
 import { Footer } from '@/components/common/footer';
 import { ToastContainer } from '@/components/common/toast-container';
-import { ProductIllustration } from '@/components/common/product-illustration';
 import {
   CATEGORY_DIRECTORY_FAQS,
   CATEGORY_DIVISIONS,
@@ -15,7 +15,6 @@ import {
 import { CategoryAboutFaq } from '@/features/categories/components/category-about-faq';
 import { brandToSlug, getBrandBySlug } from '@/lib/brands-data';
 import { useFilterStore, useProductStore } from '@/store';
-import { SvgType } from '@/types';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -63,23 +62,6 @@ const DIVISION_VISUALS: Record<
     iconBoxClass: 'bg-emerald-50 border-emerald-200/80 text-emerald-700',
     badgeClass: 'text-emerald-700',
   },
-};
-
-const SUBCATEGORY_ILLUSTRATION_MAP: Record<string, SvgType> = {
-  MCB: 'mcb',
-  MCCB: 'mccb',
-  Contactor: 'contactor',
-  SMPS: 'smps',
-  Relay: 'contactor',
-  PLC: 'plc',
-  Drive: 'vfd',
-  Servo: 'servo',
-  Sensor: 'sensor',
-  Micro: 'plc',
-  Oscilloscope: 'oscilloscope',
-  Multimeter: 'multimeter',
-  Thermal: 'thermal',
-  Calibrator: 'calibrator',
 };
 
 export function CategoriesOnlyHub() {
@@ -328,8 +310,6 @@ export function CategoriesOnlyHub() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 flex-1">
                     {division.subcategories.map((sub) => {
-                      const svgType =
-                        SUBCATEGORY_ILLUSTRATION_MAP[sub.searchKeyword] ?? 'plc';
                       const keywordLower = sub.searchKeyword.toLowerCase();
                       const matchCount = divisionProducts.filter(
                         (p) =>
@@ -347,12 +327,13 @@ export function CategoriesOnlyHub() {
                           }
                           className="text-left bg-white rounded-2xl border border-gray-200/90 hover:border-ebayBlue p-4 shadow-2xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between group cursor-pointer"
                         >
-                          <div className="rounded-xl overflow-hidden border border-gray-100 mb-3">
-                            <ProductIllustration
-                              type={svgType}
-                              category={division.categoryKey}
-                              containerClassName="h-24 p-2.5"
-                              className="w-28 h-20 group-hover:scale-105 transition-transform duration-200"
+                          <div className="rounded-xl overflow-hidden border border-gray-100 bg-white h-32 sm:h-36 w-full mb-3">
+                            <Image
+                              src="/images/products/oemeasys.webp"
+                              alt={`${sub.label} — OEMeasy.com verified stock`}
+                              width={400}
+                              height={240}
+                              className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-200"
                             />
                           </div>
 
